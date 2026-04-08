@@ -1,0 +1,118 @@
+{
+  "session_id": "sec-e7edc4ee",
+  "raw_text": "2024-03-10 08:15:23 INFO [app-server] Application started successfully on port 8080\n2024-03-10 08:16:01 INFO [app-server] Incoming request: GET /api/health\n2024-03-10 08:20:45 WARNING [db-pool] Connection pool usage at 85%\n2024-03-10 08:25:30 ERROR [app-server] Connection refused: Unable to connect to database at 10.0.1.50:3306\n2024-03-10 08:25:31 ERROR [app-server] java.sql.SQLException: Connection timed out\n2024-03-10 08:26:00 ERROR [worker-3] OutOfMemoryError: Java heap space\n2024-03-10 08:26:01 CRITICAL [monitor] System memory usage exceeded 95%\n2024-03-10 08:27:15 ERROR [app-server] Request timeout after 30000ms for /api/orders\n2024-03-10 08:28:00 WARNING [disk-monitor] Disk usage at 92% on /data partition\n2024-03-10 08:29:30 ERROR [auth-service] authentication failed for user admin: token expired\n2024-03-10 08:30:00 CRITICAL [process-monitor] Worker process killed by OOM Killer (PID: 12345)\n2024-03-10 08:30:05 ERROR [scheduler] FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+  "summary": {
+    "total_count": 12,
+    "error_count": 6,
+    "warning_count": 2,
+    "critical_count": 2,
+    "sources": [
+      "app-server",
+      "auth-service",
+      "db-pool",
+      "disk-monitor",
+      "monitor",
+      "process-monitor",
+      "scheduler",
+      "worker-3"
+    ],
+    "time_range": "2024-03-10 08:15:23 ~ 2024-03-10 08:30:05",
+    "error_messages": [
+      "[ERROR] app-server: Connection refused: Unable to connect to database at 10.0.1.50:3306",
+      "[ERROR] app-server: java.sql.SQLException: Connection timed out",
+      "[ERROR] worker-3: OutOfMemoryError: Java heap space",
+      "[CRITICAL] monitor: System memory usage exceeded 95%",
+      "[ERROR] app-server: Request timeout after 30000ms for /api/orders",
+      "[ERROR] auth-service: authentication failed for user admin: token expired",
+      "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 12345)",
+      "[ERROR] scheduler: FileNotFoundError: No such file or directory: '/etc/app/config.yml'"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-03-10 08:15:23",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Application started successfully on port 8080",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:16:01",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Incoming request: GET /api/health",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:20:45",
+        "level": "WARNING",
+        "source": "db-pool",
+        "message": "Connection pool usage at 85%",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:25:30",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "Connection refused: Unable to connect to database at 10.0.1.50:3306",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:25:31",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "java.sql.SQLException: Connection timed out",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:26:00",
+        "level": "ERROR",
+        "source": "worker-3",
+        "message": "OutOfMemoryError: Java heap space",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:26:01",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "System memory usage exceeded 95%",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:27:15",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "Request timeout after 30000ms for /api/orders",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:28:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 92% on /data partition",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:29:30",
+        "level": "ERROR",
+        "source": "auth-service",
+        "message": "authentication failed for user admin: token expired",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:30:00",
+        "level": "CRITICAL",
+        "source": "process-monitor",
+        "message": "Worker process killed by OOM Killer (PID: 12345)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-10 08:30:05",
+        "level": "ERROR",
+        "source": "scheduler",
+        "message": "FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-03-30T23:21:49.773276"
+}

@@ -1,0 +1,169 @@
+{
+  "session_id": "demo-004",
+  "status": "completed",
+  "created_at": "2026-04-01T11:29:25.404631",
+  "updated_at": "2026-04-01T11:29:25.404631",
+  "scenario": "CPU 过载 + 超时",
+  "log_summary": {
+    "total_count": 8,
+    "error_count": 4,
+    "warning_count": 2,
+    "critical_count": 1,
+    "sources": [
+      "api-server",
+      "monitor",
+      "scheduler",
+      "worker-1"
+    ],
+    "time_range": "2024-06-10 08:00:00 ~ 2024-06-10 09:20:00",
+    "error_messages": [
+      "[ERROR] monitor: CPU usage at 98% on worker-node-01 - high cpu load detected",
+      "[ERROR] api-server: Request timeout after 60000ms for /api/reports/generate",
+      "[ERROR] api-server: Request timeout after 60000ms for /api/analytics",
+      "[ERROR] worker-1: Task processing failed: timeout after 120s",
+      "[CRITICAL] monitor: Load average exceeded threshold: 32.5 (limit: 16)"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-06-10 08:00:00",
+        "level": "INFO",
+        "source": "scheduler",
+        "message": "Batch job scheduler started",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 08:30:00",
+        "level": "WARNING",
+        "source": "monitor",
+        "message": "CPU usage at 85% on worker-node-01",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:00:00",
+        "level": "ERROR",
+        "source": "monitor",
+        "message": "CPU usage at 98% on worker-node-01 - high cpu load detected",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:05:00",
+        "level": "ERROR",
+        "source": "api-server",
+        "message": "Request timeout after 60000ms for /api/reports/generate",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:05:30",
+        "level": "ERROR",
+        "source": "api-server",
+        "message": "Request timeout after 60000ms for /api/analytics",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:10:00",
+        "level": "WARNING",
+        "source": "scheduler",
+        "message": "Job execution delayed: queue backlog 150 tasks",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:15:00",
+        "level": "ERROR",
+        "source": "worker-1",
+        "message": "Task processing failed: timeout after 120s",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:20:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Load average exceeded threshold: 32.5 (limit: 16)",
+        "metadata": {}
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [
+      {
+        "fault_type": "CPU过载",
+        "severity": "high",
+        "description": "检测到CPU过载相关问题",
+        "affected_component": "CPU",
+        "root_cause": "计算密集型任务或死循环导致CPU资源耗尽",
+        "evidence": [
+          "[ERROR] monitor: CPU usage at 98% on worker-node-01 - high cpu load detected"
+        ]
+      },
+      {
+        "fault_type": "请求超时",
+        "severity": "medium",
+        "description": "检测到请求超时相关问题",
+        "affected_component": "应用服务",
+        "root_cause": "下游服务响应过慢或存在性能瓶颈",
+        "evidence": [
+          "[ERROR] api-server: Request timeout after 60000ms for /api/reports/generate",
+          "[ERROR] api-server: Request timeout after 60000ms for /api/analytics",
+          "[ERROR] worker-1: Task processing failed: timeout after 120s"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [HIGH] CPU过载 - CPU\n  2. [MEDIUM] 请求超时 - 应用服务"
+  },
+  "repair_suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[CPU过载] 定位高CPU进程",
+        "description": "找出消耗CPU最多的进程和线程",
+        "command": "top -H -p <pid> 或 perf top",
+        "priority": "high",
+        "estimated_impact": "无影响（只读分析）",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[请求超时] 检查下游服务响应时间",
+        "description": "排查超时请求的调用链路",
+        "command": "查看 APM 监控或 trace 日志",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[CPU过载] 临时限制CPU使用",
+        "description": "使用 cgroups 限制进程CPU使用率",
+        "command": "cgset -r cpu.cfs_quota_us=50000 <cgroup>",
+        "priority": "medium",
+        "estimated_impact": "降低目标进程性能",
+        "risk": "medium"
+      },
+      {
+        "action_id": 4,
+        "title": "[请求超时] 调整超时配置",
+        "description": "适当增大超时阈值或添加重试机制",
+        "command": "修改配置文件中的 timeout 参数",
+        "priority": "medium",
+        "estimated_impact": "需要重启/热加载配置",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 4 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "定位高CPU消耗的进程",
+      "确认是否有异常任务",
+      "检查当前请求延迟指标",
+      "确认是否为网络抖动"
+    ],
+    "preventive_measures": [
+      "配置CPU使用率告警",
+      "优化计算密集型代码",
+      "考虑水平扩容",
+      "配置请求超时告警",
+      "引入熔断降级机制",
+      "优化慢查询"
+    ]
+  }
+}

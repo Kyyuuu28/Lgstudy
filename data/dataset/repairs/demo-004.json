@@ -1,0 +1,59 @@
+{
+  "session_id": "demo-004",
+  "suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[CPU过载] 定位高CPU进程",
+        "description": "找出消耗CPU最多的进程和线程",
+        "command": "top -H -p <pid> 或 perf top",
+        "priority": "high",
+        "estimated_impact": "无影响（只读分析）",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[请求超时] 检查下游服务响应时间",
+        "description": "排查超时请求的调用链路",
+        "command": "查看 APM 监控或 trace 日志",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[CPU过载] 临时限制CPU使用",
+        "description": "使用 cgroups 限制进程CPU使用率",
+        "command": "cgset -r cpu.cfs_quota_us=50000 <cgroup>",
+        "priority": "medium",
+        "estimated_impact": "降低目标进程性能",
+        "risk": "medium"
+      },
+      {
+        "action_id": 4,
+        "title": "[请求超时] 调整超时配置",
+        "description": "适当增大超时阈值或添加重试机制",
+        "command": "修改配置文件中的 timeout 参数",
+        "priority": "medium",
+        "estimated_impact": "需要重启/热加载配置",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 4 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "定位高CPU消耗的进程",
+      "确认是否有异常任务",
+      "检查当前请求延迟指标",
+      "确认是否为网络抖动"
+    ],
+    "preventive_measures": [
+      "配置CPU使用率告警",
+      "优化计算密集型代码",
+      "考虑水平扩容",
+      "配置请求超时告警",
+      "引入熔断降级机制",
+      "优化慢查询"
+    ]
+  },
+  "generated_at": "2026-04-01T11:29:25.404631"
+}

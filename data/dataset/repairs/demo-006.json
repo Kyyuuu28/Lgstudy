@@ -1,0 +1,68 @@
+{
+  "session_id": "demo-006",
+  "suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[内存溢出] 紧急重启受影响服务",
+        "description": "立即重启内存溢出的服务进程释放内存",
+        "command": "systemctl restart <service-name>",
+        "priority": "high",
+        "estimated_impact": "服务短暂中断 (< 30s)",
+        "risk": "low"
+      },
+      {
+        "action_id": 4,
+        "title": "[进程崩溃] 重启崩溃进程",
+        "description": "立即重启崩溃的服务进程",
+        "command": "systemctl restart <service-name>",
+        "priority": "high",
+        "estimated_impact": "服务恢复，短暂中断",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[内存溢出] 调整JVM堆内存参数",
+        "description": "增大 -Xmx 参数或优化 GC 策略",
+        "command": "修改启动脚本: -Xmx4g -XX:+UseG1GC",
+        "priority": "medium",
+        "estimated_impact": "需要重启生效",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[内存溢出] 排查内存泄漏",
+        "description": "使用 heap dump 分析内存使用情况",
+        "command": "jmap -dump:format=b,file=heap.hprof <pid>",
+        "priority": "medium",
+        "estimated_impact": "分析过程可能影响性能",
+        "risk": "medium"
+      },
+      {
+        "action_id": 5,
+        "title": "[进程崩溃] 分析 core dump",
+        "description": "使用 gdb 分析 core dump 定位崩溃原因",
+        "command": "gdb <binary> <core-file>",
+        "priority": "medium",
+        "estimated_impact": "无影响（事后分析）",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 5 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "立即重启服务恢复可用性",
+      "监控内存使用趋势",
+      "立即重启服务",
+      "检查系统 OOM Killer 日志"
+    ],
+    "preventive_measures": [
+      "配置内存告警阈值 (80%)",
+      "定期进行内存泄漏检测",
+      "优化对象池和缓存策略",
+      "配置进程健康检查和自动重启",
+      "设置资源使用限制",
+      "定期更新依赖库"
+    ]
+  },
+  "generated_at": "2026-04-01T11:29:25.411276"
+}

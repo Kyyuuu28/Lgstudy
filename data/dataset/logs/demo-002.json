@@ -1,0 +1,85 @@
+{
+  "session_id": "demo-002",
+  "raw_text": "2024-04-01 14:00:00 INFO [web-server] Server listening on 0.0.0.0:443\n2024-04-01 14:05:00 WARNING [disk-monitor] Disk usage at 88% on /data partition\n2024-04-01 14:10:00 WARNING [disk-monitor] Disk usage at 93% on /data partition\n2024-04-01 14:15:00 ERROR [disk-monitor] disk full: No space left on device\n2024-04-01 14:15:30 ERROR [logger] Failed to write log: ENOSPC\n2024-04-01 14:20:00 ERROR [config-loader] FileNotFoundError: No such file or directory: '/etc/app/config.yml'\n2024-04-01 14:25:00 ERROR [backup-agent] Cannot create backup: disk full\n2024-04-01 14:30:00 CRITICAL [monitor] System degraded: multiple services affected",
+  "summary": {
+    "total_count": 8,
+    "error_count": 4,
+    "warning_count": 2,
+    "critical_count": 1,
+    "sources": [
+      "backup-agent",
+      "config-loader",
+      "disk-monitor",
+      "logger",
+      "monitor",
+      "web-server"
+    ],
+    "time_range": "2024-04-01 14:00:00 ~ 2024-04-01 14:30:00",
+    "error_messages": [
+      "[ERROR] disk-monitor: disk full: No space left on device",
+      "[ERROR] logger: Failed to write log: ENOSPC",
+      "[ERROR] config-loader: FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+      "[ERROR] backup-agent: Cannot create backup: disk full",
+      "[CRITICAL] monitor: System degraded: multiple services affected"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-04-01 14:00:00",
+        "level": "INFO",
+        "source": "web-server",
+        "message": "Server listening on 0.0.0.0:443",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:05:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 88% on /data partition",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:10:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 93% on /data partition",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:15:00",
+        "level": "ERROR",
+        "source": "disk-monitor",
+        "message": "disk full: No space left on device",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:15:30",
+        "level": "ERROR",
+        "source": "logger",
+        "message": "Failed to write log: ENOSPC",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:20:00",
+        "level": "ERROR",
+        "source": "config-loader",
+        "message": "FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:25:00",
+        "level": "ERROR",
+        "source": "backup-agent",
+        "message": "Cannot create backup: disk full",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:30:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "System degraded: multiple services affected",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.398445"
+}

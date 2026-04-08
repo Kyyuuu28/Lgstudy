@@ -1,0 +1,25 @@
+{
+  "session_id": "sec-ca0f1e2a",
+  "raw_text": "disk usage 95%",
+  "summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "raw"
+    ],
+    "time_range": "2026-03-30T23:14:56.752967 ~ 2026-03-30T23:14:56.752967",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-03-30T23:14:56.752967",
+        "level": "INFO",
+        "source": "raw",
+        "message": "disk usage 95%",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-03-30T23:14:56.753099"
+}

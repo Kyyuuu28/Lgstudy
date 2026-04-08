@@ -1,0 +1,25 @@
+{
+  "session_id": "5f4d09f4",
+  "raw_text": "disk usage 95%",
+  "summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "raw"
+    ],
+    "time_range": "2026-03-30T17:08:18.475556 ~ 2026-03-30T17:08:18.475556",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-03-30T17:08:18.475556",
+        "level": "INFO",
+        "source": "raw",
+        "message": "disk usage 95%",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-03-30T17:08:18.475704"
+}

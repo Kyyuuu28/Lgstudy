@@ -1,0 +1,68 @@
+{
+  "session_id": "demo-003",
+  "suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[网络连接故障] 检查目标服务状态",
+        "description": "确认下游服务是否正常运行",
+        "command": "curl -s -o /dev/null -w '%{http_code}' http://<target>:port/health",
+        "priority": "high",
+        "estimated_impact": "无影响（只读检查）",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[网络连接故障] 检查网络连通性",
+        "description": "排查防火墙规则和网络路由",
+        "command": "telnet <target-host> <port> && traceroute <target-host>",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 4,
+        "title": "[认证/授权故障] 检查凭据有效性",
+        "description": "确认 Token/证书是否过期",
+        "command": "检查证书有效期和 Token 过期时间",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 5,
+        "title": "[认证/授权故障] 刷新/轮换凭据",
+        "description": "重新生成或轮换认证凭据",
+        "command": "更新密钥/证书并重启服务",
+        "priority": "high",
+        "estimated_impact": "需要重启服务",
+        "risk": "medium"
+      },
+      {
+        "action_id": 3,
+        "title": "[网络连接故障] 重启连接池",
+        "description": "清理并重建数据库/HTTP 连接池",
+        "command": "应用层触发连接池刷新",
+        "priority": "medium",
+        "estimated_impact": "短暂连接中断",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 5 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "确认下游服务可用性",
+      "检查DNS解析",
+      "确认哪些凭据失效",
+      "检查权限策略变更"
+    ],
+    "preventive_measures": [
+      "配置连接池健康检查",
+      "设置合理的连接超时",
+      "部署多可用区冗余",
+      "配置凭据过期提醒",
+      "实施凭据自动轮换",
+      "使用密钥管理服务"
+    ]
+  },
+  "generated_at": "2026-04-01T11:29:25.401447"
+}

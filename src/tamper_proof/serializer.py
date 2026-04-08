@@ -11,9 +11,10 @@
 4. 使用紧凑JSON格式（无空格）
 5. UTF-8编码
 """
-import json
 import hashlib
-from typing import Any, Union
+import hmac
+import json
+from typing import Any, Optional, Union
 from datetime import datetime, date, time
 from decimal import Decimal
 from collections import OrderedDict
@@ -213,16 +214,27 @@ class HashComputer:
     """哈希计算器
     
     使用确定性序列化 + SHA-256计算数据哈希。
+    可选 HMAC 签名确保哈希本身不可被伪造。
     
     Example:
         >>> hasher = HashComputer()
         >>> hash1 = hasher.compute({"a": 1, "b": 2})
         >>> hash2 = hasher.compute({"b": 2, "a": 1})  # 键顺序不同
         >>> assert hash1 == hash2  # 哈希值相同
+        >>>
+        >>> # HMAC 模式
+        >>> hasher_hmac = HashComputer(secret_key="my-secret")
+        >>> sig = hasher_hmac.compute_hmac({"a": 1})
+        >>> assert hasher_hmac.verify_hmac({"a": 1}, sig)
     """
     
-    def __init__(self, serializer: DeterministicSerializer = None):
+    def __init__(
+        self,
+        serializer: DeterministicSerializer = None,
+        secret_key: Optional[str] = None,
+    ):
         self.serializer = serializer or DeterministicSerializer()
+        self._secret_key = secret_key.encode("utf-8") if secret_key else None
     
     def compute(self, data: Any) -> str:
         """
@@ -258,6 +270,65 @@ class HashComputer:
         """
         computed = self.compute(data)
         return computed == expected_hash
+
+    # ------------------------------------------------------------------ #
+    #  HMAC 签名（需要 secret_key）
+    # ------------------------------------------------------------------ #
+
+    def compute_hmac(self, data: Any) -> str:
+        """使用 HMAC-SHA256 计算数据签名
+
+        即使攻击者同时替换数据和哈希，没有 secret_key 也无法伪造签名。
+
+        Args:
+            data: 要签名的数据
+
+        Returns:
+            64 位十六进制 HMAC 签名
+
+        Raises:
+            RuntimeError: 未设置 secret_key
+        """
+        if self._secret_key is None:
+            raise RuntimeError("HMAC 签名需要设置 secret_key")
+        serialized = self.serializer.serialize(data)
+        return hmac.new(self._secret_key, serialized, hashlib.sha256).hexdigest()
+
+    def verify_hmac(self, data: Any, expected_sig: str) -> bool:
+        """验证 HMAC 签名（常量时间比较防止 timing attack）"""
+        if self._secret_key is None:
+            raise RuntimeError("HMAC 验证需要设置 secret_key")
+        serialized = self.serializer.serialize(data)
+        computed = hmac.new(self._secret_key, serialized, hashlib.sha256).hexdigest()
+        return hmac.compare_digest(computed, expected_sig)
+
+    # ------------------------------------------------------------------ #
+    #  链式哈希（防回滚）
+    # ------------------------------------------------------------------ #
+
+    def compute_chain_hash(self, data: Any, prev_hash: str) -> str:
+        """计算链式哈希 = SHA-256(prev_hash || data_hash)
+
+        将当前数据哈希与前序哈希串联，使得任何历史 checkpoint
+        被篡改都会导致后续所有链式哈希失效。
+
+        Args:
+            data: 当前数据
+            prev_hash: 前一个 checkpoint 的链式哈希（首条使用空串）
+
+        Returns:
+            64 位十六进制链式哈希
+        """
+        data_hash = self.compute(data)
+        combined = f"{prev_hash}:{data_hash}".encode("utf-8")
+        return hashlib.sha256(combined).hexdigest()
+
+    def verify_chain_hash(
+        self, data: Any, prev_hash: str, expected_chain_hash: str
+    ) -> bool:
+        """验证链式哈希"""
+        computed = self.compute_chain_hash(data, prev_hash)
+        return hmac.compare_digest(computed, expected_chain_hash)
 
 
 # 便捷函数

@@ -1,0 +1,82 @@
+{
+  "session_id": "demo-005",
+  "suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[请求超时] 检查下游服务响应时间",
+        "description": "排查超时请求的调用链路",
+        "command": "查看 APM 监控或 trace 日志",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[代码异常] 定位异常代码",
+        "description": "根据堆栈信息定位出错的代码行",
+        "command": "检查异常堆栈中的业务代码部分",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 5,
+        "title": "[数据库故障] 检查数据库状态",
+        "description": "确认数据库服务运行状态和连接数",
+        "command": "SHOW PROCESSLIST; SHOW ENGINE INNODB STATUS;",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 6,
+        "title": "[数据库故障] 终止阻塞查询",
+        "description": "杀掉长时间运行的阻塞查询",
+        "command": "KILL <blocking_thread_id>;",
+        "priority": "high",
+        "estimated_impact": "阻塞查询将被终止",
+        "risk": "medium"
+      },
+      {
+        "action_id": 2,
+        "title": "[请求超时] 调整超时配置",
+        "description": "适当增大超时阈值或添加重试机制",
+        "command": "修改配置文件中的 timeout 参数",
+        "priority": "medium",
+        "estimated_impact": "需要重启/热加载配置",
+        "risk": "low"
+      },
+      {
+        "action_id": 4,
+        "title": "[代码异常] 添加空值检查",
+        "description": "在关键路径添加参数校验和空值保护",
+        "command": "代码修复后发布热修复版本",
+        "priority": "medium",
+        "estimated_impact": "需要发布新版本",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 6 条修复建议，6 条立即处置措施。",
+    "immediate_actions": [
+      "检查当前请求延迟指标",
+      "确认是否为网络抖动",
+      "确认异常影响范围",
+      "检查近期代码变更",
+      "检查数据库连接数",
+      "排查死锁和慢查询"
+    ],
+    "preventive_measures": [
+      "配置请求超时告警",
+      "引入熔断降级机制",
+      "优化慢查询",
+      "加强代码评审",
+      "完善单元测试覆盖",
+      "引入静态代码分析",
+      "优化SQL查询性能",
+      "配置连接池参数",
+      "定期进行索引优化"
+    ]
+  },
+  "generated_at": "2026-04-01T11:29:25.407797"
+}

@@ -1,0 +1,84 @@
+{
+  "session_id": "demo-005",
+  "raw_text": "2024-07-05 16:00:00 INFO [app-server] Processing batch update request\n2024-07-05 16:05:00 ERROR [app-server] NullPointerException at com.app.service.OrderService.process(OrderService.java:142)\n2024-07-05 16:05:01 ERROR [app-server] TypeError: Cannot read property 'id' of undefined\n2024-07-05 16:10:00 ERROR [db-connector] deadlock detected: transaction 12345 waiting for lock held by transaction 12346\n2024-07-05 16:10:05 ERROR [db-connector] lock wait timeout exceeded; try restarting transaction\n2024-07-05 16:15:00 WARNING [db-pool] Connection pool exhausted, 10 threads waiting\n2024-07-05 16:20:00 ERROR [app-server] 500 Internal Server Error for POST /api/orders/batch\n2024-07-05 16:25:00 CRITICAL [monitor] Multiple service errors detected in last 30 minutes",
+  "summary": {
+    "total_count": 8,
+    "error_count": 5,
+    "warning_count": 1,
+    "critical_count": 1,
+    "sources": [
+      "app-server",
+      "db-connector",
+      "db-pool",
+      "monitor"
+    ],
+    "time_range": "2024-07-05 16:00:00 ~ 2024-07-05 16:25:00",
+    "error_messages": [
+      "[ERROR] app-server: NullPointerException at com.app.service.OrderService.process(OrderService.java:142)",
+      "[ERROR] app-server: TypeError: Cannot read property 'id' of undefined",
+      "[ERROR] db-connector: deadlock detected: transaction 12345 waiting for lock held by transaction 12346",
+      "[ERROR] db-connector: lock wait timeout exceeded; try restarting transaction",
+      "[ERROR] app-server: 500 Internal Server Error for POST /api/orders/batch",
+      "[CRITICAL] monitor: Multiple service errors detected in last 30 minutes"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-07-05 16:00:00",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Processing batch update request",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:05:00",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "NullPointerException at com.app.service.OrderService.process(OrderService.java:142)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:05:01",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "TypeError: Cannot read property 'id' of undefined",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:10:00",
+        "level": "ERROR",
+        "source": "db-connector",
+        "message": "deadlock detected: transaction 12345 waiting for lock held by transaction 12346",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:10:05",
+        "level": "ERROR",
+        "source": "db-connector",
+        "message": "lock wait timeout exceeded; try restarting transaction",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:15:00",
+        "level": "WARNING",
+        "source": "db-pool",
+        "message": "Connection pool exhausted, 10 threads waiting",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:20:00",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "500 Internal Server Error for POST /api/orders/batch",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:25:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Multiple service errors detected in last 30 minutes",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.407797"
+}

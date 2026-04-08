@@ -1,0 +1,59 @@
+{
+  "session_id": "demo-002",
+  "suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[磁盘空间不足] 清理过期日志文件",
+        "description": "删除 30 天前的日志文件释放磁盘空间",
+        "command": "find /var/log -name '*.log' -mtime +30 -delete",
+        "priority": "high",
+        "estimated_impact": "立即释放磁盘空间",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[磁盘空间不足] 清理临时文件",
+        "description": "删除 /tmp 下的过期临时文件",
+        "command": "find /tmp -type f -mtime +7 -delete",
+        "priority": "high",
+        "estimated_impact": "立即释放空间",
+        "risk": "medium"
+      },
+      {
+        "action_id": 4,
+        "title": "[文件缺失] 恢复缺失文件",
+        "description": "从备份或版本控制中恢复文件",
+        "command": "git checkout -- <file-path> 或从备份恢复",
+        "priority": "high",
+        "estimated_impact": "文件恢复后服务正常",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[磁盘空间不足] 扩容磁盘",
+        "description": "在线扩展存储卷容量",
+        "command": "云控制台操作或 LVM 扩容",
+        "priority": "medium",
+        "estimated_impact": "长期解决方案",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 4 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "清理大文件释放空间",
+      "检查磁盘使用率最高的目录",
+      "确认缺失文件列表",
+      "检查是否有备份"
+    ],
+    "preventive_measures": [
+      "配置日志轮转策略",
+      "设置磁盘使用率告警 (85%)",
+      "定期清理归档数据",
+      "配置文件完整性检查",
+      "定期备份关键配置",
+      "使用配置中心管理配置文件"
+    ]
+  },
+  "generated_at": "2026-04-01T11:29:25.398445"
+}

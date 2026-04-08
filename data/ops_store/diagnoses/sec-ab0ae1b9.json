@@ -1,0 +1,81 @@
+{
+  "session_id": "sec-ab0ae1b9",
+  "diagnosis": {
+    "faults": [
+      {
+        "fault_type": "内存溢出",
+        "severity": "critical",
+        "description": "检测到内存溢出相关问题",
+        "affected_component": "JVM/进程内存",
+        "root_cause": "应用内存使用超出限制，可能存在内存泄漏或配置不当",
+        "evidence": [
+          "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 12345)"
+        ]
+      },
+      {
+        "fault_type": "网络连接故障",
+        "severity": "high",
+        "description": "检测到网络连接故障相关问题",
+        "affected_component": "网络/连接池",
+        "root_cause": "目标服务不可达或网络异常，可能是服务宕机或防火墙规则变更",
+        "evidence": [
+          "[ERROR] app-server: Connection refused: Unable to connect to database at 10.0.1.50:3306"
+        ]
+      },
+      {
+        "fault_type": "请求超时",
+        "severity": "medium",
+        "description": "检测到请求超时相关问题",
+        "affected_component": "应用服务",
+        "root_cause": "下游服务响应过慢或存在性能瓶颈",
+        "evidence": [
+          "[ERROR] app-server: Request timeout after 30000ms for /api/orders"
+        ]
+      },
+      {
+        "fault_type": "认证/授权故障",
+        "severity": "high",
+        "description": "检测到认证/授权故障相关问题",
+        "affected_component": "安全/权限",
+        "root_cause": "凭据失效或权限配置错误",
+        "evidence": [
+          "[ERROR] auth-service: authentication failed for user admin: token expired"
+        ]
+      },
+      {
+        "fault_type": "数据库故障",
+        "severity": "high",
+        "description": "检测到数据库故障相关问题",
+        "affected_component": "数据库",
+        "root_cause": "数据库连接异常、死锁或查询性能问题",
+        "evidence": [
+          "[ERROR] app-server: Connection refused: Unable to connect to database at 10.0.1.50:3306"
+        ]
+      },
+      {
+        "fault_type": "进程崩溃",
+        "severity": "critical",
+        "description": "检测到进程崩溃相关问题",
+        "affected_component": "操作系统/进程",
+        "root_cause": "进程被系统终止或发生段错误",
+        "evidence": [
+          "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 12345)"
+        ]
+      },
+      {
+        "fault_type": "文件缺失",
+        "severity": "medium",
+        "description": "检测到文件缺失相关问题",
+        "affected_component": "文件系统",
+        "root_cause": "依赖的配置文件或资源文件不存在",
+        "evidence": [
+          "[ERROR] scheduler: FileNotFoundError: No such file or directory: '/etc/app/config.yml'"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 7 个故障:\n  1. [CRITICAL] 内存溢出 - JVM/进程内存\n  2. [HIGH] 网络连接故障 - 网络/连接池\n  3. [MEDIUM] 请求超时 - 应用服务\n  4. [HIGH] 认证/授权故障 - 安全/权限\n  5. [HIGH] 数据库故障 - 数据库\n  6. [CRITICAL] 进程崩溃 - 操作系统/进程\n  7. [MEDIUM] 文件缺失 - 文件系统"
+  },
+  "diagnosed_at": "2026-03-30T23:12:23.620898"
+}

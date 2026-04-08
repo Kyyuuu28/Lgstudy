@@ -1,0 +1,31 @@
+{
+  "session_id": "demo-006",
+  "diagnosis": {
+    "faults": [
+      {
+        "fault_type": "内存溢出",
+        "severity": "critical",
+        "description": "检测到内存溢出相关问题",
+        "affected_component": "JVM/进程内存",
+        "root_cause": "应用内存使用超出限制，可能存在内存泄漏或配置不当",
+        "evidence": [
+          "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 67890)"
+        ]
+      },
+      {
+        "fault_type": "进程崩溃",
+        "severity": "critical",
+        "description": "检测到进程崩溃相关问题",
+        "affected_component": "操作系统/进程",
+        "root_cause": "进程被系统终止或发生段错误",
+        "evidence": [
+          "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 67890)"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [CRITICAL] 内存溢出 - JVM/进程内存\n  2. [CRITICAL] 进程崩溃 - 操作系统/进程"
+  },
+  "diagnosed_at": "2026-04-01T11:29:25.411276"
+}

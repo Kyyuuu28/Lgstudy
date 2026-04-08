@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能日志运维系统</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260402b">
+</head>
+<body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="page-shell">
+        <!-- 顶部标题栏 -->
+        <header class="panel header-bar reveal">
+            <div class="header-inner">
+                <div>
+                    <div class="eyebrow">LangGraph Secure Ops Console</div>
+                    <h1>智能日志运维系统</h1>
+                    <p class="header-desc">应用层智能日志运维系统</p>
+                </div>
+                <div class="header-right">
+                    <div class="security-badge" id="securityBadge">待验证</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 三栏 Dashboard -->
+        <main class="three-col-grid">
+
+            <!-- ===== 第一栏：输入区 ===== -->
+            <section class="panel col-panel reveal" id="inputPanel">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-kicker">① 输入区</span>
+                        <h2>输入日志</h2>
+                    </div>
+                    <div id="submitStatus" class="status-pill">等待输入</div>
+                </div>
+                <textarea id="rawLogsInput" class="log-input" placeholder="输入日志内容，例如：disk usage 95%&#10;支持多行日志，粘贴即可分析">disk usage 95%</textarea>
+                <div class="button-row">
+                    <button id="runBothButton" class="button button-primary" type="button">Run Analysis</button>
+                    <button id="loadSampleButton" class="button button-secondary" type="button">载入示例</button>
+                    <button id="clearButton" class="button button-ghost" type="button">清空</button>
+                </div>
+            </section>
+
+            <!-- ===== 第二栏：原始 vs 安全 LangGraph 对比 ===== -->
+            <section class="panel col-panel reveal" id="comparePanel">
+                <!-- 上方：工作流状态 -->
+                <div class="sub-section">
+                    <div class="section-topline">
+                        <div>
+                            <span class="section-kicker">② 工作流状态</span>
+                            <h2>原始 vs 安全 LangGraph</h2>
+                        </div>
+                    </div>
+                    <div class="dual-columns">
+                        <div class="dual-col">
+                            <div class="col-header col-header-original">原始 LangGraph</div>
+                            <div class="stage-list" id="originalStages">
+                                <article class="stage-card" id="orig-stage-1">
+                                    <span class="stage-num">01</span>
+                                    <div class="stage-body"><strong>LogCollectorAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                                <div class="stage-arrow">↓</div>
+                                <article class="stage-card" id="orig-stage-2">
+                                    <span class="stage-num">02</span>
+                                    <div class="stage-body"><strong>DiagnosisAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                                <div class="stage-arrow">↓</div>
+                                <article class="stage-card" id="orig-stage-3">
+                                    <span class="stage-num">03</span>
+                                    <div class="stage-body"><strong>RepairAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="dual-col">
+                            <div class="col-header col-header-secure">安全 LangGraph 🔒</div>
+                            <div class="stage-list" id="secureStages">
+                                <article class="stage-card" id="sec-stage-1">
+                                    <span class="stage-num">01</span>
+                                    <div class="stage-body"><strong>LogCollectorAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                                <div class="stage-arrow">↓</div>
+                                <article class="stage-card" id="sec-stage-2">
+                                    <span class="stage-num">02</span>
+                                    <div class="stage-body"><strong>DiagnosisAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                                <div class="stage-arrow">↓</div>
+                                <article class="stage-card" id="sec-stage-3">
+                                    <span class="stage-num">03</span>
+                                    <div class="stage-body"><strong>RepairAgent</strong></div>
+                                    <span class="stage-status">⏳</span>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下方：结果对比 -->
+                <div class="sub-section">
+                    <div class="section-topline">
+                        <div>
+                            <span class="section-kicker">结果对比</span>
+                        </div>
+                    </div>
+                    <div id="resultContent" class="result-placeholder">运行分析后展示结果对比</div>
+                </div>
+            </section>
+
+            <!-- ===== 第三栏：Memory 对比 + 攻击/校验 ===== -->
+            <section class="panel col-panel reveal" id="securityPanel">
+                <!-- 上方：篡改前后 Memory 对比 -->
+                <div class="sub-section">
+                    <div class="section-topline">
+                        <div>
+                            <span class="section-kicker">③ Memory 对比</span>
+                            <h2>篡改前后对比</h2>
+                        </div>
+                    </div>
+                    <div class="dual-columns">
+                        <div class="dual-col">
+                            <div class="col-header col-header-original">篡改前</div>
+                            <div class="code-block" id="memoryBefore">等待分析执行...</div>
+                        </div>
+                        <div class="dual-col">
+                            <div class="col-header col-header-secure">篡改后</div>
+                            <div class="code-block" id="memoryAfter">等待模拟攻击...</div>
+                        </div>
+                    </div>
+                    <div class="tamper-impact" id="tamperImpact" style="display:none">
+                        ⚠️ 被篡改的 <code>diagnosis_result</code> 直接影响了 <strong>DiagnosisAgent</strong> 的分析输出
+                    </div>
+                </div>
+
+                <!-- 下方：模拟攻击 & 重新读取 -->
+                <div class="sub-section">
+                    <div class="security-actions">
+                        <button id="tamperButton" class="button button-danger" type="button">模拟攻击</button>
+                        <button id="reloadButton" class="button button-teal" type="button">重新读取</button>
+                    </div>
+                    <div id="attackDetail" class="detail-box detail-box-attack" style="display:none"></div>
+                    <div id="verifyDetail" class="detail-box detail-box-verify" style="display:none"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/app.js?v=20260402b"></script>
+</body>
+</html>

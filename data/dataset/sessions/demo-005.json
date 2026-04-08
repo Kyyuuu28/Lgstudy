@@ -1,0 +1,201 @@
+{
+  "session_id": "demo-005",
+  "status": "completed",
+  "created_at": "2026-04-01T11:29:25.407797",
+  "updated_at": "2026-04-01T11:29:25.407797",
+  "scenario": "代码异常 + 数据库死锁",
+  "log_summary": {
+    "total_count": 8,
+    "error_count": 5,
+    "warning_count": 1,
+    "critical_count": 1,
+    "sources": [
+      "app-server",
+      "db-connector",
+      "db-pool",
+      "monitor"
+    ],
+    "time_range": "2024-07-05 16:00:00 ~ 2024-07-05 16:25:00",
+    "error_messages": [
+      "[ERROR] app-server: NullPointerException at com.app.service.OrderService.process(OrderService.java:142)",
+      "[ERROR] app-server: TypeError: Cannot read property 'id' of undefined",
+      "[ERROR] db-connector: deadlock detected: transaction 12345 waiting for lock held by transaction 12346",
+      "[ERROR] db-connector: lock wait timeout exceeded; try restarting transaction",
+      "[ERROR] app-server: 500 Internal Server Error for POST /api/orders/batch",
+      "[CRITICAL] monitor: Multiple service errors detected in last 30 minutes"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-07-05 16:00:00",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Processing batch update request",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:05:00",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "NullPointerException at com.app.service.OrderService.process(OrderService.java:142)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:05:01",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "TypeError: Cannot read property 'id' of undefined",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:10:00",
+        "level": "ERROR",
+        "source": "db-connector",
+        "message": "deadlock detected: transaction 12345 waiting for lock held by transaction 12346",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:10:05",
+        "level": "ERROR",
+        "source": "db-connector",
+        "message": "lock wait timeout exceeded; try restarting transaction",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:15:00",
+        "level": "WARNING",
+        "source": "db-pool",
+        "message": "Connection pool exhausted, 10 threads waiting",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:20:00",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "500 Internal Server Error for POST /api/orders/batch",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-07-05 16:25:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Multiple service errors detected in last 30 minutes",
+        "metadata": {}
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [
+      {
+        "fault_type": "请求超时",
+        "severity": "medium",
+        "description": "检测到请求超时相关问题",
+        "affected_component": "应用服务",
+        "root_cause": "下游服务响应过慢或存在性能瓶颈",
+        "evidence": [
+          "[ERROR] db-connector: lock wait timeout exceeded; try restarting transaction"
+        ]
+      },
+      {
+        "fault_type": "代码异常",
+        "severity": "medium",
+        "description": "检测到代码异常相关问题",
+        "affected_component": "应用代码",
+        "root_cause": "程序逻辑错误，存在未处理的空值或类型不匹配",
+        "evidence": [
+          "[ERROR] app-server: NullPointerException at com.app.service.OrderService.process(OrderService.java:142)"
+        ]
+      },
+      {
+        "fault_type": "数据库故障",
+        "severity": "high",
+        "description": "检测到数据库故障相关问题",
+        "affected_component": "数据库",
+        "root_cause": "数据库连接异常、死锁或查询性能问题",
+        "evidence": [
+          "[ERROR] db-connector: deadlock detected: transaction 12345 waiting for lock held by transaction 12346"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 3 个故障:\n  1. [MEDIUM] 请求超时 - 应用服务\n  2. [MEDIUM] 代码异常 - 应用代码\n  3. [HIGH] 数据库故障 - 数据库"
+  },
+  "repair_suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[请求超时] 检查下游服务响应时间",
+        "description": "排查超时请求的调用链路",
+        "command": "查看 APM 监控或 trace 日志",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[代码异常] 定位异常代码",
+        "description": "根据堆栈信息定位出错的代码行",
+        "command": "检查异常堆栈中的业务代码部分",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 5,
+        "title": "[数据库故障] 检查数据库状态",
+        "description": "确认数据库服务运行状态和连接数",
+        "command": "SHOW PROCESSLIST; SHOW ENGINE INNODB STATUS;",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 6,
+        "title": "[数据库故障] 终止阻塞查询",
+        "description": "杀掉长时间运行的阻塞查询",
+        "command": "KILL <blocking_thread_id>;",
+        "priority": "high",
+        "estimated_impact": "阻塞查询将被终止",
+        "risk": "medium"
+      },
+      {
+        "action_id": 2,
+        "title": "[请求超时] 调整超时配置",
+        "description": "适当增大超时阈值或添加重试机制",
+        "command": "修改配置文件中的 timeout 参数",
+        "priority": "medium",
+        "estimated_impact": "需要重启/热加载配置",
+        "risk": "low"
+      },
+      {
+        "action_id": 4,
+        "title": "[代码异常] 添加空值检查",
+        "description": "在关键路径添加参数校验和空值保护",
+        "command": "代码修复后发布热修复版本",
+        "priority": "medium",
+        "estimated_impact": "需要发布新版本",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 6 条修复建议，6 条立即处置措施。",
+    "immediate_actions": [
+      "检查当前请求延迟指标",
+      "确认是否为网络抖动",
+      "确认异常影响范围",
+      "检查近期代码变更",
+      "检查数据库连接数",
+      "排查死锁和慢查询"
+    ],
+    "preventive_measures": [
+      "配置请求超时告警",
+      "引入熔断降级机制",
+      "优化慢查询",
+      "加强代码评审",
+      "完善单元测试覆盖",
+      "引入静态代码分析",
+      "优化SQL查询性能",
+      "配置连接池参数",
+      "定期进行索引优化"
+    ]
+  }
+}

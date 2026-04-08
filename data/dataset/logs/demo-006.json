@@ -1,0 +1,85 @@
+{
+  "session_id": "demo-006",
+  "raw_text": "2024-08-12 02:00:00 INFO [cron] Nightly maintenance job started\n2024-08-12 02:10:00 WARNING [disk-monitor] Disk usage at 87% on /var/log\n2024-08-12 02:15:00 ERROR [worker-5] Segmentation fault (core dumped)\n2024-08-12 02:15:01 CRITICAL [process-monitor] Worker process killed by OOM Killer (PID: 67890)\n2024-08-12 02:20:00 ERROR [cron] Maintenance job failed: child process exited with signal 11\n2024-08-12 02:25:00 WARNING [disk-monitor] Disk usage at 91% on /var/log\n2024-08-12 02:30:00 ERROR [log-rotator] Failed to rotate logs: permission denied\n2024-08-12 02:35:00 CRITICAL [monitor] System stability degraded: 2 processes crashed in 20 minutes",
+  "summary": {
+    "total_count": 8,
+    "error_count": 3,
+    "warning_count": 2,
+    "critical_count": 2,
+    "sources": [
+      "cron",
+      "disk-monitor",
+      "log-rotator",
+      "monitor",
+      "process-monitor",
+      "worker-5"
+    ],
+    "time_range": "2024-08-12 02:00:00 ~ 2024-08-12 02:35:00",
+    "error_messages": [
+      "[ERROR] worker-5: Segmentation fault (core dumped)",
+      "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 67890)",
+      "[ERROR] cron: Maintenance job failed: child process exited with signal 11",
+      "[ERROR] log-rotator: Failed to rotate logs: permission denied",
+      "[CRITICAL] monitor: System stability degraded: 2 processes crashed in 20 minutes"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-08-12 02:00:00",
+        "level": "INFO",
+        "source": "cron",
+        "message": "Nightly maintenance job started",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:10:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 87% on /var/log",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:15:00",
+        "level": "ERROR",
+        "source": "worker-5",
+        "message": "Segmentation fault (core dumped)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:15:01",
+        "level": "CRITICAL",
+        "source": "process-monitor",
+        "message": "Worker process killed by OOM Killer (PID: 67890)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:20:00",
+        "level": "ERROR",
+        "source": "cron",
+        "message": "Maintenance job failed: child process exited with signal 11",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:25:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 91% on /var/log",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:30:00",
+        "level": "ERROR",
+        "source": "log-rotator",
+        "message": "Failed to rotate logs: permission denied",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-08-12 02:35:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "System stability degraded: 2 processes crashed in 20 minutes",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.411276"
+}

@@ -1,0 +1,60 @@
+{
+  "session_id": "5f4d09f4",
+  "status": "completed",
+  "created_at": "2026-03-30T17:08:18.416856",
+  "updated_at": "2026-03-30T17:08:18.494463",
+  "log_summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "raw"
+    ],
+    "time_range": "2026-03-30T17:08:18.475556 ~ 2026-03-30T17:08:18.475556",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-03-30T17:08:18.475556",
+        "level": "INFO",
+        "source": "raw",
+        "message": "disk usage 95%",
+        "metadata": {}
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [],
+    "overall_health": "健康",
+    "risk_level": "none",
+    "summary": "未发现明显故障，系统运行正常。"
+  },
+  "repair_suggestion": {
+    "actions": [],
+    "summary": "系统运行正常，暂无需要修复的问题。",
+    "immediate_actions": [],
+    "preventive_measures": [
+      "继续保持现有监控策略",
+      "定期进行系统健康检查"
+    ]
+  },
+  "error_message": "",
+  "messages": [
+    {
+      "role": "HumanMessage",
+      "content": "请分析以下日志:\ndisk usage 95%..."
+    },
+    {
+      "role": "LogCollectorAgent",
+      "content": "📋 日志采集完成\n  总条数: 1\n  错误数: 0\n  警告数: 0\n  严重数: 0\n  来源: raw\n  时间范围: 2026-03-30T17:08:18.475556 ~ 2026-03-30T17:08:18.475556"
+    },
+    {
+      "role": "DiagnosisAgent",
+      "content": "🔍 故障分析完成\n  系统健康度: 健康\n  风险等级: none\n  发现故障: 0 个\n  未发现明显故障，系统运行正常。"
+    },
+    {
+      "role": "RepairAgent",
+      "content": "🔧 修复建议生成完成\n  系统运行正常，暂无需要修复的问题。\n"
+    }
+  ]
+}

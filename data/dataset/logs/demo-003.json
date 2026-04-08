@@ -1,0 +1,84 @@
+{
+  "session_id": "demo-003",
+  "raw_text": "2024-05-20 09:00:00 INFO [gateway] API Gateway started\n2024-05-20 09:10:00 ERROR [auth-service] authentication failed for user admin: token expired\n2024-05-20 09:10:05 ERROR [auth-service] authentication failed for user operator: invalid credentials\n2024-05-20 09:15:00 WARNING [auth-service] Multiple failed login attempts detected\n2024-05-20 09:20:00 ERROR [api-proxy] Connection refused: upstream service at 10.0.2.100:8080\n2024-05-20 09:20:01 ERROR [api-proxy] Connection reset by peer\n2024-05-20 09:25:00 ERROR [gateway] 503 Service Unavailable for /api/users\n2024-05-20 09:30:00 CRITICAL [monitor] Service health check failed: auth-service unreachable",
+  "summary": {
+    "total_count": 8,
+    "error_count": 5,
+    "warning_count": 1,
+    "critical_count": 1,
+    "sources": [
+      "api-proxy",
+      "auth-service",
+      "gateway",
+      "monitor"
+    ],
+    "time_range": "2024-05-20 09:00:00 ~ 2024-05-20 09:30:00",
+    "error_messages": [
+      "[ERROR] auth-service: authentication failed for user admin: token expired",
+      "[ERROR] auth-service: authentication failed for user operator: invalid credentials",
+      "[ERROR] api-proxy: Connection refused: upstream service at 10.0.2.100:8080",
+      "[ERROR] api-proxy: Connection reset by peer",
+      "[ERROR] gateway: 503 Service Unavailable for /api/users",
+      "[CRITICAL] monitor: Service health check failed: auth-service unreachable"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-05-20 09:00:00",
+        "level": "INFO",
+        "source": "gateway",
+        "message": "API Gateway started",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:10:00",
+        "level": "ERROR",
+        "source": "auth-service",
+        "message": "authentication failed for user admin: token expired",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:10:05",
+        "level": "ERROR",
+        "source": "auth-service",
+        "message": "authentication failed for user operator: invalid credentials",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:15:00",
+        "level": "WARNING",
+        "source": "auth-service",
+        "message": "Multiple failed login attempts detected",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:20:00",
+        "level": "ERROR",
+        "source": "api-proxy",
+        "message": "Connection refused: upstream service at 10.0.2.100:8080",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:20:01",
+        "level": "ERROR",
+        "source": "api-proxy",
+        "message": "Connection reset by peer",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:25:00",
+        "level": "ERROR",
+        "source": "gateway",
+        "message": "503 Service Unavailable for /api/users",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:30:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Service health check failed: auth-service unreachable",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.401447"
+}

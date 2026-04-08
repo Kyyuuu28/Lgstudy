@@ -1,0 +1,170 @@
+{
+  "session_id": "demo-002",
+  "status": "completed",
+  "created_at": "2026-04-01T11:29:25.398445",
+  "updated_at": "2026-04-01T11:29:25.398445",
+  "scenario": "磁盘满 + 文件缺失",
+  "log_summary": {
+    "total_count": 8,
+    "error_count": 4,
+    "warning_count": 2,
+    "critical_count": 1,
+    "sources": [
+      "backup-agent",
+      "config-loader",
+      "disk-monitor",
+      "logger",
+      "monitor",
+      "web-server"
+    ],
+    "time_range": "2024-04-01 14:00:00 ~ 2024-04-01 14:30:00",
+    "error_messages": [
+      "[ERROR] disk-monitor: disk full: No space left on device",
+      "[ERROR] logger: Failed to write log: ENOSPC",
+      "[ERROR] config-loader: FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+      "[ERROR] backup-agent: Cannot create backup: disk full",
+      "[CRITICAL] monitor: System degraded: multiple services affected"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-04-01 14:00:00",
+        "level": "INFO",
+        "source": "web-server",
+        "message": "Server listening on 0.0.0.0:443",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:05:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 88% on /data partition",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:10:00",
+        "level": "WARNING",
+        "source": "disk-monitor",
+        "message": "Disk usage at 93% on /data partition",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:15:00",
+        "level": "ERROR",
+        "source": "disk-monitor",
+        "message": "disk full: No space left on device",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:15:30",
+        "level": "ERROR",
+        "source": "logger",
+        "message": "Failed to write log: ENOSPC",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:20:00",
+        "level": "ERROR",
+        "source": "config-loader",
+        "message": "FileNotFoundError: No such file or directory: '/etc/app/config.yml'",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:25:00",
+        "level": "ERROR",
+        "source": "backup-agent",
+        "message": "Cannot create backup: disk full",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-04-01 14:30:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "System degraded: multiple services affected",
+        "metadata": {}
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [
+      {
+        "fault_type": "磁盘空间不足",
+        "severity": "critical",
+        "description": "检测到磁盘空间不足相关问题",
+        "affected_component": "磁盘存储",
+        "root_cause": "磁盘使用率达到上限，日志或临时文件未及时清理",
+        "evidence": [
+          "[ERROR] disk-monitor: disk full: No space left on device",
+          "[ERROR] backup-agent: Cannot create backup: disk full"
+        ]
+      },
+      {
+        "fault_type": "文件缺失",
+        "severity": "medium",
+        "description": "检测到文件缺失相关问题",
+        "affected_component": "文件系统",
+        "root_cause": "依赖的配置文件或资源文件不存在",
+        "evidence": [
+          "[ERROR] config-loader: FileNotFoundError: No such file or directory: '/etc/app/config.yml'"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [CRITICAL] 磁盘空间不足 - 磁盘存储\n  2. [MEDIUM] 文件缺失 - 文件系统"
+  },
+  "repair_suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[磁盘空间不足] 清理过期日志文件",
+        "description": "删除 30 天前的日志文件释放磁盘空间",
+        "command": "find /var/log -name '*.log' -mtime +30 -delete",
+        "priority": "high",
+        "estimated_impact": "立即释放磁盘空间",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[磁盘空间不足] 清理临时文件",
+        "description": "删除 /tmp 下的过期临时文件",
+        "command": "find /tmp -type f -mtime +7 -delete",
+        "priority": "high",
+        "estimated_impact": "立即释放空间",
+        "risk": "medium"
+      },
+      {
+        "action_id": 4,
+        "title": "[文件缺失] 恢复缺失文件",
+        "description": "从备份或版本控制中恢复文件",
+        "command": "git checkout -- <file-path> 或从备份恢复",
+        "priority": "high",
+        "estimated_impact": "文件恢复后服务正常",
+        "risk": "low"
+      },
+      {
+        "action_id": 3,
+        "title": "[磁盘空间不足] 扩容磁盘",
+        "description": "在线扩展存储卷容量",
+        "command": "云控制台操作或 LVM 扩容",
+        "priority": "medium",
+        "estimated_impact": "长期解决方案",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 4 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "清理大文件释放空间",
+      "检查磁盘使用率最高的目录",
+      "确认缺失文件列表",
+      "检查是否有备份"
+    ],
+    "preventive_measures": [
+      "配置日志轮转策略",
+      "设置磁盘使用率告警 (85%)",
+      "定期清理归档数据",
+      "配置文件完整性检查",
+      "定期备份关键配置",
+      "使用配置中心管理配置文件"
+    ]
+  }
+}

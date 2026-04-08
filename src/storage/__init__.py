@@ -1,14 +1,9 @@
-"""
-Storage模块：存储后端支持
-"""
-from .storage_backend import (
-    StorageBackend,
-    SqliteStorage,
-    RedisStorage
-)
+from src.storage.redis_backend import RedisMemoryBackend
+from src.storage.mysql_backend import MySQLMemoryBackend
+from src.storage.storage_backend import SyncStorageBackend
 
 __all__ = [
-    "StorageBackend",
-    "SqliteStorage",
-    "RedisStorage"
+    "RedisMemoryBackend",
+    "MySQLMemoryBackend",
+    "SyncStorageBackend",
 ]

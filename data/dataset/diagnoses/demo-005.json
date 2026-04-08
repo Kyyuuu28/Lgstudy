@@ -1,0 +1,41 @@
+{
+  "session_id": "demo-005",
+  "diagnosis": {
+    "faults": [
+      {
+        "fault_type": "请求超时",
+        "severity": "medium",
+        "description": "检测到请求超时相关问题",
+        "affected_component": "应用服务",
+        "root_cause": "下游服务响应过慢或存在性能瓶颈",
+        "evidence": [
+          "[ERROR] db-connector: lock wait timeout exceeded; try restarting transaction"
+        ]
+      },
+      {
+        "fault_type": "代码异常",
+        "severity": "medium",
+        "description": "检测到代码异常相关问题",
+        "affected_component": "应用代码",
+        "root_cause": "程序逻辑错误，存在未处理的空值或类型不匹配",
+        "evidence": [
+          "[ERROR] app-server: NullPointerException at com.app.service.OrderService.process(OrderService.java:142)"
+        ]
+      },
+      {
+        "fault_type": "数据库故障",
+        "severity": "high",
+        "description": "检测到数据库故障相关问题",
+        "affected_component": "数据库",
+        "root_cause": "数据库连接异常、死锁或查询性能问题",
+        "evidence": [
+          "[ERROR] db-connector: deadlock detected: transaction 12345 waiting for lock held by transaction 12346"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 3 个故障:\n  1. [MEDIUM] 请求超时 - 应用服务\n  2. [MEDIUM] 代码异常 - 应用代码\n  3. [HIGH] 数据库故障 - 数据库"
+  },
+  "diagnosed_at": "2026-04-01T11:29:25.407797"
+}

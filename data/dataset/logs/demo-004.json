@@ -1,0 +1,83 @@
+{
+  "session_id": "demo-004",
+  "raw_text": "2024-06-10 08:00:00 INFO [scheduler] Batch job scheduler started\n2024-06-10 08:30:00 WARNING [monitor] CPU usage at 85% on worker-node-01\n2024-06-10 09:00:00 ERROR [monitor] CPU usage at 98% on worker-node-01 - high cpu load detected\n2024-06-10 09:05:00 ERROR [api-server] Request timeout after 60000ms for /api/reports/generate\n2024-06-10 09:05:30 ERROR [api-server] Request timeout after 60000ms for /api/analytics\n2024-06-10 09:10:00 WARNING [scheduler] Job execution delayed: queue backlog 150 tasks\n2024-06-10 09:15:00 ERROR [worker-1] Task processing failed: timeout after 120s\n2024-06-10 09:20:00 CRITICAL [monitor] Load average exceeded threshold: 32.5 (limit: 16)",
+  "summary": {
+    "total_count": 8,
+    "error_count": 4,
+    "warning_count": 2,
+    "critical_count": 1,
+    "sources": [
+      "api-server",
+      "monitor",
+      "scheduler",
+      "worker-1"
+    ],
+    "time_range": "2024-06-10 08:00:00 ~ 2024-06-10 09:20:00",
+    "error_messages": [
+      "[ERROR] monitor: CPU usage at 98% on worker-node-01 - high cpu load detected",
+      "[ERROR] api-server: Request timeout after 60000ms for /api/reports/generate",
+      "[ERROR] api-server: Request timeout after 60000ms for /api/analytics",
+      "[ERROR] worker-1: Task processing failed: timeout after 120s",
+      "[CRITICAL] monitor: Load average exceeded threshold: 32.5 (limit: 16)"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-06-10 08:00:00",
+        "level": "INFO",
+        "source": "scheduler",
+        "message": "Batch job scheduler started",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 08:30:00",
+        "level": "WARNING",
+        "source": "monitor",
+        "message": "CPU usage at 85% on worker-node-01",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:00:00",
+        "level": "ERROR",
+        "source": "monitor",
+        "message": "CPU usage at 98% on worker-node-01 - high cpu load detected",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:05:00",
+        "level": "ERROR",
+        "source": "api-server",
+        "message": "Request timeout after 60000ms for /api/reports/generate",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:05:30",
+        "level": "ERROR",
+        "source": "api-server",
+        "message": "Request timeout after 60000ms for /api/analytics",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:10:00",
+        "level": "WARNING",
+        "source": "scheduler",
+        "message": "Job execution delayed: queue backlog 150 tasks",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:15:00",
+        "level": "ERROR",
+        "source": "worker-1",
+        "message": "Task processing failed: timeout after 120s",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-06-10 09:20:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Load average exceeded threshold: 32.5 (limit: 16)",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.404631"
+}

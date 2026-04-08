@@ -1,0 +1,32 @@
+{
+  "session_id": "demo-003",
+  "diagnosis": {
+    "faults": [
+      {
+        "fault_type": "网络连接故障",
+        "severity": "high",
+        "description": "检测到网络连接故障相关问题",
+        "affected_component": "网络/连接池",
+        "root_cause": "目标服务不可达或网络异常，可能是服务宕机或防火墙规则变更",
+        "evidence": [
+          "[ERROR] api-proxy: Connection refused: upstream service at 10.0.2.100:8080"
+        ]
+      },
+      {
+        "fault_type": "认证/授权故障",
+        "severity": "high",
+        "description": "检测到认证/授权故障相关问题",
+        "affected_component": "安全/权限",
+        "root_cause": "凭据失效或权限配置错误",
+        "evidence": [
+          "[ERROR] auth-service: authentication failed for user admin: token expired",
+          "[ERROR] auth-service: authentication failed for user operator: invalid credentials"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [HIGH] 网络连接故障 - 网络/连接池\n  2. [HIGH] 认证/授权故障 - 安全/权限"
+  },
+  "diagnosed_at": "2026-04-01T11:29:25.401447"
+}

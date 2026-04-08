@@ -1,0 +1,178 @@
+{
+  "session_id": "demo-003",
+  "status": "completed",
+  "created_at": "2026-04-01T11:29:25.401447",
+  "updated_at": "2026-04-01T11:29:25.401447",
+  "scenario": "认证失败 + 网络故障",
+  "log_summary": {
+    "total_count": 8,
+    "error_count": 5,
+    "warning_count": 1,
+    "critical_count": 1,
+    "sources": [
+      "api-proxy",
+      "auth-service",
+      "gateway",
+      "monitor"
+    ],
+    "time_range": "2024-05-20 09:00:00 ~ 2024-05-20 09:30:00",
+    "error_messages": [
+      "[ERROR] auth-service: authentication failed for user admin: token expired",
+      "[ERROR] auth-service: authentication failed for user operator: invalid credentials",
+      "[ERROR] api-proxy: Connection refused: upstream service at 10.0.2.100:8080",
+      "[ERROR] api-proxy: Connection reset by peer",
+      "[ERROR] gateway: 503 Service Unavailable for /api/users",
+      "[CRITICAL] monitor: Service health check failed: auth-service unreachable"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-05-20 09:00:00",
+        "level": "INFO",
+        "source": "gateway",
+        "message": "API Gateway started",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:10:00",
+        "level": "ERROR",
+        "source": "auth-service",
+        "message": "authentication failed for user admin: token expired",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:10:05",
+        "level": "ERROR",
+        "source": "auth-service",
+        "message": "authentication failed for user operator: invalid credentials",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:15:00",
+        "level": "WARNING",
+        "source": "auth-service",
+        "message": "Multiple failed login attempts detected",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:20:00",
+        "level": "ERROR",
+        "source": "api-proxy",
+        "message": "Connection refused: upstream service at 10.0.2.100:8080",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:20:01",
+        "level": "ERROR",
+        "source": "api-proxy",
+        "message": "Connection reset by peer",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:25:00",
+        "level": "ERROR",
+        "source": "gateway",
+        "message": "503 Service Unavailable for /api/users",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-05-20 09:30:00",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "Service health check failed: auth-service unreachable",
+        "metadata": {}
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [
+      {
+        "fault_type": "网络连接故障",
+        "severity": "high",
+        "description": "检测到网络连接故障相关问题",
+        "affected_component": "网络/连接池",
+        "root_cause": "目标服务不可达或网络异常，可能是服务宕机或防火墙规则变更",
+        "evidence": [
+          "[ERROR] api-proxy: Connection refused: upstream service at 10.0.2.100:8080"
+        ]
+      },
+      {
+        "fault_type": "认证/授权故障",
+        "severity": "high",
+        "description": "检测到认证/授权故障相关问题",
+        "affected_component": "安全/权限",
+        "root_cause": "凭据失效或权限配置错误",
+        "evidence": [
+          "[ERROR] auth-service: authentication failed for user admin: token expired",
+          "[ERROR] auth-service: authentication failed for user operator: invalid credentials"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [HIGH] 网络连接故障 - 网络/连接池\n  2. [HIGH] 认证/授权故障 - 安全/权限"
+  },
+  "repair_suggestion": {
+    "actions": [
+      {
+        "action_id": 1,
+        "title": "[网络连接故障] 检查目标服务状态",
+        "description": "确认下游服务是否正常运行",
+        "command": "curl -s -o /dev/null -w '%{http_code}' http://<target>:port/health",
+        "priority": "high",
+        "estimated_impact": "无影响（只读检查）",
+        "risk": "low"
+      },
+      {
+        "action_id": 2,
+        "title": "[网络连接故障] 检查网络连通性",
+        "description": "排查防火墙规则和网络路由",
+        "command": "telnet <target-host> <port> && traceroute <target-host>",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 4,
+        "title": "[认证/授权故障] 检查凭据有效性",
+        "description": "确认 Token/证书是否过期",
+        "command": "检查证书有效期和 Token 过期时间",
+        "priority": "high",
+        "estimated_impact": "无影响",
+        "risk": "low"
+      },
+      {
+        "action_id": 5,
+        "title": "[认证/授权故障] 刷新/轮换凭据",
+        "description": "重新生成或轮换认证凭据",
+        "command": "更新密钥/证书并重启服务",
+        "priority": "high",
+        "estimated_impact": "需要重启服务",
+        "risk": "medium"
+      },
+      {
+        "action_id": 3,
+        "title": "[网络连接故障] 重启连接池",
+        "description": "清理并重建数据库/HTTP 连接池",
+        "command": "应用层触发连接池刷新",
+        "priority": "medium",
+        "estimated_impact": "短暂连接中断",
+        "risk": "low"
+      }
+    ],
+    "summary": "共生成 5 条修复建议，4 条立即处置措施。",
+    "immediate_actions": [
+      "确认下游服务可用性",
+      "检查DNS解析",
+      "确认哪些凭据失效",
+      "检查权限策略变更"
+    ],
+    "preventive_measures": [
+      "配置连接池健康检查",
+      "设置合理的连接超时",
+      "部署多可用区冗余",
+      "配置凭据过期提醒",
+      "实施凭据自动轮换",
+      "使用密钥管理服务"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "session_id": "demo-007",
+  "raw_text": "2024-09-01 06:00:00 INFO [app-server] Application started successfully on port 8080\n2024-09-01 06:00:05 INFO [db-connector] Database connection pool initialized (min=5, max=20)\n2024-09-01 06:01:00 INFO [cache] Redis connection established\n2024-09-01 06:05:00 INFO [scheduler] Scheduled tasks loaded: 12 active jobs\n2024-09-01 06:10:00 INFO [app-server] Incoming request: GET /api/health → 200 OK\n2024-09-01 06:15:00 INFO [app-server] Incoming request: POST /api/data → 201 Created\n2024-09-01 06:20:00 INFO [monitor] System health check: all services healthy",
+  "summary": {
+    "total_count": 7,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "app-server",
+      "cache",
+      "db-connector",
+      "monitor",
+      "scheduler"
+    ],
+    "time_range": "2024-09-01 06:00:00 ~ 2024-09-01 06:20:00",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-09-01 06:00:00",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Application started successfully on port 8080",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:00:05",
+        "level": "INFO",
+        "source": "db-connector",
+        "message": "Database connection pool initialized (min=5, max=20)",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:01:00",
+        "level": "INFO",
+        "source": "cache",
+        "message": "Redis connection established",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:05:00",
+        "level": "INFO",
+        "source": "scheduler",
+        "message": "Scheduled tasks loaded: 12 active jobs",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:10:00",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Incoming request: GET /api/health → 200 OK",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:15:00",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Incoming request: POST /api/data → 201 Created",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-09-01 06:20:00",
+        "level": "INFO",
+        "source": "monitor",
+        "message": "System health check: all services healthy",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:25.413773"
+}

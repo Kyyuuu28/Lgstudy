@@ -1,0 +1,92 @@
+{
+  "session_id": "demo-001",
+  "raw_text": "2024-03-15 10:00:01 INFO [app-server] Application started successfully on port 8080\n2024-03-15 10:05:12 INFO [app-server] Incoming request: GET /api/health\n2024-03-15 10:10:30 WARNING [db-pool] Connection pool usage at 90%\n2024-03-15 10:15:45 ERROR [app-server] Connection refused: Unable to connect to database at 10.0.1.50:3306\n2024-03-15 10:15:46 ERROR [app-server] java.sql.SQLException: Connection timed out\n2024-03-15 10:20:00 ERROR [worker-2] OutOfMemoryError: Java heap space\n2024-03-15 10:20:01 CRITICAL [monitor] System memory usage exceeded 95%\n2024-03-15 10:25:00 ERROR [app-server] Request timeout after 30000ms for /api/orders\n2024-03-15 10:30:00 CRITICAL [process-monitor] Worker process killed by OOM Killer (PID: 54321)",
+  "summary": {
+    "total_count": 9,
+    "error_count": 4,
+    "warning_count": 1,
+    "critical_count": 2,
+    "sources": [
+      "app-server",
+      "db-pool",
+      "monitor",
+      "process-monitor",
+      "worker-2"
+    ],
+    "time_range": "2024-03-15 10:00:01 ~ 2024-03-15 10:30:00",
+    "error_messages": [
+      "[ERROR] app-server: Connection refused: Unable to connect to database at 10.0.1.50:3306",
+      "[ERROR] app-server: java.sql.SQLException: Connection timed out",
+      "[ERROR] worker-2: OutOfMemoryError: Java heap space",
+      "[CRITICAL] monitor: System memory usage exceeded 95%",
+      "[ERROR] app-server: Request timeout after 30000ms for /api/orders",
+      "[CRITICAL] process-monitor: Worker process killed by OOM Killer (PID: 54321)"
+    ],
+    "parsed_logs": [
+      {
+        "timestamp": "2024-03-15 10:00:01",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Application started successfully on port 8080",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:05:12",
+        "level": "INFO",
+        "source": "app-server",
+        "message": "Incoming request: GET /api/health",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:10:30",
+        "level": "WARNING",
+        "source": "db-pool",
+        "message": "Connection pool usage at 90%",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:15:45",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "Connection refused: Unable to connect to database at 10.0.1.50:3306",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:15:46",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "java.sql.SQLException: Connection timed out",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:20:00",
+        "level": "ERROR",
+        "source": "worker-2",
+        "message": "OutOfMemoryError: Java heap space",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:20:01",
+        "level": "CRITICAL",
+        "source": "monitor",
+        "message": "System memory usage exceeded 95%",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:25:00",
+        "level": "ERROR",
+        "source": "app-server",
+        "message": "Request timeout after 30000ms for /api/orders",
+        "metadata": {}
+      },
+      {
+        "timestamp": "2024-03-15 10:30:00",
+        "level": "CRITICAL",
+        "source": "process-monitor",
+        "message": "Worker process killed by OOM Killer (PID: 54321)",
+        "metadata": {}
+      }
+    ]
+  },
+  "collected_at": "2026-04-01T11:29:22.566567"
+}

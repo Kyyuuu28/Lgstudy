@@ -1,0 +1,32 @@
+{
+  "session_id": "demo-002",
+  "diagnosis": {
+    "faults": [
+      {
+        "fault_type": "磁盘空间不足",
+        "severity": "critical",
+        "description": "检测到磁盘空间不足相关问题",
+        "affected_component": "磁盘存储",
+        "root_cause": "磁盘使用率达到上限，日志或临时文件未及时清理",
+        "evidence": [
+          "[ERROR] disk-monitor: disk full: No space left on device",
+          "[ERROR] backup-agent: Cannot create backup: disk full"
+        ]
+      },
+      {
+        "fault_type": "文件缺失",
+        "severity": "medium",
+        "description": "检测到文件缺失相关问题",
+        "affected_component": "文件系统",
+        "root_cause": "依赖的配置文件或资源文件不存在",
+        "evidence": [
+          "[ERROR] config-loader: FileNotFoundError: No such file or directory: '/etc/app/config.yml'"
+        ]
+      }
+    ],
+    "overall_health": "危险",
+    "risk_level": "critical",
+    "summary": "发现 2 个故障:\n  1. [CRITICAL] 磁盘空间不足 - 磁盘存储\n  2. [MEDIUM] 文件缺失 - 文件系统"
+  },
+  "diagnosed_at": "2026-04-01T11:29:25.398445"
+}
