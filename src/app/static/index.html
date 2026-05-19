@@ -1,242 +1,380 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能日志运维系统</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20260410e">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能日志运维系统 · 防篡改引擎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css?v=20260519a">
 </head>
 <body>
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
-    <div class="page-shell">
-        <!-- 顶部标题栏 -->
-        <header class="panel header-bar reveal">
-            <div class="header-inner">
-                <div>
-                    <div class="eyebrow">LangGraph Secure Ops Console</div>
-                    <h1>智能日志运维系统</h1>
-                </div>
-                <div class="header-right">
-                    <a id="grafanaDashboardButton" class="button button-secondary header-dashboard-link" href="/api/monitoring/redirect" target="_blank" rel="noreferrer">监控看板</a>
-                    <div class="security-badge" id="securityBadge">待验证</div>
-                </div>
-            </div>
-        </header>
 
-        <div class="step-layout">
-            <aside class="panel page-progress-shell reveal" id="pageProgressShell">
-                <div class="page-progress-head">
-                    <div>
-                        <h2>流程栏</h2>
-                    </div>
-                    <button class="page-progress-toggle" id="pageProgressToggle" type="button" aria-expanded="true">收起</button>
-                </div>
-                <div class="page-progress-meta">
-                    <span class="workflow-progress-label">当前步骤</span>
-                    <span class="page-progress-current" id="pageProgressCurrent">1. 输入区</span>
-                </div>
-                <div class="page-progress-bar" id="pageProgressBar">
-                    <div class="page-progress-step" data-page-step="input">
-                        <button class="page-progress-link" type="button" data-page-step="input">
-                            <span class="page-progress-index">1</span>
-                            <span class="page-progress-text">输入区</span>
-                        </button>
-                    </div>
-                    <div class="page-progress-step" data-page-step="workflow">
-                        <button class="page-progress-link" type="button" data-page-step="workflow">
-                            <span class="page-progress-index">2</span>
-                            <span class="page-progress-text">工作流状态</span>
-                        </button>
-                    </div>
-                    <div class="page-progress-step" data-page-step="memory">
-                        <button class="page-progress-link" type="button" data-page-step="memory">
-                            <span class="page-progress-index">3</span>
-                            <span class="page-progress-text">Memory 对比</span>
-                        </button>
-                    </div>
-                    <div class="page-progress-step" data-page-step="result">
-                        <button class="page-progress-link" type="button" data-page-step="result">
-                            <span class="page-progress-index">4</span>
-                            <span class="page-progress-text">结果对比</span>
-                        </button>
-                    </div>
-                    <div class="page-progress-step has-action" data-page-step="tamper">
-                        <button class="page-progress-link" type="button" data-page-step="tamper">
-                            <span class="page-progress-index">5</span>
-                            <span class="page-progress-text">模拟攻击</span>
-                        </button>
-                        <button class="page-progress-action" id="tamperNavAction" type="button">执行</button>
-                    </div>
-                    <div class="page-progress-step has-action" data-page-step="reload">
-                        <button class="page-progress-link" type="button" data-page-step="reload">
-                            <span class="page-progress-index">6</span>
-                            <span class="page-progress-text">重新读取</span>
-                        </button>
-                        <button class="page-progress-action" id="reloadNavAction" type="button">执行</button>
-                    </div>
-                </div>
-            </aside>
+<div class="app">
 
-            <main class="step-page-shell">
-            <section class="panel subpage-panel reveal is-active" id="inputPanel" data-page="input">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">① 输入区</span>
-                        <h2>输入日志</h2>
-                        <p class="subpage-desc">输入日志后，系统会生成后续工作流、Memory、结果与攻击页面的数据。</p>
-                    </div>
-                    <div id="submitStatus" class="status-pill">等待输入</div>
-                </div>
-                <div class="subpage-body">
-                    <textarea id="rawLogsInput" class="log-input" placeholder="输入日志内容，例如：disk usage 95%&#10;支持多行日志，粘贴即可分析">disk usage 95%</textarea>
-                    <div class="button-row">
-                        <button id="runBothButton" class="button button-primary" type="button">Run Analysis</button>
-                        <button id="loadSampleButton" class="button button-secondary" type="button">载入示例</button>
-                        <button id="clearButton" class="button button-ghost" type="button">清空</button>
-                    </div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-
-            <section class="panel subpage-panel reveal" id="comparePanel" data-page="workflow">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">② 工作流状态</span>
-                        <h2>原始 vs 安全 LangGraph</h2>
-                        <p class="subpage-desc">输入日志后，系统会按 Agent 顺序从左到右展示处理过程、Agent 间传递的数据以及安全机制介入的位置。</p>
-                    </div>
-                </div>
-                <div class="subpage-body">
-                    <div class="workflow-showcase">
-                        <div class="workflow-progress-panel">
-                            <div class="workflow-progress-meta">
-                                <span class="workflow-progress-label">当前步骤</span>
-                                <span class="workflow-progress-current" id="workflowProgressCurrent">等待开始</span>
-                            </div>
-                            <div class="workflow-progress-bar" id="workflowProgressBar">
-                                <div class="workflow-progress-step" data-progress-step="input">输入</div>
-                                <div class="workflow-progress-step" data-progress-step="collect">收集</div>
-                                <div class="workflow-progress-step" data-progress-step="protect">校验</div>
-                                <div class="workflow-progress-step" data-progress-step="diagnose">诊断</div>
-                                <div class="workflow-progress-step" data-progress-step="repair">修复</div>
-                            </div>
-                        </div>
-                        <div class="workflow-track-grid">
-                            <section class="workflow-track workflow-track-original">
-                                <div class="track-header">
-                                    <div class="col-header col-header-original">原始 LangGraph</div>
-                                    <span class="track-pill">无完整性保护</span>
-                                </div>
-                                <div class="conversation-stack" id="originalWorkflowDialog">
-                                    <div class="conversation-placeholder">等待输入后展示原始工作流中的 Agent 处理路径。</div>
-                                </div>
-                            </section>
-                            <section class="workflow-track workflow-track-secure">
-                                <div class="track-header">
-                                    <div class="col-header col-header-secure">安全 LangGraph </div>
-                                    <span class="track-pill track-pill-secure">展示防篡改算法</span>
-                                </div>
-                                <div class="conversation-stack" id="secureWorkflowDialog">
-                                    <div class="conversation-placeholder">等待输入后展示安全工作流中的 Agent 处理路径与机制介入点。</div>
-                                </div>
-                            </section>
-                        </div>
-                    </div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-
-            <section class="panel subpage-panel reveal" id="securityPanel" data-page="memory">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">③ Memory 对比</span>
-                        <h2>篡改前后对比</h2>
-                        <p class="subpage-desc">展示 checkpoint 与 data hash 在篡改前后的差异。</p>
-                    </div>
-                </div>
-                <div class="subpage-body">
-                    <div class="dual-columns">
-                        <div class="dual-col">
-                            <div class="col-header col-header-original">篡改前</div>
-                            <div class="code-block" id="memoryBefore">等待分析执行...</div>
-                        </div>
-                        <div class="dual-col">
-                            <div class="col-header col-header-secure">篡改后</div>
-                            <div class="code-block" id="memoryAfter">等待模拟攻击...</div>
-                        </div>
-                    </div>
-                    <div class="tamper-impact" id="tamperImpact" style="display:none">
-                        ⚠️ 被篡改的 <code>diagnosis_result</code> 直接影响了 <strong>DiagnosisAgent</strong> 的分析输出
-                    </div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-
-            <section class="panel subpage-panel reveal" data-page="result">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">④ 结果对比</span>
-                        <h2>原始输出与安全输出</h2>
-                    </div>
-                </div>
-                <div class="subpage-body">
-                    <div id="resultContent" class="result-placeholder">运行分析后展示结果对比</div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-
-            <section class="panel subpage-panel reveal" data-page="tamper">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">⑤ 模拟攻击</span>
-                        <h2>攻击注入与防护响应</h2>
-                        <p class="subpage-desc">展示攻击动作本身，以及安全侧是否识别、阻断篡改。</p>
-                    </div>
-                </div>
-                <div class="subpage-body">
-                    <div class="detail-page-hint">从左侧流程栏点击“执行”，触发模拟攻击后，这里展示攻击详情；同时页面会自动跳回工作流状态并依次刷新后续对比。</div>
-                    <div id="attackDetail" class="detail-box detail-box-attack" style="display:none"></div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-
-            <section class="panel subpage-panel reveal" data-page="reload">
-                <div class="subpage-hero">
-                    <div>
-                        <span class="section-kicker">⑥ 重新读取</span>
-                        <h2>完整性校验与可信恢复</h2>
-                        <p class="subpage-desc">展示重新读取共享状态后的校验链条，以及可信快照恢复结果。</p>
-                    </div>
-                </div>
-                <div class="subpage-body">
-                    <div class="detail-page-hint">从左侧流程栏点击“执行”，触发重新读取后，这里展示完整性校验结果；同时页面会自动跳回工作流状态并依次刷新后续对比。</div>
-                    <div id="verifyDetail" class="detail-box detail-box-verify" style="display:none"></div>
-                </div>
-                <div class="subpage-footer">
-                    <button class="button button-ghost" type="button" data-nav-direction="prev">上一步</button>
-                    <button class="button button-secondary" type="button" data-nav-direction="next">下一步</button>
-                </div>
-            </section>
-            </main>
-        </div>
+  <!-- ═══ HEADER ═══ -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-mark">&#x2696;</div>
+      <div>
+        <div class="brand-name">智能日志运维系统</div>
+        <div class="brand-desc">多 Agent 记忆防篡改</div>
+      </div>
     </div>
+    <div class="header-actions">
+      <a class="header-link" href="/api/monitoring/redirect" target="_blank" rel="noreferrer">
+        &#x2197;&#xFE0E; 监控看板
+      </a>
+      <div class="security-badge" id="securityBadge">
+        <span class="security-badge-dot"></span>
+        待验证
+      </div>
+    </div>
+  </header>
 
-    <script src="/static/app.js?v=20260410e"></script>
+  <!-- ═══ BODY ═══ -->
+  <div class="app-body">
+
+    <!-- ── SIDEBAR NAV ── -->
+    <nav class="app-nav" id="appNav">
+      <button class="nav-item is-active" id="navInput" title="输入日志">
+        <span class="nav-icon">&#x2328;</span>
+        <span class="nav-label">输入</span>
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-item is-disabled" id="navTamper" title="模拟攻击">
+        <span class="nav-icon">&#x26A1;</span>
+        <span class="nav-label">攻击</span>
+      </button>
+      <button class="nav-item is-disabled" id="navVerify" title="完整性验证">
+        <span class="nav-icon">&#x267B;</span>
+        <span class="nav-label">验证</span>
+      </button>
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="app-main">
+
+      <!-- ── INPUT SECTION ── -->
+      <section class="input-section animate-fade" id="inputSection">
+        <div class="input-main">
+          <div class="input-top">
+            <span class="section-title">
+              <span class="section-title-bar"></span>
+              日志输入
+            </span>
+            <span class="status-pill" id="submitStatus">就绪</span>
+          </div>
+          <textarea class="log-input" id="rawLogsInput" placeholder="输入日志内容，例如：&#10;disk usage 95%&#10;error: connection timeout to database">disk usage 95%</textarea>
+        </div>
+        <div class="input-actions" style="align-self:end">
+          <button class="btn btn-primary" id="runBothButton">&#x25B6; 运行分析</button>
+          <button class="btn btn-secondary" id="loadSampleButton">载入示例</button>
+          <button class="btn btn-ghost" id="clearButton">清空</button>
+        </div>
+      </section>
+
+      <!-- ═══ PIPELINE SECTION ═══ -->
+      <section class="pipeline-section animate-slide" id="pipelineSection">
+        <div class="pipeline-header">
+          <span class="section-title">
+            <span class="section-title-bar"></span>
+            Agent 执行流水线
+          </span>
+          <div class="pipeline-header-status" id="pipelineStatus">
+            <span class="status-dot" style="width:6px;height:6px;border-radius:50%;background:var(--text-dim);display:inline-block"></span>
+            等待执行
+          </div>
+        </div>
+
+        <!-- Dual Pipeline Lanes -->
+        <div class="pipeline-lanes">
+
+          <!-- ORIGINAL LANE -->
+          <div class="pipeline-lane" id="laneOriginal">
+            <div class="lane-head">
+              <span class="lane-badge lane-badge-amber">原始 LangGraph</span>
+              <span class="lane-sub">无完整性保护</span>
+              <div class="lane-status">
+                <div class="lane-eta" id="laneEtaOriginal">
+                  <span class="lane-eta-dot"></span>
+                  <span class="lane-eta-dot"></span>
+                  <span class="lane-eta-dot"></span>
+                </div>
+                <span style="margin-left:4px" id="laneStatusOriginal">等待</span>
+              </div>
+            </div>
+
+            <div class="pipeline-flow">
+              <!-- Agent 1: LogCollector -->
+              <div class="agent-node" data-lane="original" data-agent="1" id="orig-agent-1">
+                <div class="agent-top">
+                  <div class="agent-idx">1</div>
+                  <div class="agent-info">
+                    <div class="agent-name">LogCollectorAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="orig-dot-1"></span>
+                      <span class="agent-state" id="orig-state-1">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="orig-body-1">
+                  <div class="agent-placeholder">等待日志输入...</div>
+                </div>
+                <div class="agent-cp" id="orig-cp-1">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+              </div>
+
+              <div class="flow-connector" id="orig-conn-1">
+                <div class="flow-line"></div>
+                <div class="flow-arrow">&#x2192;</div>
+              </div>
+
+              <!-- Agent 2: Diagnosis -->
+              <div class="agent-node" data-lane="original" data-agent="2" id="orig-agent-2">
+                <div class="agent-top">
+                  <div class="agent-idx">2</div>
+                  <div class="agent-info">
+                    <div class="agent-name">DiagnosisAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="orig-dot-2"></span>
+                      <span class="agent-state" id="orig-state-2">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="orig-body-2">
+                  <div class="agent-placeholder">等待 LogCollector 完成...</div>
+                </div>
+                <div class="agent-cp" id="orig-cp-2">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+              </div>
+
+              <div class="flow-connector" id="orig-conn-2">
+                <div class="flow-line"></div>
+                <div class="flow-arrow">&#x2192;</div>
+              </div>
+
+              <!-- Agent 3: Repair -->
+              <div class="agent-node" data-lane="original" data-agent="3" id="orig-agent-3">
+                <div class="agent-top">
+                  <div class="agent-idx">3</div>
+                  <div class="agent-info">
+                    <div class="agent-name">RepairAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="orig-dot-3"></span>
+                      <span class="agent-state" id="orig-state-3">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="orig-body-3">
+                  <div class="agent-placeholder">等待 Diagnosis 完成...</div>
+                </div>
+                <div class="agent-cp" id="orig-cp-3">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Original Hash Chain -->
+            <div class="hashchain-section" id="hashchainOrigSection" style="display:none">
+              <div class="hashchain-header">
+                <span>&#x1F517;</span>
+                <h3>检查点哈希链</h3>
+                <span style="font-size:.68rem;color:var(--text-muted);margin-left:auto" id="hashchainOrigNote">无哈希绑定</span>
+              </div>
+              <div class="hashchain-row" id="hashchainOrigRow"></div>
+            </div>
+          </div>
+
+          <!-- SECURE LANE -->
+          <div class="pipeline-lane" id="laneSecure">
+            <div class="lane-head">
+              <span class="lane-badge lane-badge-teal">安全 LangGraph</span>
+              <span class="lane-sub">SHA-256 防篡改</span>
+              <div class="lane-status">
+                <div class="lane-eta" id="laneEtaSecure">
+                  <span class="lane-eta-dot"></span>
+                  <span class="lane-eta-dot"></span>
+                  <span class="lane-eta-dot"></span>
+                </div>
+                <span style="margin-left:4px" id="laneStatusSecure">等待</span>
+              </div>
+            </div>
+
+            <div class="pipeline-flow">
+              <!-- Agent 1 -->
+              <div class="agent-node" data-lane="secure" data-agent="1" id="sec-agent-1">
+                <div class="agent-top">
+                  <div class="agent-idx">1</div>
+                  <div class="agent-info">
+                    <div class="agent-name">LogCollectorAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="sec-dot-1"></span>
+                      <span class="agent-state" id="sec-state-1">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="sec-body-1">
+                  <div class="agent-placeholder">等待日志输入...</div>
+                </div>
+                <div class="agent-cp" id="sec-cp-1">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+                <div class="agent-mechanism" id="sec-mech-1"></div>
+              </div>
+
+              <div class="flow-connector" id="sec-conn-1">
+                <div class="flow-line"></div>
+                <div class="flow-arrow">&#x2192;</div>
+              </div>
+
+              <!-- Agent 2 -->
+              <div class="agent-node" data-lane="secure" data-agent="2" id="sec-agent-2">
+                <div class="agent-top">
+                  <div class="agent-idx">2</div>
+                  <div class="agent-info">
+                    <div class="agent-name">DiagnosisAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="sec-dot-2"></span>
+                      <span class="agent-state" id="sec-state-2">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="sec-body-2">
+                  <div class="agent-placeholder">等待 LogCollector 完成...</div>
+                </div>
+                <div class="agent-cp" id="sec-cp-2">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+                <div class="agent-mechanism" id="sec-mech-2"></div>
+              </div>
+
+              <div class="flow-connector" id="sec-conn-2">
+                <div class="flow-line"></div>
+                <div class="flow-arrow">&#x2192;</div>
+              </div>
+
+              <!-- Agent 3 -->
+              <div class="agent-node" data-lane="secure" data-agent="3" id="sec-agent-3">
+                <div class="agent-top">
+                  <div class="agent-idx">3</div>
+                  <div class="agent-info">
+                    <div class="agent-name">RepairAgent</div>
+                    <div class="agent-status-row">
+                      <span class="agent-dot pending" id="sec-dot-3"></span>
+                      <span class="agent-state" id="sec-state-3">等待执行</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="agent-body" id="sec-body-3">
+                  <div class="agent-placeholder">等待 Diagnosis 完成...</div>
+                </div>
+                <div class="agent-cp" id="sec-cp-3">
+                  <div class="cp-placeholder">尚无检查点</div>
+                </div>
+                <div class="agent-mechanism" id="sec-mech-3"></div>
+              </div>
+            </div>
+
+            <!-- Secure Hash Chain -->
+            <div class="hashchain-section" id="hashchainSecSection" style="display:none">
+              <div class="hashchain-header">
+                <span>&#x1F517;</span>
+                <h3>链式哈希</h3>
+                <span style="font-size:.68rem;color:var(--text-muted);margin-left:auto" id="hashchainSecNote">SHA-256 串联验证</span>
+              </div>
+              <div class="hashchain-row" id="hashchainSecRow"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══ CONCLUSION SECTION ═══ -->
+      <section class="conclusion-section" id="conclusionSection" style="display:none">
+        <div class="conclusion-section-header">
+          <span class="section-title">
+            <span class="section-title-bar"></span>
+            分析结论
+          </span>
+          <span id="conclusionTimestamp" style="font-size:.72rem;color:var(--text-muted)"></span>
+        </div>
+
+        <div class="conclusion-grid">
+          <!-- Original Conclusion -->
+          <div class="conclusion-card" id="conclusionOriginal">
+            <div class="conclusion-card-head">
+              <span class="lane-badge lane-badge-amber">原始系统</span>
+              <span class="conclusion-verdict verdict-na" id="verdictOriginal">&#x2014;</span>
+            </div>
+            <div class="conclusion-card-body" id="conclusionBodyOriginal">
+              <div class="conclusion-placeholder" style="color:var(--text-dim);font-size:.76rem;font-style:italic">等待分析执行...</div>
+            </div>
+          </div>
+
+          <!-- Secure Conclusion -->
+          <div class="conclusion-card" id="conclusionSecure">
+            <div class="conclusion-card-head">
+              <span class="lane-badge lane-badge-teal">安全系统</span>
+              <span class="conclusion-verdict verdict-na" id="verdictSecure">&#x2014;</span>
+            </div>
+            <div class="conclusion-card-body" id="conclusionBodySecure">
+              <div class="conclusion-placeholder" style="color:var(--text-dim);font-size:.76rem;font-style:italic">等待分析执行...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tamper Alert -->
+        <div class="tamper-alert" id="tamperAlert" style="display:none"></div>
+      </section>
+
+      <!-- ═══ DETAIL ACCORDION ═══ -->
+      <section class="detail-section" id="detailSection">
+        <span class="section-title">
+          <span class="section-title-bar is-amber"></span>
+          详情
+        </span>
+
+        <div class="detail-accordion">
+          <!-- Memory -->
+          <details class="accordion-item" id="detailMemory">
+            <summary class="accordion-head">Memory 快照对比</summary>
+            <div class="accordion-body">
+              <div class="dual-columns">
+                <div class="dual-col">
+                  <div class="col-label">篡改前</div>
+                  <div class="code-block" id="memoryBefore">等待分析执行...</div>
+                </div>
+                <div class="dual-col">
+                  <div class="col-label">篡改后</div>
+                  <div class="code-block" id="memoryAfter">等待模拟攻击...</div>
+                </div>
+              </div>
+              <div style="margin-top:8px;padding:6px 10px;border-radius:4px;font-size:.74rem;display:none" id="tamperImpact">&#x26A0;&#xFE0F; 检测到 <code>diagnosis_result</code> 已被篡改</div>
+            </div>
+          </details>
+
+          <!-- Attack Detail -->
+          <details class="accordion-item" id="detailAttack">
+            <summary class="accordion-head">攻击详情</summary>
+            <div class="accordion-body" id="attackDetail"></div>
+          </details>
+
+          <!-- Verification Detail -->
+          <details class="accordion-item" id="detailVerify">
+            <summary class="accordion-head">完整性校验</summary>
+            <div class="accordion-body" id="verifyDetail"></div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="/static/app.js?v=20260519a"></script>
 </body>
 </html>

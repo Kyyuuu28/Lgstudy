@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+*.db
+*.sqlite3
+logs/
+*.log
+
+# Environment variables
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Memory system (auto memory)
+.claude/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage/
