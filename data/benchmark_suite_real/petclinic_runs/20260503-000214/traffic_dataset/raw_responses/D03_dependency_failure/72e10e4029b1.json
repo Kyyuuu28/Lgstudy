@@ -1,0 +1,17 @@
+{
+  "record_id": "72e10e4029b1",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:9999/chatclient",
+  "request_body": null,
+  "status_code": null,
+  "response_body": null,
+  "elapsed_ms": 4016.82,
+  "ok": false,
+  "error": "HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae01798c0>, 'Connection to localhost timed out. (connect timeout=2)'))",
+  "timestamp": "2026-05-03T00:05:53.674",
+  "expected_log_types": [
+    "ERROR",
+    "CONNECTION_REFUSED"
+  ]
+}

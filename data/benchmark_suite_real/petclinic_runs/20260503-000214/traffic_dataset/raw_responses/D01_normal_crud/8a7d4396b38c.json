@@ -1,0 +1,16 @@
+{
+  "record_id": "8a7d4396b38c",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": "<!DOCTYPE html>\n\n<html ng-app=\"petClinicApp\" lang=\"en\">\n\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"/>\n    <meta charset=\"utf-8\"/>\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=0, minimal-ui\"/>\n    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->\n\n    <link rel=\"shortcut icon\" type=\"image/x-icon\" href",
+  "elapsed_ms": 3.81,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:27.758",
+  "expected_log_types": [
+    "INFO"
+  ]
+}

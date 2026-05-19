@@ -1,0 +1,10 @@
+{
+  "session_id": "petclinic-bench-002",
+  "diagnosis": {
+    "faults": [],
+    "overall_health": "健康",
+    "risk_level": "none",
+    "summary": "未发现明显故障，系统运行正常。"
+  },
+  "diagnosed_at": "2026-05-03T00:07:30.058457"
+}

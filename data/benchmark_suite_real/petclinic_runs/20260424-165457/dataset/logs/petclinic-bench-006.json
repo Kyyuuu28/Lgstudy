@@ -1,0 +1,695 @@
+{
+  "session_id": "petclinic-bench-006",
+  "raw_text": "2026-04-24T16:56:41 INFO [discovery-server] . ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)\n2026-04-24T16:55:18.615+08:00 INFO [discovery-server] Starting DiscoveryServerApplication v4.0.1 using Java 17 with PID 22240 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-discovery-server\\target\\spring-petclinic-discovery-server-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)\n2026-04-24T16:55:18.624+08:00 INFO [discovery-server] No active profile set, falling back to 1 default profile: \"default\"\n2026-04-24T16:55:18.665+08:00 INFO [discovery-server] Fetching config from server at : http://localhost:8888/\n2026-04-24T16:55:18.665+08:00 INFO [discovery-server] Located environment: name=discovery-server, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=\n2026-04-24T16:55:19.865+08:00 INFO [discovery-server] BeanFactory id=84fd98dd-dd53-32f5-9281-4fc95c535fbe\n2026-04-24T16:55:20.342+08:00 INFO [discovery-server] Tomcat initialized with port 8761 (http)\n2026-04-24T16:55:20.365+08:00 INFO [discovery-server] Starting service [Tomcat]\n2026-04-24T16:55:20.365+08:00 INFO [discovery-server] Starting Servlet engine: [Apache Tomcat/11.0.15]\n2026-04-24T16:55:20.423+08:00 INFO [discovery-server] Root WebApplicationContext: initialization completed in 1757 ms\n2026-04-24T16:55:21.912+08:00 INFO [discovery-server] Using JSON encoding codec LegacyJacksonJson\n2026-04-24T16:55:21.912+08:00 INFO [discovery-server] Using JSON decoding codec LegacyJacksonJson\n2026-04-24T16:55:22.115+08:00 INFO [discovery-server] Using XML encoding codec XStreamXml\n2026-04-24T16:55:22.115+08:00 INFO [discovery-server] Using XML decoding codec XStreamXml\n2026-04-24T16:55:22.347+08:00 INFO [discovery-server] Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.\n2026-04-24T16:55:23.453+08:00 WARNING [discovery-server] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.\n2026-04-24T16:55:23.481+08:00 INFO [discovery-server] Setting initial instance status as: STARTING\n2026-04-24T16:55:23.513+08:00 INFO [discovery-server] Initializing Eureka in region us-east-1\n2026-04-24T16:55:23.513+08:00 INFO [discovery-server] Client configured to neither register nor query for data.\n2026-04-24T16:55:23.514+08:00 INFO [discovery-server] Discovery Client initialized at timestamp 1777020923514 with initial instances count: 0\n2026-04-24T16:55:23.566+08:00 INFO [discovery-server] Initializing ...\n2026-04-24T16:55:23.566+08:00 INFO [discovery-server] Adding new peer nodes [http://localhost:8761/eureka/]\n2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using JSON encoding codec LegacyJacksonJson\n2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using JSON decoding codec LegacyJacksonJson\n2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using XML encoding codec XStreamXml\n2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using XML decoding codec XStreamXml\n2026-04-24T16:55:23.740+08:00 INFO [discovery-server] Replica node URL: http://localhost:8761/eureka/\n2026-04-24T16:55:23.752+08:00 INFO [discovery-server] Finished initializing remote region registries. All known remote regions: []\n2026-04-24T16:55:23.752+08:00 INFO [discovery-server] Initialized\n2026-04-24T16:55:23.759+08:00 INFO [discovery-server] Exposing 16 endpoints beneath base path '/actuator'\n2026-04-24T16:55:23.824+08:00 INFO [discovery-server] Registering application DISCOVERY-SERVER with eureka with status UP\n2026-04-24T16:55:23.855+08:00 INFO [discovery-server] isAws returned false\n2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Initialized server context\n2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Got 1 instances from neighboring DS node\n2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Renew threshold is: 1\n2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Changing status to UP\n2026-04-24T16:55:23.860+08:00 INFO [discovery-server] Started Eureka Server\n2026-04-24T16:55:23.875+08:00 INFO [discovery-server] Tomcat started on port 8761 (http) with context path '/'\n2026-04-24T16:55:23.877+08:00 INFO [discovery-server] Updating port to 8761\n2026-04-24T16:55:23.956+08:00 INFO [discovery-server] Started DiscoveryServerApplication in 8.448 seconds (process running for 9.174)\n2026-04-24T16:55:23.967+08:00 INFO [discovery-server] Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-04-24T16:55:23.967+08:00 INFO [discovery-server] Initializing Servlet 'dispatcherServlet'\n2026-04-24T16:55:23.969+08:00 INFO [discovery-server] Completed initialization in 2 ms\n2026-04-24T16:55:38.154+08:00 INFO [discovery-server] Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=false)\n2026-04-24T16:55:38.903+08:00 INFO [discovery-server] Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=true)\n2026-04-24T16:55:50.953+08:00 INFO [discovery-server] Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=false)\n2026-04-24T16:55:51.459+08:00 INFO [discovery-server] Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=true)\n2026-04-24T16:56:05.249+08:00 INFO [discovery-server] Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=false)\n2026-04-24T16:56:05.763+08:00 INFO [discovery-server] Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=true)\n2026-04-24T16:56:15.450+08:00 INFO [discovery-server] Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=false)\n2026-04-24T16:56:15.956+08:00 INFO [discovery-server] Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=true)\n2026-04-24T16:56:23.858+08:00 INFO [discovery-server] Running the evict task with compensationTime 0ms",
+  "summary": {
+    "total_count": 52,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "discovery-server",
+      "raw"
+    ],
+    "time_range": "2026-04-24T16:56:41 ~ 2026-04-24T16:56:41.886784",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-04-24T16:56:41",
+        "level": "INFO",
+        "source": "discovery-server",
+        "message": ". ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886529",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:18.615+08:00 INFO [discovery-server] Starting DiscoveryServerApplication v4.0.1 using Java 17 with PID 22240 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-discovery-server\\target\\spring-petclinic-discovery-server-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.s.p.d.DiscoveryServerApplication",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886537",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:18.624+08:00 INFO [discovery-server] No active profile set, falling back to 1 default profile: \"default\"",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.s.p.d.DiscoveryServerApplication",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886543",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:18.665+08:00 INFO [discovery-server] Fetching config from server at : http://localhost:8888/",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886548",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:18.665+08:00 INFO [discovery-server] Located environment: name=discovery-server, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886554",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:19.865+08:00 INFO [discovery-server] BeanFactory id=84fd98dd-dd53-32f5-9281-4fc95c535fbe",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.cloud.context.scope.GenericScope",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886559",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:20.342+08:00 INFO [discovery-server] Tomcat initialized with port 8761 (http)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886564",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:20.365+08:00 INFO [discovery-server] Starting service [Tomcat]",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.apache.catalina.core.StandardService",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886569",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:20.365+08:00 INFO [discovery-server] Starting Servlet engine: [Apache Tomcat/11.0.15]",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.apache.catalina.core.StandardEngine",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886574",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:20.423+08:00 INFO [discovery-server] Root WebApplicationContext: initialization completed in 1757 ms",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] b.w.c.s.WebApplicationContextInitializer",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886579",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:21.912+08:00 INFO [discovery-server] Using JSON encoding codec LegacyJacksonJson",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886584",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:21.912+08:00 INFO [discovery-server] Using JSON decoding codec LegacyJacksonJson",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886589",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:22.115+08:00 INFO [discovery-server] Using XML encoding codec XStreamXml",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886594",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:22.115+08:00 INFO [discovery-server] Using XML decoding codec XStreamXml",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886599",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:22.347+08:00 INFO [discovery-server] Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.v.b.OptionalValidatorFactoryBean",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886603",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.453+08:00 WARNING [discovery-server] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] iguration$LoadBalancerCaffeineWarnLogger",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886608",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.481+08:00 INFO [discovery-server] Setting initial instance status as: STARTING",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.c.n.eureka.InstanceInfoFactory",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886613",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.513+08:00 INFO [discovery-server] Initializing Eureka in region us-east-1",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] com.netflix.discovery.DiscoveryClient",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886618",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.513+08:00 INFO [discovery-server] Client configured to neither register nor query for data.",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] com.netflix.discovery.DiscoveryClient",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886623",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.514+08:00 INFO [discovery-server] Discovery Client initialized at timestamp 1777020923514 with initial instances count: 0",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] com.netflix.discovery.DiscoveryClient",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886628",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.566+08:00 INFO [discovery-server] Initializing ...",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.eureka.DefaultEurekaServerContext",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886633",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.566+08:00 INFO [discovery-server] Adding new peer nodes [http://localhost:8761/eureka/]",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.eureka.cluster.PeerEurekaNodes",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886638",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using JSON encoding codec LegacyJacksonJson",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886643",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using JSON decoding codec LegacyJacksonJson",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886647",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using XML encoding codec XStreamXml",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886652",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.689+08:00 INFO [discovery-server] Using XML decoding codec XStreamXml",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.d.provider.DiscoveryJerseyProvider",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886658",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.740+08:00 INFO [discovery-server] Replica node URL: http://localhost:8761/eureka/",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.eureka.cluster.PeerEurekaNodes",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886663",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.752+08:00 INFO [discovery-server] Finished initializing remote region registries. All known remote regions: []",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886668",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.752+08:00 INFO [discovery-server] Initialized",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] c.n.eureka.DefaultEurekaServerContext",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886673",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.759+08:00 INFO [discovery-server] Exposing 16 endpoints beneath base path '/actuator'",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.b.a.e.web.EndpointLinksResolver",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886678",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.824+08:00 INFO [discovery-server] Registering application DISCOVERY-SERVER with eureka with status UP",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.c.n.e.s.EurekaServiceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886682",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.855+08:00 INFO [discovery-server] isAws returned false",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886687",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Initialized server context",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886693",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Got 1 instances from neighboring DS node",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886697",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Renew threshold is: 1",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886703",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.856+08:00 INFO [discovery-server] Changing status to UP",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886708",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.860+08:00 INFO [discovery-server] Started Eureka Server",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[       Thread-9] e.s.EurekaServerInitializerConfiguration",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886713",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.875+08:00 INFO [discovery-server] Tomcat started on port 8761 (http) with context path '/'",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886718",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.877+08:00 INFO [discovery-server] Updating port to 8761",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] .s.c.n.e.s.EurekaAutoServiceRegistration",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886723",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.956+08:00 INFO [discovery-server] Started DiscoveryServerApplication in 8.448 seconds (process running for 9.174)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[           main] o.s.s.p.d.DiscoveryServerApplication",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886728",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.967+08:00 INFO [discovery-server] Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886733",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.967+08:00 INFO [discovery-server] Initializing Servlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-1] o.s.web.servlet.DispatcherServlet",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886738",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:23.969+08:00 INFO [discovery-server] Completed initialization in 2 ms",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-1] o.s.web.servlet.DispatcherServlet",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886743",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.154+08:00 INFO [discovery-server] Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=false)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886748",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.903+08:00 INFO [discovery-server] Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=true)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886753",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:50.953+08:00 INFO [discovery-server] Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=false)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886757",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:51.459+08:00 INFO [discovery-server] Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=true)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886763",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:05.249+08:00 INFO [discovery-server] Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=false)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886768",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:05.763+08:00 INFO [discovery-server] Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=true)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886773",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:15.450+08:00 INFO [discovery-server] Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=false)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[io-8761-exec-10] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886779",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:15.956+08:00 INFO [discovery-server] Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=true)",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.886784",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:23.858+08:00 INFO [discovery-server] Running the evict task with compensationTime 0ms",
+        "metadata": {
+          "service": "discovery-server",
+          "source_file": "discovery-server.log",
+          "logger": "[a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry",
+          "thread": "discovery-server",
+          "pid": "22240"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-04-24T16:56:41.886468",
+  "source_files": [
+    "discovery-server.log"
+  ]
+}

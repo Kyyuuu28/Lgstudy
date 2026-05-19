@@ -1,0 +1,36 @@
+{
+  "record_id": "a96f8d302923",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/8",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 8,
+    "firstName": "Maria",
+    "lastName": "Escobito",
+    "address": "345 Maple St.",
+    "city": "Madison",
+    "telephone": "6085557683",
+    "pets": [
+      {
+        "id": 10,
+        "name": "Mulligan",
+        "birthDate": "2007-02-23T16:00:00.000Z",
+        "type": {
+          "name": "dog"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 26.76,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:20.449",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY",
+    "SERVICE_CALL"
+  ]
+}

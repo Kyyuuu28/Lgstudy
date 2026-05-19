@@ -1,0 +1,24 @@
+{
+  "record_id": "962e25e0491b",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8080/api/nonexistent-service/data",
+  "request_body": null,
+  "status_code": 404,
+  "response_body": {
+    "timestamp": "2026-05-02T16:05:02.828Z",
+    "path": "/api/nonexistent-service/data",
+    "status": 404,
+    "error": "Not Found",
+    "requestId": "8077435b-68"
+  },
+  "elapsed_ms": 13.41,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:02.820",
+  "expected_log_types": [
+    "WARN",
+    "404",
+    "ROUTING"
+  ]
+}

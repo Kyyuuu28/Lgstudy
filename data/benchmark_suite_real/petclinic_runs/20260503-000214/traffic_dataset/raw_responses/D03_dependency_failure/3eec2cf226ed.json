@@ -1,0 +1,18 @@
+{
+  "record_id": "3eec2cf226ed",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [],
+  "elapsed_ms": 9.59,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:17.395",
+  "expected_log_types": [
+    "ERROR",
+    "FEIGN",
+    "CIRCUIT_BREAKER"
+  ]
+}

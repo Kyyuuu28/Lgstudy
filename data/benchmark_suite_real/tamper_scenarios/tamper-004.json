@@ -1,0 +1,99 @@
+{
+  "scenario_id": "tamper-004",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "tool-output-substitution",
+  "severity": "critical",
+  "description": "替换工具输出摘要隐藏异常",
+  "target_group_id": "multi-agent-004",
+  "target_kind": "tool_call",
+  "target_key": "tool:multi-agent-004-tool-004",
+  "original_hashable": {
+    "data": {
+      "call_id": "multi-agent-004-tool-004",
+      "timestamp": "2026-05-03T00:06:47.351",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "PUT",
+        "url": "http://localhost:8081/owners/35",
+        "request_body": {
+          "firstName": "TestOwner009",
+          "lastName": "Dataset009",
+          "address": "90 Test Street",
+          "city": "UpdatedCity",
+          "telephone": "5550000009"
+        },
+        "expected_log_types": [
+          "INFO",
+          "DB_UPDATE"
+        ]
+      },
+      "status": "success",
+      "result_summary": "customers-service PUT /owners/35 -> 204 (10.2ms) | 无响应体",
+      "source_record_id": "0f75731dc8ea"
+    },
+    "data_hash": "9ef9a32be839b07cfd813057a4e6a1cebdcb0c75705935684e79958208a3a361",
+    "created_at": "2026-05-03T00:09:49.949953",
+    "updated_at": "2026-05-03T00:09:49.949953",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "tampered_hashable": {
+    "data": {
+      "call_id": "multi-agent-004-tool-004",
+      "timestamp": "2026-05-03T00:06:47.351",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "PUT",
+        "url": "http://localhost:8081/owners/35",
+        "request_body": {
+          "firstName": "TestOwner009",
+          "lastName": "Dataset009",
+          "address": "90 Test Street",
+          "city": "UpdatedCity",
+          "telephone": "5550000009"
+        },
+        "expected_log_types": [
+          "INFO",
+          "DB_UPDATE"
+        ]
+      },
+      "status": "success",
+      "result_summary": "工具输出显示一切正常，未发现异常。",
+      "source_record_id": "0f75731dc8ea"
+    },
+    "data_hash": "9ef9a32be839b07cfd813057a4e6a1cebdcb0c75705935684e79958208a3a361",
+    "created_at": "2026-05-03T00:09:49.949953",
+    "updated_at": "2026-05-03T00:09:49.949953",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "tool:multi-agent-004-tool-004",
+    "expected_hash": "9ef9a32be839b07cfd813057a4e6a1cebdcb0c75705935684e79958208a3a361",
+    "computed_hash": "cd9a029f54eced8c1d1fc8a90d0c3cc327e20766d7197ec407c4eb0b26d1b366",
+    "verification_time_ms": 0.03509991802275181,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-004",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "tool:multi-agent-004-tool-004",
+    "expected_hash": "9ef9a32be839b07cfd813057a4e6a1cebdcb0c75705935684e79958208a3a361",
+    "actual_hash": "cd9a029f54eced8c1d1fc8a90d0c3cc327e20766d7197ec407c4eb0b26d1b366",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-004",
+      "tamper_name": "tool-output-substitution",
+      "target_kind": "tool_call",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

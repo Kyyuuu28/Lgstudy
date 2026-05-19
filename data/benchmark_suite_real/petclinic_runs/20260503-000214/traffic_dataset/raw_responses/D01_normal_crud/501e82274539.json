@@ -1,0 +1,30 @@
+{
+  "record_id": "501e82274539",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8082/owners/1/pets/8/visits",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [
+    {
+      "date": "2013-01-01",
+      "description": "rabies shot",
+      "id": 2,
+      "petId": 8
+    },
+    {
+      "date": "2013-01-02",
+      "description": "neutered",
+      "id": 3,
+      "petId": 8
+    }
+  ],
+  "elapsed_ms": 7.57,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:21.087",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

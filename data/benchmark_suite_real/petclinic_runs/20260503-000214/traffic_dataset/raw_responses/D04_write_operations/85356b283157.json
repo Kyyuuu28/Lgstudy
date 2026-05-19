@@ -1,0 +1,25 @@
+{
+  "record_id": "85356b283157",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8082/owners/32/pets/9/visits",
+  "request_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 8 轮"
+  },
+  "status_code": 201,
+  "response_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 8 轮",
+    "id": 12,
+    "petId": 9
+  },
+  "elapsed_ms": 8.96,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:45.319",
+  "expected_log_types": [
+    "INFO",
+    "DB_INSERT"
+  ]
+}

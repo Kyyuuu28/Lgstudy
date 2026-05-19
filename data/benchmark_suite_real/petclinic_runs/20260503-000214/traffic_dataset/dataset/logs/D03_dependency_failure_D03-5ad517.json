@@ -1,0 +1,1582 @@
+[
+  {
+    "log_id": "87208bae25cf",
+    "timestamp": "2026-05-03T00:05:07.450",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (5.4ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 5.39,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "0c640cbebb80",
+    "timestamp": "2026-05-03T00:05:07.655",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (25.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 25.87,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "185eea1bba7e",
+    "timestamp": "2026-05-03T00:05:07.982",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (21.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 21.64,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "0df84bd0af9a",
+    "timestamp": "2026-05-03T00:05:08.054",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (25.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 25.33,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "3435a6795f32",
+    "timestamp": "2026-05-03T00:05:08.129",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (23.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 23.71,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "6ae31152092a",
+    "timestamp": "2026-05-03T00:05:08.204",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (21.5ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 21.5,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "0a3aa54c6cb0",
+    "timestamp": "2026-05-03T00:05:08.276",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (19.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 19.88,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "4d0af1e1cc88",
+    "timestamp": "2026-05-03T00:05:08.346",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4009.24,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "fb0fa14f6452",
+    "timestamp": "2026-05-03T00:05:12.556",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (18.6ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 18.56,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "872add06fdb6",
+    "timestamp": "2026-05-03T00:05:12.775",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1621.8ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1621.81,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "84a535bd6d62",
+    "timestamp": "2026-05-03T00:05:14.698",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (6.7ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 6.65,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "ae1e011d970a",
+    "timestamp": "2026-05-03T00:05:14.905",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (19.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 19.4,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "d8c436284317",
+    "timestamp": "2026-05-03T00:05:15.225",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (20.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 20.02,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "b0e1ad2d518a",
+    "timestamp": "2026-05-03T00:05:15.295",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (21.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 21.73,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "349f9c659ec0",
+    "timestamp": "2026-05-03T00:05:15.367",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (20.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 20.67,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "689ee66ce7c6",
+    "timestamp": "2026-05-03T00:05:15.438",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (21.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 21.64,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "0eaf781d1a96",
+    "timestamp": "2026-05-03T00:05:15.510",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (21.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 21.29,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "3746eb029185",
+    "timestamp": "2026-05-03T00:05:15.582",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4016.36,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "ad71ace87595",
+    "timestamp": "2026-05-03T00:05:19.799",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (9.3ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 9.29,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "68adab25565e",
+    "timestamp": "2026-05-03T00:05:20.009",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1164.2ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1164.23,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "e15a1c31ab3a",
+    "timestamp": "2026-05-03T00:05:21.474",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (7.0ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 6.97,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "99618220f5b0",
+    "timestamp": "2026-05-03T00:05:21.682",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (40.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 40.21,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "a4ae6ce538a5",
+    "timestamp": "2026-05-03T00:05:22.023",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (27.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 27.07,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "132a37abc039",
+    "timestamp": "2026-05-03T00:05:22.100",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (18.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 18.12,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "e2ee40b03cf0",
+    "timestamp": "2026-05-03T00:05:22.169",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (28.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 28.21,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "730e9adfcff9",
+    "timestamp": "2026-05-03T00:05:22.247",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (24.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 24.01,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "9396a4fb1090",
+    "timestamp": "2026-05-03T00:05:22.322",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (20.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 20.03,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "72c7e336e4f6",
+    "timestamp": "2026-05-03T00:05:22.393",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4018.13,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "68c92deff9a3",
+    "timestamp": "2026-05-03T00:05:26.611",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (4.6ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 4.57,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "c93315b38f69",
+    "timestamp": "2026-05-03T00:05:26.816",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (4504.8ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 4504.81,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "10f77f7b658d",
+    "timestamp": "2026-05-03T00:05:31.622",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (7.9ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 7.9,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "d6ca283e0a01",
+    "timestamp": "2026-05-03T00:05:31.831",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (19.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 19.33,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "7f34ff502158",
+    "timestamp": "2026-05-03T00:05:32.151",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (19.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 19.38,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "c998b3146c1d",
+    "timestamp": "2026-05-03T00:05:32.221",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (18.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 18.91,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "666d82b63a61",
+    "timestamp": "2026-05-03T00:05:32.291",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (24.8ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 24.8,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "6f8066aaa18c",
+    "timestamp": "2026-05-03T00:05:32.366",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (32.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 32.13,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "83ba7f695740",
+    "timestamp": "2026-05-03T00:05:32.448",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (25.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 25.3,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "544f6729428c",
+    "timestamp": "2026-05-03T00:05:32.524",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4033.67,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "8b257022077d",
+    "timestamp": "2026-05-03T00:05:36.758",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (10.3ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 10.29,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "e4c7ea945982",
+    "timestamp": "2026-05-03T00:05:36.969",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1139.2ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1139.21,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "4ff4c2a85761",
+    "timestamp": "2026-05-03T00:05:38.409",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (9.4ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 9.4,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "a6d7f30e6d01",
+    "timestamp": "2026-05-03T00:05:38.619",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (29.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 28.97,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "c83e1de59c93",
+    "timestamp": "2026-05-03T00:05:38.948",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (35.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 35.91,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "6f5937da4050",
+    "timestamp": "2026-05-03T00:05:39.035",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (34.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 34.41,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "241b6755d4d1",
+    "timestamp": "2026-05-03T00:05:39.120",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (39.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 39.72,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "8ab9fe53924b",
+    "timestamp": "2026-05-03T00:05:39.210",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (20.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 20.66,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "db8df1983f2a",
+    "timestamp": "2026-05-03T00:05:39.281",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (19.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 19.74,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "8424da916b82",
+    "timestamp": "2026-05-03T00:05:39.351",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4019.99,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "75405a5d95b2",
+    "timestamp": "2026-05-03T00:05:43.572",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (11.3ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 11.35,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "989df577f115",
+    "timestamp": "2026-05-03T00:05:43.784",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1438.0ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1438.05,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "34e17378fe93",
+    "timestamp": "2026-05-03T00:05:45.523",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (10.4ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 10.36,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "4b7b9bf23a58",
+    "timestamp": "2026-05-03T00:05:45.734",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (39.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 39.9,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "689643f59f02",
+    "timestamp": "2026-05-03T00:05:46.074",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (25.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 24.96,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "800152721052",
+    "timestamp": "2026-05-03T00:05:46.149",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (35.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 35.2,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "5503f14944f0",
+    "timestamp": "2026-05-03T00:05:46.236",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (37.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 36.99,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "5fe4f245863a",
+    "timestamp": "2026-05-03T00:05:46.323",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (32.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 32.08,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "ff2cdb7476d3",
+    "timestamp": "2026-05-03T00:05:46.406",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (34.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 33.96,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "126e5775ff92",
+    "timestamp": "2026-05-03T00:05:46.491",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4027.55,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "f5442a851e2a",
+    "timestamp": "2026-05-03T00:05:50.719",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (9.3ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 9.35,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "feb36cbceb00",
+    "timestamp": "2026-05-03T00:05:50.929",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1577.9ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1577.89,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "b075993452ed",
+    "timestamp": "2026-05-03T00:05:52.808",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (5.3ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 5.34,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "0a61e3999398",
+    "timestamp": "2026-05-03T00:05:53.014",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (19.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 19.93,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "68d8c2195323",
+    "timestamp": "2026-05-03T00:05:53.335",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (15.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 15.56,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "ed7b20706c52",
+    "timestamp": "2026-05-03T00:05:53.400",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (15.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 15.7,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "9ed8556c52f9",
+    "timestamp": "2026-05-03T00:05:53.467",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (18.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 18.89,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "f01b426fe030",
+    "timestamp": "2026-05-03T00:05:53.536",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (17.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 17.92,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "1f3808375949",
+    "timestamp": "2026-05-03T00:05:53.605",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (19.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 19.18,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "72e10e4029b1",
+    "timestamp": "2026-05-03T00:05:53.674",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4016.82,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "7600c64d3f76",
+    "timestamp": "2026-05-03T00:05:57.892",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (4.8ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 4.83,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "8e919e9cf14f",
+    "timestamp": "2026-05-03T00:05:58.097",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1560.0ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1559.99,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "dea07fa95fa7",
+    "timestamp": "2026-05-03T00:05:59.958",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (6.3ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 6.3,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "554dca7c506b",
+    "timestamp": "2026-05-03T00:06:00.165",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (18.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 18.01,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "034dfe6163d9",
+    "timestamp": "2026-05-03T00:06:00.483",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (19.5ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 19.48,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "25433a51e34b",
+    "timestamp": "2026-05-03T00:06:00.553",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (23.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 23.93,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "8c1034c61376",
+    "timestamp": "2026-05-03T00:06:00.628",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (17.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 17.32,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "03c78d0afecc",
+    "timestamp": "2026-05-03T00:06:00.696",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (23.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 23.63,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "255b66b6f572",
+    "timestamp": "2026-05-03T00:06:00.770",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (23.8ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 23.76,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "7dddcb44274c",
+    "timestamp": "2026-05-03T00:06:00.844",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4033.19,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "91477bcfe5e9",
+    "timestamp": "2026-05-03T00:06:05.078",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (4.7ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 4.73,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "5fec62c8a49f",
+    "timestamp": "2026-05-03T00:06:05.283",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (3462.7ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 3462.68,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "2cb49c6cd0cc",
+    "timestamp": "2026-05-03T00:06:09.047",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (5.8ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 5.75,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "babb39dba087",
+    "timestamp": "2026-05-03T00:06:09.253",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (36.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 36.04,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "02e180bbd500",
+    "timestamp": "2026-05-03T00:06:09.590",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (34.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 34.9,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "ea650d7ba693",
+    "timestamp": "2026-05-03T00:06:09.675",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (23.0ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 22.98,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "c4f59995a320",
+    "timestamp": "2026-05-03T00:06:09.749",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (21.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 21.57,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "5858f8921b7b",
+    "timestamp": "2026-05-03T00:06:09.821",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (17.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 17.93,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "51fe29f5a3bb",
+    "timestamp": "2026-05-03T00:06:09.889",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (28.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 28.72,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "09d065379893",
+    "timestamp": "2026-05-03T00:06:09.969",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4022.09,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "730f13369e72",
+    "timestamp": "2026-05-03T00:06:14.191",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (5.1ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 5.07,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "4b02273a8efe",
+    "timestamp": "2026-05-03T00:06:14.397",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (2697.3ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 2697.34,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  },
+  {
+    "log_id": "3eec2cf226ed",
+    "timestamp": "2026-05-03T00:06:17.395",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/1/visits?simulate=error → HTTP 200 (9.6ms)",
+    "url": "http://localhost:8082/owners/1/pets/1/visits?simulate=error",
+    "status_code": 200,
+    "elapsed_ms": 9.59,
+    "expected_log_types": [
+      "ERROR",
+      "FEIGN",
+      "CIRCUIT_BREAKER"
+    ]
+  },
+  {
+    "log_id": "4a684841f579",
+    "timestamp": "2026-05-03T00:06:17.605",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (15.7ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 15.68,
+    "expected_log_types": [
+      "WARN",
+      "CIRCUIT_BREAKER",
+      "FALLBACK"
+    ]
+  },
+  {
+    "log_id": "79342afa77b0",
+    "timestamp": "2026-05-03T00:06:17.922",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (15.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 15.19,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "2f761470a147",
+    "timestamp": "2026-05-03T00:06:17.988",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (15.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 15.29,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "ed3194d24659",
+    "timestamp": "2026-05-03T00:06:18.054",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (16.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 16.07,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "a1055c23ed1b",
+    "timestamp": "2026-05-03T00:06:18.121",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (15.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 15.15,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "42ba33f54460",
+    "timestamp": "2026-05-03T00:06:18.187",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (16.5ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 16.48,
+    "expected_log_types": [
+      "INFO",
+      "WARN",
+      "TIMEOUT"
+    ]
+  },
+  {
+    "log_id": "ca5cac263830",
+    "timestamp": "2026-05-03T00:06:18.254",
+    "level": "ERROR",
+    "scenario": "D03_dependency_failure",
+    "source": "unknown-service",
+    "message": "GET http://localhost:9999/chatclient → 连接异常: HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutErr",
+    "url": "http://localhost:9999/chatclient",
+    "status_code": null,
+    "elapsed_ms": 4018.78,
+    "expected_log_types": [
+      "ERROR",
+      "CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "log_id": "f7ca281d1de0",
+    "timestamp": "2026-05-03T00:06:22.473",
+    "level": "WARN",
+    "scenario": "D03_dependency_failure",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE → HTTP 404 (5.3ms)",
+    "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+    "status_code": 404,
+    "elapsed_ms": 5.34,
+    "expected_log_types": [
+      "WARN",
+      "404",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "3a6a5705b854",
+    "timestamp": "2026-05-03T00:06:22.679",
+    "level": "INFO",
+    "scenario": "D03_dependency_failure",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/nonexistent-service/default → HTTP 200 (1734.9ms)",
+    "url": "http://localhost:8888/nonexistent-service/default",
+    "status_code": 200,
+    "elapsed_ms": 1734.9,
+    "expected_log_types": [
+      "ERROR",
+      "CONFIG_NOT_FOUND"
+    ]
+  }
+]

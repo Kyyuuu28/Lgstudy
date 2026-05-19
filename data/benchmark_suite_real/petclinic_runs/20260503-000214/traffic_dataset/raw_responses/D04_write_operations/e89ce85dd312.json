@@ -1,0 +1,26 @@
+{
+  "record_id": "e89ce85dd312",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8081/owners/17/pets",
+  "request_body": {
+    "name": "Pet003",
+    "birthDate": "2022-01-01",
+    "typeId": 5
+  },
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:06:31.006Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners/17/pets"
+  },
+  "elapsed_ms": 4.98,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:31.006",
+  "expected_log_types": [
+    "INFO",
+    "DB_INSERT"
+  ]
+}

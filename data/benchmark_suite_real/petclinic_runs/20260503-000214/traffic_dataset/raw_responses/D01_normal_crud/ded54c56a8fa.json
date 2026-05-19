@@ -1,0 +1,42 @@
+{
+  "record_id": "ded54c56a8fa",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8081/petTypes",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [
+    {
+      "id": 5,
+      "name": "bird"
+    },
+    {
+      "id": 1,
+      "name": "cat"
+    },
+    {
+      "id": 2,
+      "name": "dog"
+    },
+    {
+      "id": 6,
+      "name": "hamster"
+    },
+    {
+      "id": 3,
+      "name": "lizard"
+    },
+    {
+      "id": 4,
+      "name": "snake"
+    }
+  ],
+  "elapsed_ms": 71.42,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:03:54.344",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

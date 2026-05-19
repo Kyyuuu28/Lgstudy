@@ -1,0 +1,19 @@
+{
+  "record_id": "0206cfe6dad7",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8082/pets/visits?petId=99999",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "items": []
+  },
+  "elapsed_ms": 14.84,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:44.922",
+  "expected_log_types": [
+    "INFO",
+    "EMPTY_RESULT"
+  ]
+}

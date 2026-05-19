@@ -1,0 +1,23 @@
+{
+  "record_id": "c41350608eb4",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/actuator/health",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "groups": [
+      "liveness",
+      "readiness"
+    ],
+    "status": "UP"
+  },
+  "elapsed_ms": 8.16,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:26.183",
+  "expected_log_types": [
+    "INFO",
+    "HEALTH_CHECK"
+  ]
+}

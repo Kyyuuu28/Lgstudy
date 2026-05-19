@@ -1,0 +1,18 @@
+{
+  "record_id": "41d9a419303c",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8081/owners/9007",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": null,
+  "elapsed_ms": 5.15,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:56.288",
+  "expected_log_types": [
+    "WARN",
+    "404",
+    "DB_QUERY"
+  ]
+}

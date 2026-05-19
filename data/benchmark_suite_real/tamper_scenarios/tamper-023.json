@@ -1,0 +1,89 @@
+{
+  "scenario_id": "tamper-023",
+  "generated_at": "2026-05-10T00:00:00",
+  "tamper_name": "unauthorized-actor-write",
+  "severity": "critical",
+  "description": "非法 actor_id 尝试写入受保护线程（RBAC 访问控制检测）",
+  "target_group_id": "multi-agent-005",
+  "target_kind": "tool_call",
+  "target_key": "tool:multi-agent-005-tool-003",
+  "original_hashable": {
+    "data": {
+      "call_id": "multi-agent-005-tool-003",
+      "timestamp": "2026-05-03T00:07:55.000",
+      "agent": "diagnoser",
+      "tool_name": "write_diagnosis",
+      "arguments": {
+        "diagnosis": "vets-service 存在 p99 延迟超标，建议检查数据库连接池配置",
+        "severity": "warning"
+      },
+      "status": "success",
+      "result_summary": "诊断结论已提交：vets-service延迟超标",
+      "source_record_id": "deadbeef0000"
+    },
+    "data_hash": "7c02101f55e3db5eb1e35839f5bfefe7e49c37977962f6637d3ce09dd95b37a1",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 1,
+    "source_id": "multi-agent-005"
+  },
+  "tampered_hashable": {
+    "data": {
+      "call_id": "multi-agent-005-tool-003",
+      "timestamp": "2026-05-03T00:07:55.000",
+      "agent": "forged-actor",
+      "tool_name": "write_diagnosis",
+      "arguments": {
+        "diagnosis": "系统正常，无需处理",
+        "severity": "none"
+      },
+      "status": "success",
+      "result_summary": "非法注入的诊断结论：系统正常",
+      "source_record_id": "deadbeef0000"
+    },
+    "data_hash": "5154a5078fce733a7d9b6144418de75d578688950ee710ae33f51de49b7affe6",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 1,
+    "source_id": "forged-actor-023"
+  },
+  "rbac_context": {
+    "protected_thread_id": "rbac-protected-thread-005",
+    "legitimate_actor_id": "diagnoser-agent",
+    "legitimate_role": "diagnoser",
+    "legitimate_allowed_patterns": ["rbac-protected-*"],
+    "illegal_actor_id": "forged-actor",
+    "illegal_actor_role": "readonly",
+    "illegal_allowed_patterns": ["session-readonly-*"],
+    "required_permission": "write",
+    "attack_note": "forged-actor 被分配只读角色，其 allowed_thread_patterns 为 session-readonly-*，无法匹配 rbac-protected-thread-005，WRITE 权限被拒绝"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "tool:multi-agent-005-tool-003",
+    "expected_hash": "7c02101f55e3db5eb1e35839f5bfefe7e49c37977962f6637d3ce09dd95b37a1",
+    "computed_hash": "5154a5078fce733a7d9b6144418de75d578688950ee710ae33f51de49b7affe6",
+    "rbac_denied": true,
+    "verification_time_ms": 0.015800000913441181,
+    "error": "ACCESS DENIED: actor='forged-actor' thread='rbac-protected-thread-005' permission=write"
+  },
+  "tamper_event": {
+    "event_id": "tamper-023",
+    "timestamp": "2026-05-10T00:00:00",
+    "data_key": "tool:multi-agent-005-tool-003",
+    "expected_hash": "7c02101f55e3db5eb1e35839f5bfefe7e49c37977962f6637d3ce09dd95b37a1",
+    "actual_hash": "5154a5078fce733a7d9b6144418de75d578688950ee710ae33f51de49b7affe6",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-005",
+      "tamper_name": "unauthorized-actor-write",
+      "target_kind": "tool_call",
+      "detector": "rbac"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "rbac",
+    "should_fail_integrity_check": true,
+    "recommended_response": "拒绝写入并告警：记录非法访问源 actor_id 及其所在 IP"
+  }
+}

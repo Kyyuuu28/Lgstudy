@@ -1,62 +1,62 @@
 @echo off
-chcp 65001 >nul
-title æ™ºèƒ½æ—¥å¿—è¿ç»´ç³»ç»Ÿ
+chcp 936 >nul
+title ÖÇÄÜÈÕÖ¾ÔËÎ¬ÏµÍ³
 
 echo ============================================
-echo    æ™ºèƒ½æ—¥å¿—è¿ç»´ç³»ç»Ÿ - ä¸€é”®å¯åŠ¨
+echo    ÖÇÄÜÈÕÖ¾ÔËÎ¬ÏµÍ³ - Ò»¼üÆô¶¯
 echo ============================================
 echo.
 
 cd /d "%~dp0"
 
-:: æ£€æŸ¥ Python æ˜¯å¦å¯ç”¨
+:: ¼ì²é Python ÊÇ·ñ´æÔÚ
 python --version >nul 2>&1
 if errorlevel 1 (
-    echo [é”™è¯¯] æœªæ‰¾åˆ° Pythonï¼Œè¯·å…ˆå®‰è£… Python 3.10+ å¹¶æ·»åŠ åˆ° PATH
+    echo [´íÎó] Î´ÕÒµ½ Python£¬ÇëÏÈ°²×° Python 3.10+ ²¢Ìí¼Óµ½ PATH
     pause
     exit /b 1
 )
 
-:: æ£€æŸ¥ä¾èµ–æ˜¯å¦å·²å®‰è£…
+:: ¼ì²éÒÀÀµÊÇ·ñÒÑ°²×°
 python -c "import fastapi, uvicorn, langgraph" >nul 2>&1
 if errorlevel 1 (
-    echo [æç¤º] æ­£åœ¨å®‰è£…é¡¹ç›®ä¾èµ–...
+    echo [ÌáÊ¾] ÕıÔÚ°²×°ÏîÄ¿ÒÀÀµ...
     pip install -r requirements.txt
     if errorlevel 1 (
-        echo [é”™è¯¯] ä¾èµ–å®‰è£…å¤±è´¥ï¼Œè¯·æ£€æŸ¥ requirements.txt
+        echo [´íÎó] ÒÀÀµ°²×°Ê§°Ü£¬Çë¼ì²é requirements.txt
         pause
         exit /b 1
     )
-    echo [å®Œæˆ] ä¾èµ–å®‰è£…æˆåŠŸ
+    echo [Íê³É] ÒÀÀµ°²×°³É¹¦
     echo.
 )
 
-:: åˆ›å»ºå¿…è¦ç›®å½•
+:: ´´½¨±ØÒªÄ¿Â¼
 if not exist "data" mkdir data
 if not exist "logs" mkdir logs
 
-:: å¯åŠ¨ Redisï¼ˆå¦‚æœæœªè¿è¡Œï¼‰
-echo [æ£€æŸ¥] Redis æœåŠ¡...
+:: ¼ì²é Redis£¨ÈçÎ´ÔËĞĞÔòÆô¶¯£©
+echo [¼ì²é] Redis ×´Ì¬...
 D:\Redis\redis\redis-cli.exe ping >nul 2>&1
 if errorlevel 1 (
-    echo [å¯åŠ¨] æ­£åœ¨å¯åŠ¨ Redis æœåŠ¡...
+    echo [Æô¶¯] ÕıÔÚÆô¶¯ Redis ·şÎñ...
     start /min "" "D:\Redis\redis\redis-server.exe"
     timeout /t 2 /nobreak >nul
     D:\Redis\redis\redis-cli.exe ping >nul 2>&1
     if errorlevel 1 (
-        echo [è­¦å‘Š] Redis å¯åŠ¨å¤±è´¥ï¼Œç³»ç»Ÿå°†é™çº§ä¸º MySQL ç›´è¯»æ¨¡å¼
+        echo [¾¯¸æ] Redis Æô¶¯Ê§°Ü£¬ÏµÍ³½«½µ¼¶Îª MySQL Ö±Á¬Ä£Ê½
     ) else (
-        echo [å®Œæˆ] Redis å·²å¯åŠ¨
+        echo [Íê³É] Redis ÒÑÆô¶¯
     )
 ) else (
-    echo [å®Œæˆ] Redis å·²åœ¨è¿è¡Œ
+    echo [Íê³É] Redis ÒÑÔÚÔËĞĞ
 )
 echo.
 
-echo [å¯åŠ¨] æœåŠ¡åœ°å€: http://localhost:8000
-echo [å¯åŠ¨] æŒ‰ Ctrl+C åœæ­¢æœåŠ¡
+echo [Æô¶¯] ·şÎñµØÖ·: http://localhost:8000
+echo [Æô¶¯] °´ Ctrl+C Í£Ö¹·şÎñ
 echo.
 
-python -m uvicorn src.app.api:app --host 0.0.0.0 --port 8000 --reload
+python -m uvicorn src.app.api:app --host 127.0.0.1 --port 8000 --reload
 
 pause

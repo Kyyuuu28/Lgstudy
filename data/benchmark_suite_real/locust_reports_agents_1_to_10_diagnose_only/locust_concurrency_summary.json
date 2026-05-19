@@ -1,0 +1,128 @@
+{
+  "host": "http://127.0.0.1:8000",
+  "run_time": "20s",
+  "spawn_rate": 2.0,
+  "request_name": "POST /api/diagnose",
+  "results": [
+    {
+      "users": 1,
+      "request_name": "POST /api/diagnose",
+      "request_count": 7,
+      "failure_count": 0,
+      "avg_response_time_ms": 456.3391857082024,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 2,
+      "request_name": "POST /api/diagnose",
+      "request_count": 8,
+      "failure_count": 0,
+      "avg_response_time_ms": 577.9806374921463,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 3,
+      "request_name": "POST /api/diagnose",
+      "request_count": 11,
+      "failure_count": 0,
+      "avg_response_time_ms": 665.0335000065917,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 4,
+      "request_name": "POST /api/diagnose",
+      "request_count": 19,
+      "failure_count": 0,
+      "avg_response_time_ms": 872.53685791266,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 5,
+      "request_name": "POST /api/diagnose",
+      "request_count": 20,
+      "failure_count": 0,
+      "avg_response_time_ms": 1000.256335013546,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 6,
+      "request_name": "POST /api/diagnose",
+      "request_count": 21,
+      "failure_count": 0,
+      "avg_response_time_ms": 1184.7162571391978,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 7,
+      "request_name": "POST /api/diagnose",
+      "request_count": 21,
+      "failure_count": 0,
+      "avg_response_time_ms": 1506.1823666716616,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 8,
+      "request_name": "POST /api/diagnose",
+      "request_count": 22,
+      "failure_count": 0,
+      "avg_response_time_ms": 1759.6653227175755,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 9,
+      "request_name": "POST /api/diagnose",
+      "request_count": 21,
+      "failure_count": 0,
+      "avg_response_time_ms": 1954.3710619078151,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    },
+    {
+      "users": 10,
+      "request_name": "POST /api/diagnose",
+      "request_count": 22,
+      "failure_count": 0,
+      "avg_response_time_ms": 2184.2945045526985,
+      "error_rate": 0.0,
+      "success_rate": 1.0,
+      "conflict_count": 0,
+      "has_conflict": false,
+      "total_failures_logged": 0
+    }
+  ]
+}

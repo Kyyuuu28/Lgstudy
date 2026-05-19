@@ -1,0 +1,17 @@
+{
+  "record_id": "545dae74039e",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/9008",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": null,
+  "elapsed_ms": 21.94,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:58.275",
+  "expected_log_types": [
+    "WARN",
+    "CIRCUIT_BREAKER"
+  ]
+}

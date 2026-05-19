@@ -1,0 +1,36 @@
+{
+  "record_id": "f01b426fe030",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/4",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 4,
+    "firstName": "Harold",
+    "lastName": "Davis",
+    "address": "563 Friendly St.",
+    "city": "Windsor",
+    "telephone": "6085553198",
+    "pets": [
+      {
+        "id": 5,
+        "name": "Iggy",
+        "birthDate": "2010-11-29T16:00:00.000Z",
+        "type": {
+          "name": "lizard"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 17.92,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:53.536",
+  "expected_log_types": [
+    "INFO",
+    "WARN",
+    "TIMEOUT"
+  ]
+}

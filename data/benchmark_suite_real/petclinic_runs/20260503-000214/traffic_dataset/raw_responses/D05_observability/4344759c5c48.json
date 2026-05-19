@@ -1,0 +1,2883 @@
+{
+  "record_id": "4344759c5c48",
+  "scenario": "D05_observability",
+  "method": "GET",
+  "url": "http://localhost:8081/actuator/loggers",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "levels": [
+      "OFF",
+      "ERROR",
+      "WARN",
+      "INFO",
+      "DEBUG",
+      "TRACE"
+    ],
+    "loggers": {
+      "ROOT": {
+        "configuredLevel": "INFO",
+        "effectiveLevel": "INFO"
+      },
+      "_org": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web.servlet.HandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web.servlet.HandlerMapping.Mappings": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web.util": {
+        "effectiveLevel": "INFO"
+      },
+      "_org.springframework.web.util.RfcUriParser": {
+        "effectiveLevel": "INFO"
+      },
+      "com": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.appinfo": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.appinfo.ApplicationInfoManager": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.appinfo.InstanceInfo": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.appinfo.providers": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.appinfo.providers.Archaius1VipAddressResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.DiscoveryClient": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.DiscoveryManager": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.InstanceInfoReplicator": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.InstanceRegionChecker": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.TimedSupervisorTask": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.converters": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.converters.jackson": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.converters.jackson.builder": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.converters.jackson.builder.ApplicationsJacksonBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.endpoint.EndpointUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver.AsyncResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver.ResolverUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver.aws": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver.aws.ConfigClusterResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.resolver.aws.ZoneAffinityClusterResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport.EurekaHttpClients": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport.decorator": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.spectator": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.spectator.api": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.spectator.api.Registry": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.spectator.api.patterns": {
+        "effectiveLevel": "INFO"
+      },
+      "com.netflix.spectator.api.patterns.PolledMeter": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.HikariConfig": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.HikariDataSource": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool.HikariPool": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool.PoolBase": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool.PoolEntry": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool.ProxyConnection": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.pool.ProxyLeakTask": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.util": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.util.ConcurrentBag": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.util.DriverDataSource": {
+        "effectiveLevel": "INFO"
+      },
+      "com.zaxxer.hikari.util.UtilityElf": {
+        "effectiveLevel": "INFO"
+      },
+      "io": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.common": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.common.util": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.common.util.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.common.util.internal.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.common.util.internal.logging.InternalLoggerFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.aop": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.aop.TimedAspect": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.AbstractTimer": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.MeterRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.binder": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.binder.jvm": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.binder.jvm.ExecutorServiceMetrics": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.binder.jvm.JvmGcMetrics": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.core.instrument.internal.DefaultGauge": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.observation": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.observation.SimpleObservation": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.observation.SimpleObservation$SimpleScope": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.observation.contextpropagation": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.observation.contextpropagation.ObservationThreadLocalAccessor": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.prometheusmetrics": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.prometheusmetrics.PrometheusMeterRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.tracing": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.tracing.handler": {
+        "effectiveLevel": "INFO"
+      },
+      "io.micrometer.tracing.handler.PropagatingSenderTracingObservationHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "net": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.boot": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.boot.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.boot.autoconfigure.DataSourceObservationAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.boot.autoconfigure.DataSourceObservationAutoConfiguration$OnTraceTypeCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.boot.autoconfigure.DataSourceProxyBuilderConfigurer": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.tracing": {
+        "effectiveLevel": "INFO"
+      },
+      "net.ttddyy.observation.tracing.DataSourceObservationListener": {
+        "effectiveLevel": "INFO"
+      },
+      "org": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.ContainerBase": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.ContainerBase.[Tomcat]": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.ContainerBase.[Tomcat].[localhost]": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/].[dispatcherServlet]": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.StandardEngine": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.core.StandardService": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.startup": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.startup.DigesterFactory": {
+        "configuredLevel": "ERROR",
+        "effectiveLevel": "ERROR"
+      },
+      "org.apache.catalina.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.catalina.util.LifecycleBase": {
+        "configuredLevel": "ERROR",
+        "effectiveLevel": "ERROR"
+      },
+      "org.apache.coyote": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.coyote.http11": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.coyote.http11.Http11NioProtocol": {
+        "configuredLevel": "WARN",
+        "effectiveLevel": "WARN"
+      },
+      "org.apache.hc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.headers": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.DefaultAuthenticationStrategy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.auth": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.auth.AuthCacheKeeper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.auth.AuthenticationHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.CloseableHttpClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.ConnectExec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.InternalHttpClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.MainClientExec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.ProtocolExec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.classic.RedirectExec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.cookie": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.cookie.PublicSuffixDomainFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.io": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.io.DefaultManagedHttpClientConnection": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.io.LenientHttpResponseParser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.protocol": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.protocol.RequestAddCookies": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.protocol.RequestClientConnControl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.protocol.RequestUpgrade": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.protocol.ResponseProcessCookies": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.psl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.psl.PublicSuffixMatcherLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.ssl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.ssl.AbstractClientTlsStrategy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.ssl.DefaultHostnameVerifier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.ssl.SSLConnectionSocketFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.hc.client5.http.wire": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.sshd": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.sshd.common": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.sshd.common.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.sshd.common.util.SecurityUtils": {
+        "configuredLevel": "WARN",
+        "effectiveLevel": "WARN"
+      },
+      "org.apache.tomcat": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.tomcat.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.tomcat.util.net": {
+        "effectiveLevel": "INFO"
+      },
+      "org.apache.tomcat.util.net.NioSelectorPool": {
+        "configuredLevel": "WARN",
+        "effectiveLevel": "WARN"
+      },
+      "org.eclipse": {
+        "effectiveLevel": "INFO"
+      },
+      "org.eclipse.jetty": {
+        "effectiveLevel": "INFO"
+      },
+      "org.eclipse.jetty.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.eclipse.jetty.util.component": {
+        "effectiveLevel": "INFO"
+      },
+      "org.eclipse.jetty.util.component.AbstractLifeCycle": {
+        "configuredLevel": "ERROR",
+        "effectiveLevel": "ERROR"
+      },
+      "org.hibernate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.HQL_FUNCTIONS": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.SQL": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.SQL_SLOW": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.cache": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.cache.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.cache.internal.CollectionCacheInvalidator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.dialect": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.dialect.function": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.dialect.function.array": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.dialect.function.array.AbstractArrayContainsFunction": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.cursor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.cursor.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.cursor.internal.StandardRefCursorSupport": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.env": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.env.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.jdbc.env.spi.IdentifierHelperBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.spi.CascadeStyles": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.spi.EffectiveEntityGraph": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.transaction": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.transaction.jta": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.transaction.jta.platform": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.transaction.jta.platform.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformResolverInitiator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.jpa": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.jpa.event": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.jpa.event.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.jpa.event.internal.CallbacksFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.mapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.mapping.Table": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.metamodel": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.metamodel.model": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.metamodel.model.domain": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.metamodel.model.domain.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.metamodel.model.domain.internal.AbstractIdentifiableType": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.models": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.models.annotations": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.action": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.boot": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.bytecode": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.bytecode.interceptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.cache": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.connections": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.connections.pooling": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.deprecation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.dialect": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.event": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.event.copy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.factory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.factoryRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.batch": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.bind": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.error": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.extract": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.mutation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jdbc.warn": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.jpa": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query.hql": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query.plan": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query.plan.cache": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query.sqm": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.query.sqm.ast": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.resource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.resource.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.resource.registry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.results": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.results.graph": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.results.graph.AST": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.service": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.session": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.sql": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.sql.ast": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.sql.ast.tree": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.sql.exec": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.orm.synchronization": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.hql": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.hql.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.hql.internal.SemanticQueryBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.named": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.named.NamedObjectRepository": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.internal.SqmTreePrinter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.sql": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.sql.FromClauseIndex": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.tree": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.query.sqm.tree.SqmNode": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.resource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.resource.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.resource.jdbc.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.resource.jdbc.spi.JdbcEventHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.result": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.result.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.result.internal.OutputsImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.service": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.service.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.service.spi.ServiceBinding": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.session": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.session.metrics": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.statistics": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.tool": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.tool.schema": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.tool.schema.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor.java": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor.java.spi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor.java.spi.JavaTypeRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.type.descriptor.jdbc.JdbcTypeJavaClassMappings": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.cfg": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.cfg.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.cfg.context.DefaultConstraintMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.constraintvalidators": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.constraintvalidators.bv": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.constraintvalidators.bv.DigitsValidatorForCharSequence": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.AbstractConfigurationImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.ConstraintViolationImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.MessageInterpolatorContext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.ValidatorContextImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.ValidatorFactoryImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.ValidatorImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.AbstractConstraintValidatorManagerImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.ClassBasedValidatorDescriptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.ConstraintTree": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.ConstraintValidatorContextImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.ConstraintValidatorManagerImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.constraintvalidation.SimpleConstraintTree": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.groups": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.groups.Sequence": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.groups.ValidationOrderGenerator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.messageinterpolation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.messageinterpolation.parser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.messageinterpolation.parser.InterpolationTermState": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.messageinterpolation.parser.MessageState": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.path": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.path.NodeImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.path.PathImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.resolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.resolver.JPATraversableResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.resolver.TraversableResolvers": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.scripting": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.validationcontext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.validationcontext.AbstractValidationContext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.valueextraction": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.valueextraction.ValueExtractorDescriptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.engine.valueextraction.ValueExtractorResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.BeanMetaDataImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.NonContainerCascadingMetaData": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.PropertyMetaData": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.rule": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.aggregated.rule.MethodConfigurationRule": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.core.AnnotationProcessingOptionsImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.core.ConstraintHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.core.MetaConstraints": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.descriptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.descriptor.ConstraintDescriptorImpl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.provider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.provider.AnnotationMetaDataProvider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.raw": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.metadata.raw.ConstrainedExecutable": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.properties": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.properties.DefaultGetterPropertySelectionStrategy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.properties.javabean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.properties.javabean.JavaBeanParameter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.Contracts": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.ExecutableHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.ReflectionHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.TypeHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.TypeVariables": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.Version": {
+        "configuredLevel": "WARN",
+        "effectiveLevel": "WARN"
+      },
+      "org.hibernate.validator.internal.util.actions": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.actions.GetAnnotationAttributes": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.actions.GetInstancesFromServiceLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.actions.LoadClass": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.actions.NewInstance": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.util.annotation.AnnotationDescriptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.xml": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.xml.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.xml.config.ResourceLoaderHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.xml.config.ValidationBootstrapParameters": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.internal.xml.config.ValidationXmlParser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.messageinterpolation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.messageinterpolation.AbstractMessageInterpolator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.resourceloading": {
+        "effectiveLevel": "INFO"
+      },
+      "org.hibernate.validator.resourceloading.PlatformResourceBundleLocator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.jboss": {
+        "effectiveLevel": "INFO"
+      },
+      "org.jboss.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework": {
+        "configuredLevel": "INFO",
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj.AspectJExpressionPointcut": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj.annotation.AnnotationAwareAspectJAutoProxyCreator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj.annotation.BeanFactoryAspectJAdvisorsBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.aspectj.annotation.ReflectiveAspectJAdvisorFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework.CglibAopProxy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework.JdkDynamicAopProxy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework.ObjenesisCglibAopProxy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework.autoproxy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.framework.autoproxy.BeanFactoryAdvisorRetrievalHelper": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.target": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.aop.target.SimpleBeanTargetSource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.AbstractNestablePropertyAccessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.CachedIntrospectionResults": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.TypeConverterDelegate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.parsing": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.parsing.FailFastProblemReporter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.support.DefaultListableBeanFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.support.DisposableBeanAdapter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.xml": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.xml.DefaultDocumentLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.factory.xml.XmlBeanDefinitionReader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.beans.support.PropertyComparator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.ApplicationInfoPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.BeanDefinitionLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.BeanDefinitionLoader$ClassExcludeFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.DefaultApplicationArguments": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.DefaultApplicationArguments$Source": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.SpringApplication": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.SpringApplicationShutdownHook": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.endpoint.condition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.endpoint.condition.OnAvailableEndpointCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.info": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.info.OnEnabledInfoContributorCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.logging.LogFileWebEndpointAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.logging.LogFileWebEndpointAutoConfiguration$LogFileCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.logging.LoggersEndpointAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.logging.LoggersEndpointAutoConfiguration$OnEnabledLoggingSystemCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.startup": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.startup.StartupEndpointAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.startup.StartupEndpointAutoConfiguration$ApplicationStartupCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.web.server": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextAutoConfiguration$LocalManagementPortPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.autoconfigure.web.server.OnManagementPortCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.context.properties": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.context.properties.JacksonBeanSerializer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.context.properties.JacksonBeanSerializer$ConfigurationPropertiesPropertyFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.EndpointFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.EndpointId": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.OperationFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.annotation.EndpointDiscoverer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.jmx": {
+        "configuredLevel": "WARN",
+        "effectiveLevel": "WARN"
+      },
+      "org.springframework.boot.actuate.endpoint.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.actuate.endpoint.web.ServletEndpointRegistrar": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.AutoConfigurationImportSelector": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.AutoConfigurationPackages": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnBeanCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnClassCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnJndiCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnPropertyCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnResourceCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnThreadingCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnWarDeploymentCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.condition.OnWebApplicationCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration$ResourceBundleCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.info": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration$GitResourceAvailableCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.logging.ConditionEvaluationReportLogger": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.ssl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.ssl.FileWatcher": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.task": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations$OnExecutorCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.autoconfigure.web.OnEnabledResourceChainCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.availability": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.availability.ApplicationAvailabilityBean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.cache": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.cache.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.cache.autoconfigure.CacheCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.cloud": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.cloud.CloudFoundryVcapEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.ConfigurationWarningsApplicationContextInitializer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.FileEncodingApplicationListener": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.ConfigDataEnvironment": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.ConfigDataEnvironmentContributors": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.ConfigDataEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.ConfigDataImporter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.ConfigDataLoaders": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.config.StandardConfigDataLocationResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.logging.LoggingApplicationListener": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.PropertySourcesDeducer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.bind": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.bind.ValueObjectBinder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.source": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertyResolver$DefaultResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.context.properties.source.ConfigurationPropertySourcesPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.data": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.data.jpa": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.data.jpa.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration$BootstrapExecutorCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.env": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.env.OriginTrackedMapPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.env.OriginTrackedYamlLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.env.RandomValuePropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.actuate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.actuate.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.actuate.endpoint.HealthEndpointSupport": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.application": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.application.DiskSpaceHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.application.LivenessStateHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.application.ReadinessStateHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.application.SslHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.autoconfigure.contributor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.autoconfigure.contributor.OnEnabledHealthIndicatorCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.contributor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.health.contributor.PingHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.hibernate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.hibernate.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.hibernate.autoconfigure.HibernateJpaConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.GsonHttpMessageConvertersConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.GsonHttpMessageConvertersConfiguration$JacksonAndJsonbUnavailableCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.GsonHttpMessageConvertersConfiguration$PreferGsonOrJacksonAndJsonbUnavailableCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.HttpMessageConvertersAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.HttpMessageConvertersAutoConfiguration$NotReactiveWebApplicationCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.Jackson2HttpMessageConvertersConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.http.converter.autoconfigure.Jackson2HttpMessageConvertersConfiguration$PreferJackson2OrJacksonUnavailableCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson.JacksonMixinModuleEntries": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson.JacksonMixinModuleEntries$JacksonMixinComponentScanner": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson2": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson2.JsonMixinModuleEntries": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jackson2.JsonMixinModuleEntries$JsonMixinComponentScanner": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration$EmbeddedDatabaseCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration$PooledDataSourceAvailableCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration$PooledDataSourceCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.metrics": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.metrics.DataSourcePoolMetricsAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.metrics.DataSourcePoolMetricsAutoConfiguration$HikariDataSourceMetricsConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.autoconfigure.metrics.DataSourcePoolMetricsAutoConfiguration$HikariDataSourceMetricsConfiguration$HikariDataSourceMeterBinder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.health": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.health.DataSourceHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.init": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.jdbc.init.DataSourceScriptDatabaseInitializer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.MaximumAllowableTagsMeterFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.CompositeMeterRegistryConfiguration$MultipleNonPrimaryMeterRegistriesCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.MeterRegistryCustomizer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.MeterRegistryPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.export": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.export.OnMetricsExportEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.logging.logback": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.logging.logback.LogbackMetricsAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.metrics.autoconfigure.logging.logback.LogbackMetricsAutoConfiguration$LogbackLoggingCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.observation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.observation.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.observation.autoconfigure.ObservationRegistryConfigurer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.observation.autoconfigure.ObservationRegistryCustomizer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.tracing": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.tracing.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.tracing.autoconfigure.LogCorrelationEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.tracing.autoconfigure.LogCorrelationEnvironmentPostProcessor$LogCorrelationPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.micrometer.tracing.autoconfigure.OnEnabledTracingExportCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.servlet.filter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.servlet.filter.OrderedCharacterEncodingFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.servlet.filter.OrderedFormContentFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.servlet.filter.OrderedRequestContextFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.sql": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.sql.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.sql.autoconfigure.init": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.sql.autoconfigure.init.OnSqlInitializationCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.ssl": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.ssl.DefaultSslBundleRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.support.RandomValuePropertySourceEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.support.SystemEnvironmentPropertySourceEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.support.SystemEnvironmentPropertySourceEnvironmentPostProcessor$OriginAwareSystemEnvironmentPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.GracefulShutdown": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.TomcatEmbeddedWebappClassLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.TomcatProtocolHandlerCustomizer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.TomcatWebServer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.transaction": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.transaction.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.transaction.autoconfigure.TransactionManagerCustomizer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.transaction.autoconfigure.TransactionManagerCustomizers": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.context.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.context.servlet.ApplicationServletEnvironment": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.context.servlet.WebApplicationContextInitializer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.WebServerFactoryCustomizer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.WebServerFactoryCustomizerBeanPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.servlet.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.servlet.RegistrationBean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.web.servlet.ServletContextInitializerBeans": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate.endpoint.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate.endpoint.web.AdditionalHealthEndpointPathsWebMvcHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate.endpoint.web.ControllerEndpointHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.actuate.endpoint.web.WebMvcEndpointHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.DispatcherServletAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.DispatcherServletAutoConfiguration$DefaultDispatcherServletCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.DispatcherServletAutoConfiguration$DispatcherServletRegistrationCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.WelcomePageHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.WelcomePageNotAcceptableHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.error": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.error.ErrorMvcAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.error.ErrorMvcAutoConfiguration$ErrorTemplateMissingCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.boot.webmvc.autoconfigure.error.ErrorMvcAutoConfiguration$StaticView": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.bootstrap": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.bootstrap.TextEncryptorBindHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.bootstrap.encrypt": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.bootstrap.encrypt.DecryptEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.discovery": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.discovery.health": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.discovery.health.DiscoveryClientHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.BlockingRestClassesPresentCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$RetryMissingOrDisabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.reactive": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$OnAnyLoadBalancerImplementationPresentCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.commons": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.commons.ConfigDataMissingEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.commons.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.commons.util.InetUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.commons.util.SpringFactoryImportSelector": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.config.client": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.config.client.ConfigServerConfigDataLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.config.client.ConfigServerConfigDataLocationResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.config.client.ConfigServerHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.configuration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.configuration.CompositeCompatibilityVerifier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.configuration.SpringBootVersionVerifier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context.refresh": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context.refresh.ConfigDataContextRefresher": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context.refresh.RefreshScopeLifecycle": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context.scope": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.context.scope.GenericScope": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.endpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.endpoint.RefreshEndpoint": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.endpoint.event": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.endpoint.event.RefreshEventListener": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.health": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.health.RefreshScopeHealthIndicator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.config.LoadBalancerCacheAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.config.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.config.LoadBalancerCacheAutoConfiguration$OnCaffeineCacheMissingCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.config.LoadBalancerCacheAutoConfiguration$OnLoadBalancerCachingEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.core.CachingServiceInstanceListSupplier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.loadbalancer.support.LoadBalancerClientFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.logging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.logging.LoggingRebinder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.CloudEurekaClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration$OnMissingRefreshScopeCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.InstanceInfoFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.config.DiscoveryClientOptionalArgsConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.config.DiscoveryClientOptionalArgsConfiguration$OnJerseyClientNotPresentOrNotEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.config.DiscoveryClientOptionalArgsConfiguration$OnJerseyClientPresentAndEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.config.DiscoveryClientOptionalArgsConfiguration$OnRestClientPresentAndEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.metadata": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.metadata.DefaultManagementMetadataProvider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.serviceregistry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.serviceregistry.EurekaAutoServiceRegistration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.netflix.eureka.serviceregistry.EurekaServiceRegistry": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.ConditionalOnBootstrapDisabled": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.ConditionalOnBootstrapDisabled$OnBootstrapDisabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.ConditionalOnBootstrapEnabled": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.ConditionalOnBootstrapEnabled$OnBootstrapEnabledCondition": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.random": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.random.CachedRandomPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.cloud.util.random.CachedRandomPropertySourceEnvironmentPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.AnnotationBeanNameGenerator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.AutoProxyRegistrar": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ClassPathBeanDefinitionScanner": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.CommonAnnotationBeanPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ComponentScanAnnotationParser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ComponentScanAnnotationParser$1": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ConfigurationClassEnhancer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ConfigurationClassParser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ConfigurationClassPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.annotation.ConfigurationClassUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.event": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.event.EventListenerMethodProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.index": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.index.CandidateComponentsIndexLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.ApplicationListenerDetector": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.DefaultLifecycleProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.DelegatingMessageSource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.PostProcessorRegistrationDelegate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.PropertySourcesPlaceholderConfigurer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.context.support.PropertySourcesPlaceholderConfigurer$ConfigurableEnvironmentPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.MapPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.PropertiesPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.PropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.PropertySource$ComparisonPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.PropertySource$StubPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.PropertySourcesPropertyResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.SimpleCommandLinePropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.StandardEnvironment": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.env.SystemEnvironmentPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io.support.PathMatchingResourcePatternResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io.support.PropertySourceProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io.support.ResourceArrayPropertyEditor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.io.support.SpringFactoriesLoader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.task": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.task.SimpleAsyncTaskExecutor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.task.SimpleAsyncTaskExecutor$ConcurrencyThrottleAdapter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.type": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.type.filter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.type.filter.AnnotationTypeFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.core.type.filter.AssignableTypeFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.config.JpaMetamodelMappingContextFactoryBean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension$JpaRepositoryRegistrationAotProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query.JpaQueryLookupStrategy": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query.NamedQuery": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query.QueryEnhancerFactories": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query.QueryParameterSetter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.jpa.repository.query.QueryParameterSetter$ErrorHandling": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.mapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.mapping.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.mapping.context.MappingContext": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.mapping.model": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.PropertiesBasedNamedQueriesFactoryBean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.RepositoryBeanDefinitionBuilder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.RepositoryComponentProvider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.RepositoryComponentProvider$InterfaceTypeFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.RepositoryConfigurationDelegate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.config.RepositoryConfigurationExtensionSupport": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.core.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.core.support.RepositoryFactorySupport": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.core.support.TransactionalRepositoryProxyPostProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.core.support.TransactionalRepositoryProxyPostProcessor$RepositoryAnnotationTransactionAttributeSource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.query": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.repository.query.ReturnedType": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.ProxyingHandlerMethodArgumentResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJackson3Configuration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJackson3Configuration$PageModule": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJackson3Configuration$PageModule$WarningLoggingModifier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJacksonConfiguration": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJacksonConfiguration$PageModule": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.data.web.config.SpringDataJacksonConfiguration$PageModule$WarningLoggingModifier": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.ByteArrayHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.ResourceHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.ResourceRegionHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.StringHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.json": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.json.JacksonJsonHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.json.MappingJackson2HttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.xml": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.http.converter.xml.Jaxb2RootElementHttpMessageConverter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.core": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.core.JdbcTemplate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource.DataSourceUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource.init": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource.init.ScriptUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource.lookup": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.datasource.lookup.JndiDataSourceLookup": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.support.SQLExceptionSubclassTranslator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jdbc.support.SQLStateSQLExceptionTranslator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jndi": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jndi.JndiTemplate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jndi.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.jndi.support.SimpleJndiBeanFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.EntityManagerFactoryUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.ExtendedEntityManagerCreator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.JpaTransactionManager": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.SharedEntityManagerCreator": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.hibernate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.hibernate.SpringBeanContainer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.persistenceunit": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.persistenceunit.PersistenceUnitReader": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic.customers": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic.customers.CustomersServiceApplication": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic.customers.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic.customers.web.OwnerResource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.samples.petclinic.customers.web.PetResource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.scheduling": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.scheduling.concurrent": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.annotation.AnnotationTransactionAttributeSource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.interceptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.interceptor.TransactionInterceptor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.support.TransactionSynchronizationUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.transaction.support.TransactionTemplate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.util.PlaceholderParser": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.validation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.validation.DataBinder": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.HttpLogging": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.client": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.client.DefaultRestClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.client.RestTemplate": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.request": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.request.async": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.request.async.WebAsyncManager": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.support.ServletContextPropertySource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.support.ServletContextResourcePatternResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.context.support.StandardServletEnvironment": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.cors": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.cors.DefaultCorsProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.filter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.filter.ServerHttpObservationFilter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.method": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.method.HandlerMethod": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.method.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.method.annotation.ModelFactory": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.DispatcherServlet": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.HandlerExecutionChain": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.PageNotFound": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.config": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.config.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.config.annotation.WebMvcConfigurer": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.function": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.function.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.function.support.HandlerFunctionAdapter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.function.support.RouterFunctionMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.handler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.handler.DisconnectedClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.handler.SimpleUrlHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.annotation.ResponseStatusExceptionResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.DisconnectedClient": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.ReactiveTypeHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.RequestPartMethodArgumentResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.method.annotation.ServletModelAttributeMethodProcessor": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.resource": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.resource.PathResourceResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.resource.ResourceHandlerUtils": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.resource.ResourceHttpRequestHandler": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.resource.ResourceUrlProvider": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.support": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.support.SessionFlashMapManager": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.view": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.view.BeanNameViewResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.view.ContentNegotiatingViewResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.servlet.view.InternalResourceViewResolver": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.util": {
+        "effectiveLevel": "INFO"
+      },
+      "org.springframework.web.util.UrlPathHelper": {
+        "effectiveLevel": "INFO"
+      }
+    },
+    "groups": {
+      "web": {
+        "members": [
+          "org.springframework.core.codec",
+          "org.springframework.http",
+          "org.springframework.web",
+          "org.springframework.boot.actuate.endpoint.web",
+          "org.springframework.boot.web.servlet.ServletContextInitializerBeans"
+        ]
+      },
+      "sql": {
+        "members": [
+          "org.springframework.jdbc.core",
+          "org.hibernate.SQL",
+          "org.jooq.tools.LoggerListener"
+        ]
+      }
+    }
+  },
+  "elapsed_ms": 5.25,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:07:05.849",
+  "expected_log_types": [
+    "INFO",
+    "ACTUATOR",
+    "METRICS"
+  ]
+}

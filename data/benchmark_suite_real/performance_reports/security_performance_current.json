@@ -1,0 +1,172 @@
+{
+  "started_at_utc": "2026-04-25T04:26:43.208074+00:00",
+  "benchmark_root": "D:\\Langgraph Study\\data\\benchmark_suite_real",
+  "dataset_dir": "D:\\Langgraph Study\\data\\benchmark_suite_real\\petclinic_runs\\20260424-165457\\dataset",
+  "sample_limit": 5,
+  "payload_count": 5,
+  "tamper_scenario_count": 20,
+  "thresholds_ms": {
+    "memory_latency": 500.0,
+    "tamper_detection": 100.0
+  },
+  "runtime_context": {
+    "host": "Qin",
+    "pid": 14720,
+    "started_at_utc": "2026-04-25T04:26:43.208074+00:00",
+    "ended_at_utc": "2026-04-25T04:26:43.229101+00:00"
+  },
+  "memory_latency": {
+    "baseline": {
+      "write_latency_ms": {
+        "count": 5,
+        "avg_ms": 0.015119975432753563,
+        "p50_ms": 0.009499955922365189,
+        "p95_ms": 0.03198003396391868,
+        "p99_ms": 0.03551604226231575,
+        "max_ms": 0.036400044336915016
+      },
+      "read_latency_ms": {
+        "count": 5,
+        "avg_ms": 0.019059982150793076,
+        "p50_ms": 0.012199976481497288,
+        "p95_ms": 0.041300011798739426,
+        "p99_ms": 0.046100011095404625,
+        "max_ms": 0.04730001091957092
+      },
+      "cpu_write_ms_total": 0.0,
+      "cpu_read_ms_total": 0.0,
+      "cpu_write_ms_per_op": 0.0,
+      "cpu_read_ms_per_op": 0.0,
+      "metadata_size_bytes_avg": 61.0,
+      "metadata_size_bytes_max": 61
+    },
+    "secure": {
+      "write_latency_ms": {
+        "count": 5,
+        "avg_ms": 0.21843998692929745,
+        "p50_ms": 0.1925000688061118,
+        "p95_ms": 0.30501994770020247,
+        "p99_ms": 0.32444394659250975,
+        "max_ms": 0.32929994631558657
+      },
+      "read_latency_ms": {
+        "count": 5,
+        "avg_ms": 0.18742000684142113,
+        "p50_ms": 0.17250003293156624,
+        "p95_ms": 0.21632001735270023,
+        "p99_ms": 0.21646401844918728,
+        "max_ms": 0.21650001872330904
+      },
+      "cpu_write_ms_total": 0.0,
+      "cpu_read_ms_total": 0.0,
+      "cpu_write_ms_per_op": 0.0,
+      "cpu_read_ms_per_op": 0.0,
+      "metadata_size_bytes_avg": 319.0,
+      "metadata_size_bytes_max": 319
+    },
+    "cpu_overhead_ms_per_op": {
+      "write": 0.0,
+      "read": 0.0
+    },
+    "storage_overhead_bytes_per_checkpoint": 258.0
+  },
+  "tamper_detection": {
+    "original_verification_ms": {
+      "count": 20,
+      "avg_ms": 0.04035999299958348,
+      "p50_ms": 0.03459997242316604,
+      "p95_ms": 0.10288496850989759,
+      "p99_ms": 0.10417697834782302,
+      "max_ms": 0.10449998080730438
+    },
+    "tampered_detection_ms": {
+      "count": 20,
+      "avg_ms": 0.025724986335262656,
+      "p50_ms": 0.021999934688210487,
+      "p95_ms": 0.04246996832080187,
+      "p99_ms": 0.05873400368727741,
+      "max_ms": 0.06280001252889633
+    },
+    "confusion_matrix": {
+      "true_positive": 20,
+      "true_negative": 20,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    "accuracy": 1.0
+  },
+  "concurrency": {
+    "agent_count": 2,
+    "ops_per_agent": 2,
+    "expected_total_operations": 4,
+    "stored_total_operations": 4,
+    "unique_sequence_count": 4,
+    "elapsed_ms_total": 3.054700093343854,
+    "avg_ms_per_operation": 0.7636750233359635,
+    "conflict_count": 0,
+    "failures": []
+  },
+  "hash_overhead": {
+    "baseline_serialization_cpu_ms_total": 0.0,
+    "wrap_cpu_ms_total": 0.0,
+    "verify_cpu_ms_total": 0.0,
+    "extra_wrap_cpu_ms_per_item": 0.0,
+    "extra_verify_cpu_ms_per_item": 0.0,
+    "verify_latency_ms": {
+      "count": 5,
+      "avg_ms": 0.041319988667964935,
+      "p50_ms": 0.04030007403343916,
+      "p95_ms": 0.044059986248612404,
+      "p99_ms": 0.04449198953807354,
+      "max_ms": 0.044599990360438824
+    },
+    "raw_payload_bytes_total": 8285,
+    "wrapped_payload_bytes_total": 9290,
+    "storage_overhead_bytes_total": 1005,
+    "storage_overhead_bytes_per_item": 201.0,
+    "storage_overhead_ratio": 1.1213035606517803
+  },
+  "native_resource_usage": {
+    "sampling": {
+      "interval_seconds": 0.02,
+      "sample_count": 1,
+      "started_at_utc": "2026-04-25T04:26:43.207262+00:00",
+      "ended_at_utc": "2026-04-25T04:26:43.229074+00:00"
+    },
+    "system_cpu_percent": {
+      "avg": 0.0,
+      "peak": 0.0
+    },
+    "system_memory_percent": {
+      "avg": 68.5,
+      "peak": 68.5
+    },
+    "process_cpu_percent": {
+      "avg": 0.0,
+      "peak": 0.0,
+      "cpu_time_seconds": 0.015625
+    },
+    "process_memory": {
+      "rss_avg_bytes": 70930432.0,
+      "rss_peak_bytes": 70930432.0
+    },
+    "process_io_bytes": {
+      "read_delta": 52486,
+      "write_delta": 0
+    },
+    "system_disk_io_bytes": {
+      "read_delta": 0,
+      "write_delta": 0
+    }
+  },
+  "ended_at_utc": "2026-04-25T04:26:43.229101+00:00",
+  "assessment": {
+    "write_latency_within_threshold": true,
+    "read_latency_within_threshold": true,
+    "tamper_detection_within_threshold": true,
+    "tamper_accuracy_is_100_percent": true,
+    "concurrency_no_conflict": true,
+    "all_hard_requirements_passed": true,
+    "overhead_acceptable": true
+  }
+}

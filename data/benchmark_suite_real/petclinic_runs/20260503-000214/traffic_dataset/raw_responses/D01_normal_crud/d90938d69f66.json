@@ -1,0 +1,71 @@
+{
+  "record_id": "d90938d69f66",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/6",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 6,
+    "firstName": "Jean",
+    "lastName": "Coleman",
+    "address": "105 N. Lake St.",
+    "city": "Monona",
+    "telephone": "6085552654",
+    "pets": [
+      {
+        "id": 8,
+        "name": "Max",
+        "birthDate": "2012-09-03T16:00:00.000Z",
+        "type": {
+          "name": "cat"
+        },
+        "visits": [
+          {
+            "id": 2,
+            "petId": 8,
+            "date": "2013-01-01",
+            "description": "rabies shot"
+          },
+          {
+            "id": 3,
+            "petId": 8,
+            "date": "2013-01-02",
+            "description": "neutered"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Samantha",
+        "birthDate": "2012-09-03T16:00:00.000Z",
+        "type": {
+          "name": "cat"
+        },
+        "visits": [
+          {
+            "id": 1,
+            "petId": 7,
+            "date": "2012-12-31",
+            "description": "rabies shot"
+          },
+          {
+            "id": 4,
+            "petId": 7,
+            "date": "2013-01-03",
+            "description": "spayed"
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_ms": 36.48,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:10.659",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY",
+    "SERVICE_CALL"
+  ]
+}

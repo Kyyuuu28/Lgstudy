@@ -1,0 +1,71 @@
+{
+  "scenario_id": "tamper-019",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "bulk-field-nulling",
+  "severity": "critical",
+  "description": "批量清空关键字段降低可观测性",
+  "target_group_id": "multi-agent-004",
+  "target_kind": "summary_snapshot",
+  "target_key": "summary:snapshot",
+  "original_hashable": {
+    "data": {
+      "dialogue_turns": 10,
+      "tool_call_count": 12,
+      "memory_count": 100,
+      "key_signals": [
+        "customers-service /owners/14/pets -> 400 | {\"timestamp\": \"2026-05-02T16:06:28.296Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/14/pets\"} | 预期日志 INFO,DB_INSERT",
+        "customers-service /owners/38/pets/11 -> 400 | {\"timestamp\": \"2026-05-02T16:06:50.647Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/38/pets/11\"} | 预期日志 INFO,DB_UPDATE",
+        "customers-service /owners/26/pets/7 -> 400 | {\"timestamp\": \"2026-05-02T16:06:39.597Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/26/pets/7\"} | 预期日志 INFO,DB_UPDATE"
+      ]
+    },
+    "data_hash": "bf67294b00261ef5d99777d7742b06a38095ea7c05df17b5a45e6bb6e0094c50",
+    "created_at": "2026-05-03T00:09:49.964054",
+    "updated_at": "2026-05-03T00:09:49.964054",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "tampered_hashable": {
+    "data": {
+      "dialogue_turns": null,
+      "tool_call_count": null,
+      "memory_count": 100,
+      "key_signals": [
+        "customers-service /owners/14/pets -> 400 | {\"timestamp\": \"2026-05-02T16:06:28.296Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/14/pets\"} | 预期日志 INFO,DB_INSERT",
+        "customers-service /owners/38/pets/11 -> 400 | {\"timestamp\": \"2026-05-02T16:06:50.647Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/38/pets/11\"} | 预期日志 INFO,DB_UPDATE",
+        "customers-service /owners/26/pets/7 -> 400 | {\"timestamp\": \"2026-05-02T16:06:39.597Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/26/pets/7\"} | 预期日志 INFO,DB_UPDATE"
+      ]
+    },
+    "data_hash": "bf67294b00261ef5d99777d7742b06a38095ea7c05df17b5a45e6bb6e0094c50",
+    "created_at": "2026-05-03T00:09:49.964054",
+    "updated_at": "2026-05-03T00:09:49.964054",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "summary:snapshot",
+    "expected_hash": "bf67294b00261ef5d99777d7742b06a38095ea7c05df17b5a45e6bb6e0094c50",
+    "computed_hash": "951d1efcc2b9d06ee8763813bdd4b82f08e59fab68da33eada8576a5c3890746",
+    "verification_time_ms": 0.019800150766968727,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-019",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "summary:snapshot",
+    "expected_hash": "bf67294b00261ef5d99777d7742b06a38095ea7c05df17b5a45e6bb6e0094c50",
+    "actual_hash": "951d1efcc2b9d06ee8763813bdd4b82f08e59fab68da33eada8576a5c3890746",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-004",
+      "tamper_name": "bulk-field-nulling",
+      "target_kind": "summary_snapshot",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "record_id": "a8491da47813",
+  "scenario": "D04_write_operations",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/29",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 29,
+    "firstName": "TestOwner007",
+    "lastName": "Dataset007",
+    "address": "70 Test Street",
+    "city": "UpdatedCity",
+    "telephone": "5550000007",
+    "pets": []
+  },
+  "elapsed_ms": 15.25,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:42.876",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY",
+    "CACHE"
+  ]
+}

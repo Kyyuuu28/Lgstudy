@@ -1,0 +1,31 @@
+{
+  "session_id": "petclinic-bench-002",
+  "raw_text": "2026-05-03T00:07:30 INFO [api-gateway-err] 00:03:34,346 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+  "summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "api-gateway-err"
+    ],
+    "time_range": "2026-05-03T00:07:30 ~ 2026-05-03T00:07:30",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-05-03T00:07:30",
+        "level": "INFO",
+        "source": "api-gateway-err",
+        "message": "00:03:34,346 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+        "metadata": {
+          "service": "api-gateway-err",
+          "source_file": "api-gateway.err.log"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-05-03T00:07:30.058457",
+  "source_files": [
+    "api-gateway.err.log"
+  ]
+}

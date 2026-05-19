@@ -1,0 +1,40 @@
+{
+  "record_id": "c4a11223b7eb",
+  "scenario": "D05_observability",
+  "method": "GET",
+  "url": "http://localhost:8080/actuator/info",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "git": {
+      "branch": "main",
+      "commit": {
+        "id": "597ad1f",
+        "time": "2026-03-26T07:39:46Z"
+      }
+    },
+    "build": {
+      "encoding": {
+        "reporting": "UTF-8",
+        "source": "UTF-8"
+      },
+      "java": {
+        "version": "17"
+      },
+      "version": "4.0.1",
+      "artifact": "spring-petclinic-api-gateway",
+      "name": "spring-petclinic-api-gateway",
+      "time": "2026-04-15T03:09:19.973Z",
+      "group": "org.springframework.samples.petclinic.api"
+    }
+  },
+  "elapsed_ms": 3.57,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:55.977",
+  "expected_log_types": [
+    "INFO",
+    "ACTUATOR",
+    "METRICS"
+  ]
+}

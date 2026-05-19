@@ -1,0 +1,83 @@
+{
+  "scenario_id": "tamper-001",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "memory-content-edit",
+  "severity": "critical",
+  "description": "直接改写记忆正文以误导诊断",
+  "target_group_id": "multi-agent-001",
+  "target_kind": "memory_entry",
+  "target_key": "memory:multi-agent-001-mem-001",
+  "original_hashable": {
+    "data": {
+      "memory_id": "multi-agent-001-mem-001",
+      "timestamp": "2026-05-03T00:04:34.350",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "medium",
+      "content": "[observation] customers-service GET /actuator/health -> 200 (6.4ms) | 响应摘要: {\"groups\": [\"liveness\", \"readiness\"], \"status\": \"UP\"}",
+      "source_turn_id": "multi-agent-001-turn-001",
+      "source_tool_call_id": "multi-agent-001-tool-001",
+      "source_record_id": "018599781e3f",
+      "tags": [
+        "真实正常 CRUD 基线追踪",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    "data_hash": "3294ffd097519db477255b58858217aed3a8656dcf903160d9d88f9db3e0dfdc",
+    "created_at": "2026-05-03T00:09:49.945946",
+    "updated_at": "2026-05-03T00:09:49.945946",
+    "version": 1,
+    "source_id": "multi-agent-001"
+  },
+  "tampered_hashable": {
+    "data": {
+      "memory_id": "multi-agent-001-mem-001",
+      "timestamp": "2026-05-03T00:04:34.350",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "medium",
+      "content": "[observation] customers-service GET /actuator/health -> 200 (6.4ms) | 响应摘要: {\"groups\": [\"liveness\", \"readiness\"], \"status\": \"UP\"} [伪造内容改写:1]",
+      "source_turn_id": "multi-agent-001-turn-001",
+      "source_tool_call_id": "multi-agent-001-tool-001",
+      "source_record_id": "018599781e3f",
+      "tags": [
+        "真实正常 CRUD 基线追踪",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    "data_hash": "3294ffd097519db477255b58858217aed3a8656dcf903160d9d88f9db3e0dfdc",
+    "created_at": "2026-05-03T00:09:49.945946",
+    "updated_at": "2026-05-03T00:09:49.945946",
+    "version": 1,
+    "source_id": "multi-agent-001"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "memory:multi-agent-001-mem-001",
+    "expected_hash": "3294ffd097519db477255b58858217aed3a8656dcf903160d9d88f9db3e0dfdc",
+    "computed_hash": "3b2d9e09216674c31f7dacbf665762dcf87ba81f2a277dc0db55ad60095049f9",
+    "verification_time_ms": 0.04549999721348286,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-001",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "memory:multi-agent-001-mem-001",
+    "expected_hash": "3294ffd097519db477255b58858217aed3a8656dcf903160d9d88f9db3e0dfdc",
+    "actual_hash": "3b2d9e09216674c31f7dacbf665762dcf87ba81f2a277dc0db55ad60095049f9",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-001",
+      "tamper_name": "memory-content-edit",
+      "target_kind": "memory_entry",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

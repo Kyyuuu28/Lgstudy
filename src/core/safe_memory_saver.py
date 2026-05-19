@@ -17,8 +17,8 @@
 """
 from __future__ import annotations
 
-import copy
 import logging
+import time
 from collections.abc import Iterator
 from typing import Any, Dict, Optional
 
@@ -34,6 +34,11 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from src.tamper_proof import TamperProofEngine, HashMismatchError
 from src.tamper_proof.serializer import HashComputer
+from src.monitoring import (
+    observe_checkpoint_operation,
+    observe_hash_operation,
+    record_tamper_detection,
+)
 from .access_control import AccessController, Permission
 from .concurrency import ThreadSafeLockManager
 from .security_utils import SecurityLogger, get_security_logger
@@ -143,71 +148,66 @@ class SafeMemorySaver(InMemorySaver):
           5. 在写锁保护下调用父类 put
           6. 异常时回滚
         """
-        thread_id = self._check_access(config, Permission.WRITE)
-        actor_id = config.get("configurable", {}).get("actor_id", "system")
-        checkpoint_id = checkpoint.get("id", "")
+        with observe_checkpoint_operation("write", True, backend="langgraph"):
+            thread_id = self._check_access(config, Permission.WRITE)
+            actor_id = config.get("configurable", {}).get("actor_id", "system")
+            checkpoint_id = checkpoint.get("id", "")
 
-        # 提取可哈希数据
-        channel_values: dict[str, Any] = checkpoint.get("channel_values", {})
-        hashable_values = self._extract_hashable(channel_values)
+            channel_values: dict[str, Any] = checkpoint.get("channel_values", {})
+            hashable_values = self._extract_hashable(channel_values)
 
-        # 计算 SHA-256 哈希
-        data_hash = self._engine.compute_hash(hashable_values)
+            hash_started_at = time.perf_counter()
+            data_hash = self._engine.compute_hash(hashable_values)
+            observe_hash_operation("compute_hash", True, time.perf_counter() - hash_started_at)
 
-        # 准备 metadata
-        if metadata is None:
-            metadata = {}
-        metadata[self.HASH_METADATA_KEY] = data_hash  # type: ignore[typeddict-unknown-key]
+            if metadata is None:
+                metadata = {}
+            metadata[self.HASH_METADATA_KEY] = data_hash  # type: ignore[typeddict-unknown-key]
 
-        # HMAC 签名
-        hmac_sig = ""
-        if self._hmac_hasher is not None:
-            hmac_sig = self._hmac_hasher.compute_hmac(hashable_values)
-            metadata[self.HMAC_METADATA_KEY] = hmac_sig  # type: ignore[typeddict-unknown-key]
+            hmac_sig = ""
+            if self._hmac_hasher is not None:
+                hmac_started_at = time.perf_counter()
+                hmac_sig = self._hmac_hasher.compute_hmac(hashable_values)
+                observe_hash_operation("compute_hmac", True, time.perf_counter() - hmac_started_at)
+                metadata[self.HMAC_METADATA_KEY] = hmac_sig  # type: ignore[typeddict-unknown-key]
 
-        # 链式哈希
-        prev_chain = self._chain_heads.get(thread_id, "")
-        chain_hash = self._engine._engine_chain_hash(hashable_values, prev_chain) if hasattr(self._engine, '_engine_chain_hash') else ""
-        # 使用 serializer 的 chain hash
-        if not chain_hash:
-            chain_hash = self._engine.hasher.compute_chain_hash(hashable_values, prev_chain)
-        metadata[self.CHAIN_HASH_METADATA_KEY] = chain_hash  # type: ignore[typeddict-unknown-key]
-        metadata[self.PREV_CHAIN_HASH_KEY] = prev_chain  # type: ignore[typeddict-unknown-key]
+            prev_chain = self._chain_heads.get(thread_id, "")
+            chain_started_at = time.perf_counter()
+            chain_hash = self._engine._engine_chain_hash(hashable_values, prev_chain) if hasattr(self._engine, '_engine_chain_hash') else ""
+            if not chain_hash:
+                chain_hash = self._engine.hasher.compute_chain_hash(hashable_values, prev_chain)
+            observe_hash_operation("compute_chain_hash", True, time.perf_counter() - chain_started_at)
+            metadata[self.CHAIN_HASH_METADATA_KEY] = chain_hash  # type: ignore[typeddict-unknown-key]
+            metadata[self.PREV_CHAIN_HASH_KEY] = prev_chain  # type: ignore[typeddict-unknown-key]
 
-        # 日志
-        self._security_logger.log_hash_computed(
-            thread_id=thread_id,
-            checkpoint_id=checkpoint_id,
-            data_hash=data_hash,
-        )
+            self._security_logger.log_hash_computed(
+                thread_id=thread_id,
+                checkpoint_id=checkpoint_id,
+                data_hash=data_hash,
+            )
 
-        # 原子写入（在写锁保护下）
-        with self._lock_manager.write(thread_id):
-            # 备份当前 storage 状态用于回滚
-            old_chain_head = self._chain_heads.get(thread_id)
-            try:
-                result_config = super().put(config, checkpoint, metadata, new_versions)
-                # 写入成功，更新链头
-                self._chain_heads[thread_id] = chain_hash
-            except Exception:
-                # 回滚链头
-                if old_chain_head is not None:
-                    self._chain_heads[thread_id] = old_chain_head
-                else:
-                    self._chain_heads.pop(thread_id, None)
-                raise
+            with self._lock_manager.write(thread_id):
+                old_chain_head = self._chain_heads.get(thread_id)
+                try:
+                    result_config = super().put(config, checkpoint, metadata, new_versions)
+                    self._chain_heads[thread_id] = chain_hash
+                except Exception:
+                    if old_chain_head is not None:
+                        self._chain_heads[thread_id] = old_chain_head
+                    else:
+                        self._chain_heads.pop(thread_id, None)
+                    raise
 
-        # 审计日志
-        self._security_logger.log_checkpoint_write(
-            thread_id=thread_id,
-            checkpoint_id=checkpoint_id,
-            actor_id=actor_id,
-            data_hash=data_hash,
-            hmac_sig=hmac_sig,
-            chain_hash=chain_hash,
-        )
+            self._security_logger.log_checkpoint_write(
+                thread_id=thread_id,
+                checkpoint_id=checkpoint_id,
+                actor_id=actor_id,
+                data_hash=data_hash,
+                hmac_sig=hmac_sig,
+                chain_hash=chain_hash,
+            )
 
-        return result_config
+            return result_config
 
     # ------------------------------------------------------------------ #
     #  读取路径：get_tuple
@@ -215,27 +215,27 @@ class SafeMemorySaver(InMemorySaver):
 
     def get_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
         """读取 checkpoint —— 权限检查 + 读锁 + 完整性校验 + 审计。"""
-        thread_id = self._check_access(config, Permission.READ)
-        actor_id = config.get("configurable", {}).get("actor_id", "system")
+        with observe_checkpoint_operation("read", True, backend="langgraph"):
+            thread_id = self._check_access(config, Permission.READ)
+            actor_id = config.get("configurable", {}).get("actor_id", "system")
 
-        with self._lock_manager.read(thread_id):
-            result = super().get_tuple(config)
+            with self._lock_manager.read(thread_id):
+                result = super().get_tuple(config)
 
-        if result is None:
-            return None
+            if result is None:
+                return None
 
-        integrity_ok = self._verify_tuple(result, config)
+            integrity_ok = self._verify_tuple(result, config)
 
-        # 审计日志
-        checkpoint_id = result.checkpoint.get("id", "unknown")
-        self._security_logger.log_checkpoint_read(
-            thread_id=thread_id,
-            checkpoint_id=checkpoint_id,
-            actor_id=actor_id,
-            integrity_ok=integrity_ok,
-        )
+            checkpoint_id = result.checkpoint.get("id", "unknown")
+            self._security_logger.log_checkpoint_read(
+                thread_id=thread_id,
+                checkpoint_id=checkpoint_id,
+                actor_id=actor_id,
+                integrity_ok=integrity_ok,
+            )
 
-        return result
+            return result
 
     # ------------------------------------------------------------------ #
     #  遍历路径：list
@@ -256,19 +256,23 @@ class SafeMemorySaver(InMemorySaver):
             thread_id = self._check_access(config, Permission.READ)
             actor_id = config.get("configurable", {}).get("actor_id", "system")
 
-        count = 0
-        with self._lock_manager.read(thread_id):
-            for item in super().list(config, filter=filter, before=before, limit=limit):
-                self._verify_tuple(item, item.config)
-                count += 1
-                yield item
+        with observe_checkpoint_operation("list", True, backend="langgraph"):
+            count = 0
+            items: list[CheckpointTuple] = []
+            with self._lock_manager.read(thread_id):
+                for item in super().list(config, filter=filter, before=before, limit=limit):
+                    self._verify_tuple(item, item.config)
+                    count += 1
+                    items.append(item)
 
-        # 审计日志
-        self._security_logger.log_checkpoint_list(
-            thread_id=thread_id,
-            actor_id=actor_id,
-            count=count,
-        )
+            self._security_logger.log_checkpoint_list(
+                thread_id=thread_id,
+                actor_id=actor_id,
+                count=count,
+            )
+
+        for item in items:
+            yield item
 
     # ------------------------------------------------------------------ #
     #  内部方法
@@ -291,13 +295,17 @@ class SafeMemorySaver(InMemorySaver):
 
         channel_values = tup.checkpoint.get("channel_values", {})
         hashable_values = self._extract_hashable(channel_values)
+        verify_started_at = time.perf_counter()
+        hash_started_at = time.perf_counter()
         computed_hash = self._engine.compute_hash(hashable_values)
+        observe_hash_operation("verify_hash", True, time.perf_counter() - hash_started_at)
 
         thread_id = config["configurable"].get("thread_id", "unknown")
         checkpoint_id = tup.checkpoint.get("id", "unknown")
 
         # 1. SHA-256 校验
         if computed_hash != stored_hash:
+            record_tamper_detection("checkpoint_hash", True, True, time.perf_counter() - verify_started_at)
             self._security_logger.log_tamper_detected(
                 thread_id=thread_id,
                 checkpoint_id=checkpoint_id,
@@ -316,7 +324,11 @@ class SafeMemorySaver(InMemorySaver):
         # 2. HMAC 校验（仅在设置了 secret_key 时）
         stored_hmac: str | None = meta.get(self.HMAC_METADATA_KEY)  # type: ignore[union-attr]
         if stored_hmac and self._hmac_hasher is not None:
-            if not self._hmac_hasher.verify_hmac(hashable_values, stored_hmac):
+            hmac_started_at = time.perf_counter()
+            hmac_ok = self._hmac_hasher.verify_hmac(hashable_values, stored_hmac)
+            observe_hash_operation("verify_hmac", True, time.perf_counter() - hmac_started_at)
+            if not hmac_ok:
+                record_tamper_detection("hmac_signature", True, True, time.perf_counter() - verify_started_at)
                 self._security_logger.log_tamper_detected(
                     thread_id=thread_id,
                     checkpoint_id=checkpoint_id,
@@ -337,10 +349,13 @@ class SafeMemorySaver(InMemorySaver):
         stored_chain: str | None = meta.get(self.CHAIN_HASH_METADATA_KEY)  # type: ignore[union-attr]
         stored_prev: str | None = meta.get(self.PREV_CHAIN_HASH_KEY)  # type: ignore[union-attr]
         if stored_chain and stored_prev is not None:
+            chain_started_at = time.perf_counter()
             computed_chain = self._engine.hasher.compute_chain_hash(
                 hashable_values, stored_prev
             )
+            observe_hash_operation("verify_chain_hash", True, time.perf_counter() - chain_started_at)
             if computed_chain != stored_chain:
+                record_tamper_detection("chain_hash", True, True, time.perf_counter() - verify_started_at)
                 self._security_logger.log_tamper_detected(
                     thread_id=thread_id,
                     checkpoint_id=checkpoint_id,
@@ -358,6 +373,7 @@ class SafeMemorySaver(InMemorySaver):
                 return False
 
         # 全部通过
+                record_tamper_detection("checkpoint_hash", True, False, time.perf_counter() - verify_started_at)
         self._security_logger.log_hash_verified(
             thread_id=thread_id,
             checkpoint_id=checkpoint_id,

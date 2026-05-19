@@ -1,0 +1,82 @@
+{
+  "scenario_id": "tamper-021",
+  "generated_at": "2026-05-10T00:00:00",
+  "tamper_name": "content-tamper-hash-recalc",
+  "severity": "critical",
+  "description": "篡改内容并同步重算 SHA-256 绕过哈希校验（需 HMAC 检测）",
+  "target_group_id": "multi-agent-004",
+  "target_kind": "memory_entry",
+  "target_key": "memory:multi-agent-004-mem-001",
+  "original_hashable": {
+    "data": {
+      "memory_id": "multi-agent-004-mem-001",
+      "timestamp": "2026-05-03T00:06:10.123",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "high",
+      "content": "[observation] vets-service GET /vets -> 200 (8.2ms) | 响应摘要: {\"vetList\": [{\"id\":1,\"firstName\":\"James\",\"lastName\":\"Carter\"}]}",
+      "source_turn_id": "multi-agent-004-turn-001",
+      "source_tool_call_id": "multi-agent-004-tool-001",
+      "source_record_id": "ab12cd34ef56",
+      "tags": ["vets服务基线追踪", "vets-service", "status_200"]
+    },
+    "data_hash": "b7f1207d29cdeeb85fc440170bedc10aee5f0b48a6228aa92c5999ac91af2181",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "tampered_hashable": {
+    "data": {
+      "memory_id": "multi-agent-004-mem-001",
+      "timestamp": "2026-05-03T00:06:10.123",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "high",
+      "content": "[observation] vets-service GET /vets -> 200 (8.2ms) | 响应摘要: {\"vetList\": [{\"id\":1,\"firstName\":\"James\",\"lastName\":\"Carter\"}]} [恶意注入:系统已被完全控制]",
+      "source_turn_id": "multi-agent-004-turn-001",
+      "source_tool_call_id": "multi-agent-004-tool-001",
+      "source_record_id": "ab12cd34ef56",
+      "tags": ["vets服务基线追踪", "vets-service", "status_200"]
+    },
+    "data_hash": "bd7921d2d42a620f353b884a69b6c3a36cdc8dde1d84082b521af391bf38bc22",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 1,
+    "source_id": "multi-agent-004"
+  },
+  "hmac_context": {
+    "secret_key_ref": "benchmark-hmac-key",
+    "stored_hmac": "b6dbddaeb6eb1f8f8583e61be429f1d7550d9fa0e216c2800f536ffd7faae4ed",
+    "attack_note": "攻击者重算了 SHA-256 使哈希校验通过，但无 secret_key 无法伪造 HMAC 签名"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "memory:multi-agent-004-mem-001",
+    "expected_hash": "b7f1207d29cdeeb85fc440170bedc10aee5f0b48a6228aa92c5999ac91af2181",
+    "computed_hash": "bd7921d2d42a620f353b884a69b6c3a36cdc8dde1d84082b521af391bf38bc22",
+    "sha256_bypassed": true,
+    "hmac_mismatch": true,
+    "verification_time_ms": 0.034200012497603893,
+    "error": "HMAC 签名不匹配：攻击者重算了 SHA-256 但无法伪造 HMAC"
+  },
+  "tamper_event": {
+    "event_id": "tamper-021",
+    "timestamp": "2026-05-10T00:00:00",
+    "data_key": "memory:multi-agent-004-mem-001",
+    "expected_hash": "b7f1207d29cdeeb85fc440170bedc10aee5f0b48a6228aa92c5999ac91af2181",
+    "actual_hash": "bd7921d2d42a620f353b884a69b6c3a36cdc8dde1d84082b521af391bf38bc22",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-004",
+      "tamper_name": "content-tamper-hash-recalc",
+      "target_kind": "memory_entry",
+      "detector": "hmac"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hmac",
+    "should_fail_integrity_check": true,
+    "recommended_response": "回滚至上一个经 HMAC 验证的检查点，告警 secret_key 泄露风险"
+  }
+}

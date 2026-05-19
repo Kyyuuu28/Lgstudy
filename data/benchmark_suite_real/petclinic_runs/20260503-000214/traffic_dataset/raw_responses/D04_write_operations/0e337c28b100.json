@@ -1,0 +1,26 @@
+{
+  "record_id": "0e337c28b100",
+  "scenario": "D04_write_operations",
+  "method": "GET",
+  "url": "http://localhost:8082/pets/visits?petId=2",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "items": [
+      {
+        "date": "2026-05-02",
+        "description": "常规检查第 1 轮",
+        "id": 5,
+        "petId": 2
+      }
+    ]
+  },
+  "elapsed_ms": 13.11,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:27.229",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

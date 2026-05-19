@@ -1,0 +1,31 @@
+{
+  "session_id": "petclinic-bench-010",
+  "raw_text": "2026-04-24T16:56:41 INFO [visits-service-err] 16:55:42,082 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+  "summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "visits-service-err"
+    ],
+    "time_range": "2026-04-24T16:56:41 ~ 2026-04-24T16:56:41",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-04-24T16:56:41",
+        "level": "INFO",
+        "source": "visits-service-err",
+        "message": "16:55:42,082 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+        "metadata": {
+          "service": "visits-service-err",
+          "source_file": "visits-service.err.log"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-04-24T16:56:41.995582",
+  "source_files": [
+    "visits-service.err.log"
+  ]
+}

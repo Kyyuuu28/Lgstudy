@@ -1,0 +1,17 @@
+{
+  "record_id": "e9d4210304ae",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8082/owners/1/pets/6/visits",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [],
+  "elapsed_ms": 7.35,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:11.308",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

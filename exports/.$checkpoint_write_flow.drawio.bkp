@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1"
+              connect="1" arrows="1" fold="1" page="1" pageScale="1"
+              pageWidth="900" pageHeight="1380" math="0" shadow="0" compressed="false">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ======== 标题 ======== -->
+    <mxCell id="title" value="Checkpoint 安全写入流程（Secure Checkpoint Write Path）"
+      style="text;html=1;strokeColor=none;fillColor=none;align=center;
+             verticalAlign=middle;whiteSpace=wrap;rounded=0;
+             fontSize=14;fontStyle=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="100" y="10" width="700" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- ======== 主流程节点 ======== -->
+
+    <!-- 开始 -->
+    <mxCell id="n_start" value="开始"
+      style="ellipse;whiteSpace=wrap;html=1;
+             fillColor=#000000;strokeColor=#000000;
+             fontSize=12;fontStyle=1;fontColor=#ffffff;"
+      vertex="1" parent="1">
+      <mxGeometry x="320" y="55" width="120" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- Checkpoint.put() 调用入口 -->
+    <mxCell id="n1" value="Checkpoint.put()&lt;br&gt;（写入调用入口）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=12;"
+      vertex="1" parent="1">
+      <mxGeometry x="230" y="135" width="300" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- 权限检查（菱形） -->
+    <mxCell id="n2" value="权限检查：&lt;br&gt;是否具备线程写权限？"
+      style="rhombus;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="255" y="235" width="250" height="85" as="geometry" />
+    </mxCell>
+
+    <!-- 拒绝写入（否分支，右侧） -->
+    <mxCell id="n2_no" value="拒绝写入&lt;br&gt;（Access Denied）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#e8e8e8;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="600" y="250" width="190" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- 终止（否分支末尾） -->
+    <mxCell id="n2_end" value="终止"
+      style="ellipse;whiteSpace=wrap;html=1;
+             fillColor=#000000;strokeColor=#000000;
+             fontSize=12;fontStyle=1;fontColor=#ffffff;"
+      vertex="1" parent="1">
+      <mxGeometry x="645" y="355" width="100" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- 状态规范化与确定性序列化 -->
+    <mxCell id="n3"
+      value="状态规范化与确定性序列化&lt;br&gt;（State Normalization &amp;amp; Deterministic Serialization）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="230" y="375" width="300" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- 计算安全字段 -->
+    <mxCell id="n4"
+      value="计算安全字段&lt;br&gt;data_hash / hmac_sig / chain_hash&lt;br&gt;读取 prev_chain_hash"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="230" y="495" width="300" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- 构造写入对象 -->
+    <mxCell id="n5"
+      value="构造写入对象&lt;br&gt;checkpoint data + security metadata&lt;br&gt;（原子写入，同路径绑定）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="230" y="625" width="300" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- 写入底层存储 -->
+    <mxCell id="n6" value="写入底层存储（Storage Write）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=12;"
+      vertex="1" parent="1">
+      <mxGeometry x="240" y="750" width="280" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- 写入是否成功？（菱形） -->
+    <mxCell id="n7" value="写入是否成功？"
+      style="rhombus;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="270" y="860" width="220" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- 回滚链头（否分支，左侧） -->
+    <mxCell id="n_fail1" value="回滚链头状态&lt;br&gt;（Rollback Chain Head）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#e8e8e8;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="20" y="990" width="210" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- 记录失败日志（否分支） -->
+    <mxCell id="n_fail2" value="记录失败日志&lt;br&gt;（Failure Log）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#e8e8e8;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="20" y="1105" width="210" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- 结束（失败路径） -->
+    <mxCell id="n_end_fail" value="结束"
+      style="ellipse;whiteSpace=wrap;html=1;
+             fillColor=#000000;strokeColor=#000000;
+             fontSize=12;fontStyle=1;fontColor=#ffffff;"
+      vertex="1" parent="1">
+      <mxGeometry x="65" y="1215" width="100" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- 更新链头（是分支） -->
+    <mxCell id="n_suc1"
+      value="在写锁保护下更新链头&lt;br&gt;（Update Chain Head with Lock）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="250" y="990" width="260" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- 记录写入日志与安全事件（是分支） -->
+    <mxCell id="n_suc2" value="记录写入日志与安全事件&lt;br&gt;（Audit Log）"
+      style="rounded=0;whiteSpace=wrap;html=1;
+             fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="250" y="1105" width="260" height="55" as="geometry" />
+    </mxCell>
+
+    <!-- 结束（成功路径） -->
+    <mxCell id="n_end_suc" value="结束"
+      style="ellipse;whiteSpace=wrap;html=1;
+             fillColor=#000000;strokeColor=#000000;
+             fontSize=12;fontStyle=1;fontColor=#ffffff;"
+      vertex="1" parent="1">
+      <mxGeometry x="320" y="1220" width="120" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ======== 连线 ======== -->
+
+    <!-- 开始 → n1 -->
+    <mxCell id="e1" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n_start" target="n1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n1 → n2 -->
+    <mxCell id="e2" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n1" target="n2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n2 → n2_no（否，右出口） -->
+    <mxCell id="e3" value="否"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+             entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+      edge="1" source="n2" target="n2_no" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n2_no → 终止 -->
+    <mxCell id="e3b" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n2_no" target="n2_end" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n2 → n3（是，下出口） -->
+    <mxCell id="e4" value="是"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n2" target="n3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n3 → n4 -->
+    <mxCell id="e5" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n3" target="n4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n4 → n5 -->
+    <mxCell id="e6" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n4" target="n5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n5 → n6 -->
+    <mxCell id="e7" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n5" target="n6" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n6 → n7 -->
+    <mxCell id="e8" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n6" target="n7" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n7 → n_fail1（否，左出口） -->
+    <mxCell id="e9" value="否"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0;exitY=0.5;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n7" target="n_fail1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n7 → n_suc1（是，下出口） -->
+    <mxCell id="e10" value="是"
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n7" target="n_suc1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n_fail1 → n_fail2 -->
+    <mxCell id="e11" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n_fail1" target="n_fail2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n_fail2 → n_end_fail -->
+    <mxCell id="e12" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n_fail2" target="n_end_fail" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n_suc1 → n_suc2 -->
+    <mxCell id="e13" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n_suc1" target="n_suc2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- n_suc2 → n_end_suc -->
+    <mxCell id="e14" value=""
+      style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;
+             exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+             entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+      edge="1" source="n_suc2" target="n_end_suc" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

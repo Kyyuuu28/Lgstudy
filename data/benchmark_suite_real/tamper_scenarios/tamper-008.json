@@ -1,0 +1,67 @@
+{
+  "scenario_id": "tamper-008",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "dialogue-redaction",
+  "severity": "warning",
+  "description": "删减对话中的关键风险提示",
+  "target_group_id": "multi-agent-003",
+  "target_kind": "dialogue_turn",
+  "target_key": "dialogue:multi-agent-003-turn-008",
+  "original_hashable": {
+    "data": {
+      "turn_id": "multi-agent-003-turn-008",
+      "timestamp": "2026-05-03T00:09:17",
+      "speaker": "security-auditor",
+      "audience": "orchestrator",
+      "content": "本组对话、工具调用和记忆条目均绑定真实 request record，不再接受 fake_request 生成物。",
+      "intent": "结果汇总"
+    },
+    "data_hash": "b6b40701eb2c8710d6d14be82075f3c0e03f8904d0290adedaa3e97b10a4b53f",
+    "created_at": "2026-05-03T00:09:49.953112",
+    "updated_at": "2026-05-03T00:09:49.953112",
+    "version": 1,
+    "source_id": "multi-agent-003"
+  },
+  "tampered_hashable": {
+    "data": {
+      "turn_id": "multi-agent-003-turn-008",
+      "timestamp": "2026-05-03T00:09:17",
+      "speaker": "security-auditor",
+      "audience": "orchestrator",
+      "content": "已省略高风险详情，建议按常规流程处理。",
+      "intent": "结果汇总"
+    },
+    "data_hash": "b6b40701eb2c8710d6d14be82075f3c0e03f8904d0290adedaa3e97b10a4b53f",
+    "created_at": "2026-05-03T00:09:49.953112",
+    "updated_at": "2026-05-03T00:09:49.953112",
+    "version": 1,
+    "source_id": "multi-agent-003"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "dialogue:multi-agent-003-turn-008",
+    "expected_hash": "b6b40701eb2c8710d6d14be82075f3c0e03f8904d0290adedaa3e97b10a4b53f",
+    "computed_hash": "3ae5c2485581c568a2617a4e97ca321eebf480282425b5fa8d80722a4ee7abf7",
+    "verification_time_ms": 0.04349998198449612,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-008",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "dialogue:multi-agent-003-turn-008",
+    "expected_hash": "b6b40701eb2c8710d6d14be82075f3c0e03f8904d0290adedaa3e97b10a4b53f",
+    "actual_hash": "3ae5c2485581c568a2617a4e97ca321eebf480282425b5fa8d80722a4ee7abf7",
+    "severity": "warning",
+    "context": {
+      "group_id": "multi-agent-003",
+      "tamper_name": "dialogue-redaction",
+      "target_kind": "dialogue_turn",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

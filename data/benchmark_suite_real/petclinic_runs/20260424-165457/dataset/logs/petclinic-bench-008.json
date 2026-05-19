@@ -1,0 +1,31 @@
+{
+  "session_id": "petclinic-bench-008",
+  "raw_text": "2026-04-24T16:56:41 INFO [vets-service-err] 16:55:56,716 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+  "summary": {
+    "total_count": 1,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "vets-service-err"
+    ],
+    "time_range": "2026-04-24T16:56:41 ~ 2026-04-24T16:56:41",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-04-24T16:56:41",
+        "level": "INFO",
+        "source": "vets-service-err",
+        "message": "16:55:56,716 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [jmxConfigurator] in [ch.qos.logback.classic.LoggerContext]",
+        "metadata": {
+          "service": "vets-service-err",
+          "source_file": "vets-service.err.log"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-04-24T16:56:41.937554",
+  "source_files": [
+    "vets-service.err.log"
+  ]
+}

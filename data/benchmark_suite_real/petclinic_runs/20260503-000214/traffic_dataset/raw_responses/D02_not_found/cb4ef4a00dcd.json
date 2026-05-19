@@ -1,0 +1,23 @@
+{
+  "record_id": "cb4ef4a00dcd",
+  "scenario": "D02_not_found",
+  "method": "DELETE",
+  "url": "http://localhost:8081/owners/1",
+  "request_body": null,
+  "status_code": 405,
+  "response_body": {
+    "timestamp": "2026-05-02T16:05:01.341Z",
+    "status": 405,
+    "error": "Method Not Allowed",
+    "path": "/owners/1"
+  },
+  "elapsed_ms": 32.95,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:01.314",
+  "expected_log_types": [
+    "WARN",
+    "405",
+    "METHOD_NOT_ALLOWED"
+  ]
+}

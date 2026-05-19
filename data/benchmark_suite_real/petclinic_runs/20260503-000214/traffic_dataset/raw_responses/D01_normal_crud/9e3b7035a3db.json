@@ -1,0 +1,208 @@
+{
+  "record_id": "9e3b7035a3db",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8761/eureka/apps",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "applications": {
+      "versions__delta": "1",
+      "apps__hashcode": "UP_4_",
+      "application": [
+        {
+          "name": "API-GATEWAY",
+          "instance": [
+            {
+              "instanceId": "Qin:api-gateway:8080",
+              "hostName": "192.168.5.47",
+              "app": "API-GATEWAY",
+              "ipAddr": "192.168.5.47",
+              "status": "UP",
+              "overriddenStatus": "UNKNOWN",
+              "port": {
+                "$": 8080,
+                "@enabled": "true"
+              },
+              "securePort": {
+                "$": 443,
+                "@enabled": "false"
+              },
+              "countryId": 1,
+              "dataCenterInfo": {
+                "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                "name": "MyOwn"
+              },
+              "leaseInfo": {
+                "renewalIntervalInSecs": 30,
+                "durationInSecs": 90,
+                "registrationTimestamp": 1777737822903,
+                "lastRenewalTimestamp": 1777737822903,
+                "evictionTimestamp": 0,
+                "serviceUpTimestamp": 1777737822394
+              },
+              "metadata": {
+                "management.port": "8080"
+              },
+              "homePageUrl": "http://192.168.5.47:8080/",
+              "statusPageUrl": "http://192.168.5.47:8080/actuator/info",
+              "healthCheckUrl": "http://192.168.5.47:8080/actuator/health",
+              "vipAddress": "api-gateway",
+              "secureVipAddress": "api-gateway",
+              "isCoordinatingDiscoveryServer": "false",
+              "lastUpdatedTimestamp": "1777737822903",
+              "lastDirtyTimestamp": "1777737822297",
+              "actionType": "ADDED"
+            }
+          ]
+        },
+        {
+          "name": "CUSTOMERS-SERVICE",
+          "instance": [
+            {
+              "instanceId": "customers-service:13fddf75-1891-4da8-9a74-fb43380e6b8d",
+              "hostName": "192.168.5.47",
+              "app": "CUSTOMERS-SERVICE",
+              "ipAddr": "192.168.5.47",
+              "status": "UP",
+              "overriddenStatus": "UNKNOWN",
+              "port": {
+                "$": 8081,
+                "@enabled": "true"
+              },
+              "securePort": {
+                "$": 443,
+                "@enabled": "false"
+              },
+              "countryId": 1,
+              "dataCenterInfo": {
+                "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                "name": "MyOwn"
+              },
+              "leaseInfo": {
+                "renewalIntervalInSecs": 30,
+                "durationInSecs": 90,
+                "registrationTimestamp": 1777737777111,
+                "lastRenewalTimestamp": 1777737926747,
+                "evictionTimestamp": 0,
+                "serviceUpTimestamp": 1777737776365
+              },
+              "metadata": {
+                "management.port": "8081"
+              },
+              "homePageUrl": "http://192.168.5.47:8081/",
+              "statusPageUrl": "http://192.168.5.47:8081/actuator/info",
+              "healthCheckUrl": "http://192.168.5.47:8081/actuator/health",
+              "vipAddress": "customers-service",
+              "secureVipAddress": "customers-service",
+              "isCoordinatingDiscoveryServer": "false",
+              "lastUpdatedTimestamp": "1777737777111",
+              "lastDirtyTimestamp": "1777737776195",
+              "actionType": "ADDED"
+            }
+          ]
+        },
+        {
+          "name": "VETS-SERVICE",
+          "instance": [
+            {
+              "instanceId": "Qin:vets-service:8083",
+              "hostName": "192.168.5.47",
+              "app": "VETS-SERVICE",
+              "ipAddr": "192.168.5.47",
+              "status": "UP",
+              "overriddenStatus": "UNKNOWN",
+              "port": {
+                "$": 8083,
+                "@enabled": "true"
+              },
+              "securePort": {
+                "$": 443,
+                "@enabled": "false"
+              },
+              "countryId": 1,
+              "dataCenterInfo": {
+                "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                "name": "MyOwn"
+              },
+              "leaseInfo": {
+                "renewalIntervalInSecs": 30,
+                "durationInSecs": 90,
+                "registrationTimestamp": 1777737809166,
+                "lastRenewalTimestamp": 1777737929103,
+                "evictionTimestamp": 0,
+                "serviceUpTimestamp": 1777737808657
+              },
+              "metadata": {
+                "management.port": "8083"
+              },
+              "homePageUrl": "http://192.168.5.47:8083/",
+              "statusPageUrl": "http://192.168.5.47:8083/actuator/info",
+              "healthCheckUrl": "http://192.168.5.47:8083/actuator/health",
+              "vipAddress": "vets-service",
+              "secureVipAddress": "vets-service",
+              "isCoordinatingDiscoveryServer": "false",
+              "lastUpdatedTimestamp": "1777737809166",
+              "lastDirtyTimestamp": "1777737808582",
+              "actionType": "ADDED"
+            }
+          ]
+        },
+        {
+          "name": "VISITS-SERVICE",
+          "instance": [
+            {
+              "instanceId": "visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233",
+              "hostName": "192.168.5.47",
+              "app": "VISITS-SERVICE",
+              "ipAddr": "192.168.5.47",
+              "status": "UP",
+              "overriddenStatus": "UNKNOWN",
+              "port": {
+                "$": 8082,
+                "@enabled": "true"
+              },
+              "securePort": {
+                "$": 443,
+                "@enabled": "false"
+              },
+              "countryId": 1,
+              "dataCenterInfo": {
+                "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                "name": "MyOwn"
+              },
+              "leaseInfo": {
+                "renewalIntervalInSecs": 30,
+                "durationInSecs": 90,
+                "registrationTimestamp": 1777737793725,
+                "lastRenewalTimestamp": 1777737913618,
+                "evictionTimestamp": 0,
+                "serviceUpTimestamp": 1777737793210
+              },
+              "metadata": {
+                "management.port": "8082"
+              },
+              "homePageUrl": "http://192.168.5.47:8082/",
+              "statusPageUrl": "http://192.168.5.47:8082/actuator/info",
+              "healthCheckUrl": "http://192.168.5.47:8082/actuator/health",
+              "vipAddress": "visits-service",
+              "secureVipAddress": "visits-service",
+              "isCoordinatingDiscoveryServer": "false",
+              "lastUpdatedTimestamp": "1777737793725",
+              "lastDirtyTimestamp": "1777737793114",
+              "actionType": "ADDED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "elapsed_ms": 3.69,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:36.334",
+  "expected_log_types": [
+    "INFO",
+    "EUREKA"
+  ]
+}

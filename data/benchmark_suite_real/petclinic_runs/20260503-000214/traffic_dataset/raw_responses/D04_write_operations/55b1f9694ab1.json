@@ -1,0 +1,29 @@
+{
+  "record_id": "55b1f9694ab1",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {
+    "firstName": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "lastName": "Dataset008",
+    "address": "80 Test Street",
+    "city": "TestCity",
+    "telephone": "5550000008"
+  },
+  "status_code": 500,
+  "response_body": {
+    "timestamp": "2026-05-02T16:06:46.077Z",
+    "status": 500,
+    "error": "Internal Server Error",
+    "path": "/owners"
+  },
+  "elapsed_ms": 8.56,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:46.070",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "VALIDATION"
+  ]
+}

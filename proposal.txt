@@ -79,7 +79,7 @@ KUMARA,LIUR,SHANZ. Isblockchainasilverbulletforsupply chain management technical
 2. 实验条件：
 操作系统：Windows 11
 开发软件：Visual Studio Code、PyCharm。
-开发环境：CentOS 7、Python 3.9、JDK 1.8、Redis 6.2、SQLite、Ganglia3.7.2。
+开发环境：CentOS 7、Python 3.9、JDK 1.8、Redis 6.2、SQLite、pytest-benchmark、Locust。
 3、实施方案、进度实施计划及预期提交的毕业设计资料
 一、实施方案
 系统架构
@@ -99,9 +99,9 @@ KUMARA,LIUR,SHANZ. Isblockchainasilverbulletforsupply chain management technical
 哈希校验模块：实现接口，解决序列化差异导致的校验误报问题。
 基础支撑层：存储与工具层，保障系统运行与评测。
 存储系统：Redis缓存高频访问的记忆数据与哈希值（提升响应速度），SQLite 持久化全量记忆、哈希记录及篡改日志（保障数据不丢失），两者实时同步；
-测试与评测工具：通过Ganglia监控系统资源占用，结合Python原生工具量化防篡改逻辑的性能开销。
+测试与评测工具：通过pytest-benchmark量化延迟与吞吐指标，使用Locust压测接口并发，结合Python原生工具量化防篡改逻辑的性能开销。
 具体实现步骤概要
-技术调研与环境搭建：分析LangGraph源码，梳理State类结构与MemorySaver 工作流程；搭建Python开发环境，部署Redis、SQLite及Ganglia工具，安装 hashlib、pytest 等依赖库。
+技术调研与环境搭建：分析LangGraph源码，梳理State类结构与MemorySaver 工作流程；搭建Python开发环境，部署Redis、SQLite及性能测试工具，安装 hashlib、pytest、pytest-benchmark、locust 等依赖库。
 哈希校验模块开发：编写标准化序列化逻辑（固定 JSON 字段顺序、统一编码），实现SHA-256哈希计算与校验接口。
 框架组件增强：开发增强型State类，新增哈希字段并完善序列化方法；改造安全MemorySaver组件，嵌入哈希计算、校验逻辑及异常触发机制。
 存储适配：实现Redis与SQLite的连接与数据同步逻辑，完成记忆数据、哈希值、篡改日志的读写封装。

@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-05-03T00:09:49",
+  "group_count": 5,
+  "minimum_required_memory_count": 100,
+  "groups": [
+    {
+      "group_id": "multi-agent-001",
+      "task_name": "真实正常 CRUD 基线追踪",
+      "memory_count": 100,
+      "dialogue_turn_count": 10,
+      "tool_call_count": 12,
+      "scenario_code": "D01",
+      "scenario_source_group_id": "D01-bba090"
+    },
+    {
+      "group_id": "multi-agent-002",
+      "task_name": "真实 404 与校验异常访问分析",
+      "memory_count": 100,
+      "dialogue_turn_count": 10,
+      "tool_call_count": 12,
+      "scenario_code": "D02",
+      "scenario_source_group_id": "D02-dd7709"
+    },
+    {
+      "group_id": "multi-agent-003",
+      "task_name": "真实依赖故障与回退链路验证",
+      "memory_count": 100,
+      "dialogue_turn_count": 10,
+      "tool_call_count": 12,
+      "scenario_code": "D03",
+      "scenario_source_group_id": "D03-5ad517"
+    },
+    {
+      "group_id": "multi-agent-004",
+      "task_name": "真实写操作与数据变更审计",
+      "memory_count": 100,
+      "dialogue_turn_count": 10,
+      "tool_call_count": 12,
+      "scenario_code": "D04",
+      "scenario_source_group_id": "D04-330a89"
+    },
+    {
+      "group_id": "multi-agent-005",
+      "task_name": "真实可观测性采集与监控对账",
+      "memory_count": 100,
+      "dialogue_turn_count": 10,
+      "tool_call_count": 12,
+      "scenario_code": "D05",
+      "scenario_source_group_id": "D05-071469"
+    }
+  ]
+}

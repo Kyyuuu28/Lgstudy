@@ -1,0 +1,26 @@
+{
+  "record_id": "739ea8b95e64",
+  "scenario": "D04_write_operations",
+  "method": "PUT",
+  "url": "http://localhost:8081/owners/35/pets/10",
+  "request_body": {
+    "name": "UpdatedPet009",
+    "birthDate": "2022-01-01",
+    "typeId": 5
+  },
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:06:47.885Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners/35/pets/10"
+  },
+  "elapsed_ms": 20.77,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:47.866",
+  "expected_log_types": [
+    "INFO",
+    "DB_UPDATE"
+  ]
+}

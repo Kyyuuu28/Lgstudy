@@ -1,0 +1,23 @@
+{
+  "record_id": "3235ae1c6f9f",
+  "scenario": "D04_write_operations",
+  "method": "PUT",
+  "url": "http://localhost:8081/owners/29",
+  "request_body": {
+    "firstName": "TestOwner007",
+    "lastName": "Dataset007",
+    "address": "70 Test Street",
+    "city": "UpdatedCity",
+    "telephone": "5550000007"
+  },
+  "status_code": 204,
+  "response_body": null,
+  "elapsed_ms": 9.72,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:41.823",
+  "expected_log_types": [
+    "INFO",
+    "DB_UPDATE"
+  ]
+}

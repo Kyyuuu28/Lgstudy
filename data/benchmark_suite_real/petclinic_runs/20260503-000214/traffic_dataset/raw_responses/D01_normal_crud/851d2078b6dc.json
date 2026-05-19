@@ -1,0 +1,235 @@
+{
+  "record_id": "851d2078b6dc",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8081/owners",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [
+    {
+      "address": "110 W. Liberty St.",
+      "city": "Madison",
+      "firstName": "George",
+      "id": 1,
+      "lastName": "Franklin",
+      "pets": [
+        {
+          "birthDate": "2010-09-06T16:00:00.000Z",
+          "id": 1,
+          "name": "Leo",
+          "type": {
+            "id": 1,
+            "name": "cat"
+          }
+        }
+      ],
+      "telephone": "6085551023"
+    },
+    {
+      "address": "638 Cardinal Ave.",
+      "city": "Sun Prairie",
+      "firstName": "Betty",
+      "id": 2,
+      "lastName": "Davis",
+      "pets": [
+        {
+          "birthDate": "2012-08-05T16:00:00.000Z",
+          "id": 2,
+          "name": "Basil",
+          "type": {
+            "id": 6,
+            "name": "hamster"
+          }
+        }
+      ],
+      "telephone": "6085551749"
+    },
+    {
+      "address": "2693 Commerce St.",
+      "city": "McFarland",
+      "firstName": "Eduardo",
+      "id": 3,
+      "lastName": "Rodriquez",
+      "pets": [
+        {
+          "birthDate": "2010-03-06T16:00:00.000Z",
+          "id": 4,
+          "name": "Jewel",
+          "type": {
+            "id": 2,
+            "name": "dog"
+          }
+        },
+        {
+          "birthDate": "2011-04-16T16:00:00.000Z",
+          "id": 3,
+          "name": "Rosy",
+          "type": {
+            "id": 2,
+            "name": "dog"
+          }
+        }
+      ],
+      "telephone": "6085558763"
+    },
+    {
+      "address": "563 Friendly St.",
+      "city": "Windsor",
+      "firstName": "Harold",
+      "id": 4,
+      "lastName": "Davis",
+      "pets": [
+        {
+          "birthDate": "2010-11-29T16:00:00.000Z",
+          "id": 5,
+          "name": "Iggy",
+          "type": {
+            "id": 3,
+            "name": "lizard"
+          }
+        }
+      ],
+      "telephone": "6085553198"
+    },
+    {
+      "address": "2387 S. Fair Way",
+      "city": "Madison",
+      "firstName": "Peter",
+      "id": 5,
+      "lastName": "McTavish",
+      "pets": [
+        {
+          "birthDate": "2010-01-19T16:00:00.000Z",
+          "id": 6,
+          "name": "George",
+          "type": {
+            "id": 4,
+            "name": "snake"
+          }
+        }
+      ],
+      "telephone": "6085552765"
+    },
+    {
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "firstName": "Jean",
+      "id": 6,
+      "lastName": "Coleman",
+      "pets": [
+        {
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "id": 8,
+          "name": "Max",
+          "type": {
+            "id": 1,
+            "name": "cat"
+          }
+        },
+        {
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "id": 7,
+          "name": "Samantha",
+          "type": {
+            "id": 1,
+            "name": "cat"
+          }
+        }
+      ],
+      "telephone": "6085552654"
+    },
+    {
+      "address": "1450 Oak Blvd.",
+      "city": "Monona",
+      "firstName": "Jeff",
+      "id": 7,
+      "lastName": "Black",
+      "pets": [
+        {
+          "birthDate": "2011-08-05T16:00:00.000Z",
+          "id": 9,
+          "name": "Lucky",
+          "type": {
+            "id": 5,
+            "name": "bird"
+          }
+        }
+      ],
+      "telephone": "6085555387"
+    },
+    {
+      "address": "345 Maple St.",
+      "city": "Madison",
+      "firstName": "Maria",
+      "id": 8,
+      "lastName": "Escobito",
+      "pets": [
+        {
+          "birthDate": "2007-02-23T16:00:00.000Z",
+          "id": 10,
+          "name": "Mulligan",
+          "type": {
+            "id": 2,
+            "name": "dog"
+          }
+        }
+      ],
+      "telephone": "6085557683"
+    },
+    {
+      "address": "2749 Blackhawk Trail",
+      "city": "Madison",
+      "firstName": "David",
+      "id": 9,
+      "lastName": "Schroeder",
+      "pets": [
+        {
+          "birthDate": "2010-03-08T16:00:00.000Z",
+          "id": 11,
+          "name": "Freddy",
+          "type": {
+            "id": 5,
+            "name": "bird"
+          }
+        }
+      ],
+      "telephone": "6085559435"
+    },
+    {
+      "address": "2335 Independence La.",
+      "city": "Waunakee",
+      "firstName": "Carlos",
+      "id": 10,
+      "lastName": "Estaban",
+      "pets": [
+        {
+          "birthDate": "2010-06-23T16:00:00.000Z",
+          "id": 12,
+          "name": "Lucky",
+          "type": {
+            "id": 2,
+            "name": "dog"
+          }
+        },
+        {
+          "birthDate": "2012-06-07T16:00:00.000Z",
+          "id": 13,
+          "name": "Sly",
+          "type": {
+            "id": 1,
+            "name": "cat"
+          }
+        }
+      ],
+      "telephone": "6085555487"
+    }
+  ],
+  "elapsed_ms": 18.18,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:26.392",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

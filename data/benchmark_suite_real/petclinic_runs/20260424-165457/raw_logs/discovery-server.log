@@ -1,0 +1,61 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-04-24T16:55:18.615+08:00  INFO 22240 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : Starting DiscoveryServerApplication v4.0.1 using Java 17 with PID 22240 (D:\Langgraph Study\external\spring-petclinic-microservices\spring-petclinic-discovery-server\target\spring-petclinic-discovery-server-4.0.1.jar started by Qin in D:\Langgraph Study\external\spring-petclinic-microservices)
+2026-04-24T16:55:18.624+08:00  INFO 22240 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-04-24T16:55:18.665+08:00  INFO 22240 --- [discovery-server] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888/
+2026-04-24T16:55:18.665+08:00  INFO 22240 --- [discovery-server] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=discovery-server, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=
+2026-04-24T16:55:19.865+08:00  INFO 22240 --- [discovery-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=84fd98dd-dd53-32f5-9281-4fc95c535fbe
+2026-04-24T16:55:20.342+08:00  INFO 22240 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8761 (http)
+2026-04-24T16:55:20.365+08:00  INFO 22240 --- [discovery-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-24T16:55:20.365+08:00  INFO 22240 --- [discovery-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-04-24T16:55:20.423+08:00  INFO 22240 --- [discovery-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1757 ms
+2026-04-24T16:55:21.912+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-04-24T16:55:21.912+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-04-24T16:55:22.115+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-04-24T16:55:22.115+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-04-24T16:55:22.347+08:00  INFO 22240 --- [discovery-server] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-04-24T16:55:23.453+08:00  WARN 22240 --- [discovery-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-04-24T16:55:23.481+08:00  INFO 22240 --- [discovery-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-04-24T16:55:23.513+08:00  INFO 22240 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-04-24T16:55:23.513+08:00  INFO 22240 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-04-24T16:55:23.514+08:00  INFO 22240 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1777020923514 with initial instances count: 0
+2026-04-24T16:55:23.566+08:00  INFO 22240 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-04-24T16:55:23.566+08:00  INFO 22240 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Adding new peer nodes [http://localhost:8761/eureka/]
+2026-04-24T16:55:23.689+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-04-24T16:55:23.689+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-04-24T16:55:23.689+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-04-24T16:55:23.689+08:00  INFO 22240 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-04-24T16:55:23.740+08:00  INFO 22240 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Replica node URL:  http://localhost:8761/eureka/
+2026-04-24T16:55:23.752+08:00  INFO 22240 --- [discovery-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-04-24T16:55:23.752+08:00  INFO 22240 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-04-24T16:55:23.759+08:00  INFO 22240 --- [discovery-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 16 endpoints beneath base path '/actuator'
+2026-04-24T16:55:23.824+08:00  INFO 22240 --- [discovery-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DISCOVERY-SERVER with eureka with status UP
+2026-04-24T16:55:23.855+08:00  INFO 22240 --- [discovery-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-04-24T16:55:23.856+08:00  INFO 22240 --- [discovery-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-04-24T16:55:23.856+08:00  INFO 22240 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-04-24T16:55:23.856+08:00  INFO 22240 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-04-24T16:55:23.856+08:00  INFO 22240 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-04-24T16:55:23.860+08:00  INFO 22240 --- [discovery-server] [       Thread-9] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-04-24T16:55:23.875+08:00  INFO 22240 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8761 (http) with context path '/'
+2026-04-24T16:55:23.877+08:00  INFO 22240 --- [discovery-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+2026-04-24T16:55:23.956+08:00  INFO 22240 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : Started DiscoveryServerApplication in 8.448 seconds (process running for 9.174)
+2026-04-24T16:55:23.967+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-24T16:55:23.967+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-24T16:55:23.969+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-04-24T16:55:38.154+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=false)
+2026-04-24T16:55:38.903+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf with status UP (replication=true)
+2026-04-24T16:55:50.953+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=false)
+2026-04-24T16:55:51.459+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VISITS-SERVICE/visits-service:9545d997-5276-4e06-ac82-893219c72c2b with status UP (replication=true)
+2026-04-24T16:56:05.249+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=false)
+2026-04-24T16:56:05.763+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=true)
+2026-04-24T16:56:15.450+08:00  INFO 22240 --- [discovery-server] [io-8761-exec-10] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=false)
+2026-04-24T16:56:15.956+08:00  INFO 22240 --- [discovery-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=true)
+2026-04-24T16:56:23.858+08:00  INFO 22240 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms

@@ -1,0 +1,800 @@
+{
+  "session_id": "petclinic-bench-004",
+  "status": "completed",
+  "created_at": "2026-04-24T16:56:41.834747",
+  "updated_at": "2026-04-24T16:56:41.834747",
+  "scenario": "Spring Petclinic - customers-service",
+  "log_summary": {
+    "total_count": 59,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "customers-service",
+      "raw"
+    ],
+    "time_range": "2026-04-24T16:56:41 ~ 2026-04-24T16:56:41.835094",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-04-24T16:56:41",
+        "level": "INFO",
+        "source": "customers-service",
+        "message": ". ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834815",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:27.873+08:00 INFO [customers-service] Starting CustomersServiceApplication v4.0.1 using Java 17 with PID 20892 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-customers-service\\target\\spring-petclinic-customers-service-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834822",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:27.883+08:00 INFO [customers-service] No active profile set, falling back to 1 default profile: \"default\"",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834827",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:27.959+08:00 INFO [customers-service] Fetching config from server at : http://localhost:8888/",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834832",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:27.960+08:00 INFO [customers-service] Located environment: name=customers-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834837",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:29.359+08:00 INFO [customers-service] Bootstrapping Spring Data JPA repositories in DEFAULT mode.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834841",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:29.614+08:00 INFO [customers-service] Finished Spring Data repository scanning in 237 ms. Found 2 JPA repository interfaces.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834846",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:30.102+08:00 INFO [customers-service] BeanFactory id=19009a28-e54a-3956-822c-ba3d178c8218",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.cloud.context.scope.GenericScope",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834851",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:31.119+08:00 INFO [customers-service] Tomcat initialized with port 8081 (http)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834856",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:31.147+08:00 INFO [customers-service] Starting service [Tomcat]",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardService",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834861",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:31.148+08:00 INFO [customers-service] Starting Servlet engine: [Apache Tomcat/11.0.15]",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardEngine",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834866",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:31.197+08:00 INFO [customers-service] Root WebApplicationContext: initialization completed in 3234 ms",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834870",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:31.752+08:00 INFO [customers-service] HikariPool-1 - Starting...",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834875",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:32.132+08:00 INFO [customers-service] HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.PoolBase",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834880",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:32.134+08:00 INFO [customers-service] HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@4e1b5532",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834886",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:32.137+08:00 INFO [customers-service] HikariPool-1 - Start completed.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834891",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:32.481+08:00 INFO [customers-service] HHH008540: Processing PersistenceUnitInfo [name: default]",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.jpa",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834896",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:32.642+08:00 INFO [customers-service] HHH000001: Hibernate ORM core version 7.2.0.Final",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834900",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:33.430+08:00 INFO [customers-service] No LoadTimeWeaver setup: ignoring JPA class transformer",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834905",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:33.524+08:00 INFO [customers-service] HHH10001005: Database info: | Database JDBC URL [jdbc:hsqldb:mem:4d8ea2f4-f5a9-4f8e-8181-8c1807a86dec] | Database driver: HSQL Database Engine Driver | Database dialect: HSQLDialect | Database version: 2.7.3 | Default catalog/schema: PUBLIC/PUBLIC | Autocommit mode: undefined/unknown | Isolation level: READ_COMMITTED [default READ_COMMITTED] | JDBC fetch size: none | Pool: DataSourceConnectionProvider | Minimum pool size: undefined/unknown | Maximum pool size: undefined/unknown",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.connections.pooling",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834910",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:33.710+08:00 WARNING [customers-service] HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at org.springframework.samples.petclinic.customers.model.Pet.birthDate.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.deprecation",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834915",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:34.682+08:00 INFO [customers-service] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834920",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:34.690+08:00 INFO [customers-service] Initialized JPA EntityManagerFactory for persistence unit 'default'",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834924",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:34.840+08:00 INFO [customers-service] Hibernate is in classpath; If applicable, HQL parser will be used.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834929",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.051+08:00 INFO [customers-service] Eureka HTTP Client uses RestClient.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] DiscoveryClientOptionalArgsConfiguration",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834934",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.142+08:00 WARNING [customers-service] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] iguration$LoadBalancerCaffeineWarnLogger",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834939",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.152+08:00 INFO [customers-service] Exposing 17 endpoints beneath base path '/actuator'",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834943",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.251+08:00 INFO [customers-service] Setting initial instance status as: STARTING",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.eureka.InstanceInfoFactory",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834948",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.302+08:00 INFO [customers-service] Initializing Eureka in region us-east-1",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834953",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.311+08:00 INFO [customers-service] Resolving eureka endpoints via configuration",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834958",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.325+08:00 INFO [customers-service] Disable delta property : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834962",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.327+08:00 INFO [customers-service] Single vip registry refresh property : null",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834967",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.327+08:00 INFO [customers-service] Force full registry fetch : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834972",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.327+08:00 INFO [customers-service] Application is null : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834976",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.327+08:00 INFO [customers-service] Registered Applications size is zero : true",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834981",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.327+08:00 INFO [customers-service] Application version is -1: true",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834986",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.328+08:00 INFO [customers-service] Getting all instance registry info from the eureka server",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834991",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.935+08:00 INFO [customers-service] The response status is 200",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.834996",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.937+08:00 INFO [customers-service] Starting heartbeat executor: renew interval is: 30",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835000",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.941+08:00 INFO [customers-service] InstanceInfoReplicator onDemand update allowed rate per min is 4",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] c.n.discovery.InstanceInfoReplicator",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835005",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.943+08:00 INFO [customers-service] Discovery Client initialized at timestamp 1777020937943 with initial instances count: 0",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835010",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.950+08:00 INFO [customers-service] Registering application CUSTOMERS-SERVICE with eureka with status UP",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.e.s.EurekaServiceRegistry",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835015",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.951+08:00 INFO [customers-service] Saw local status change event StatusChangeEvent [timestamp=1777020937951, current=UP, previous=STARTING]",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835019",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.954+08:00 INFO [customers-service] DiscoveryClient_CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf: registering service...",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835026",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.992+08:00 INFO [customers-service] Tomcat started on port 8081 (http) with context path '/'",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835030",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:37.994+08:00 INFO [customers-service] Updating port to 8081",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] .s.c.n.e.s.EurekaAutoServiceRegistration",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835035",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.083+08:00 INFO [customers-service] Started CustomersServiceApplication in 13.136 seconds (process running for 13.943)",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835040",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.162+08:00 INFO [customers-service] DiscoveryClient_CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf - registration status: 204",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835045",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.396+08:00 INFO [customers-service] Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[nio-8081-exec-1] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/]",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835049",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.396+08:00 INFO [customers-service] Initializing Servlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[nio-8081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835054",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:55:38.398+08:00 INFO [customers-service] Completed initialization in 2 ms",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[nio-8081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835059",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.945+08:00 INFO [customers-service] Disable delta property : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835065",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.945+08:00 INFO [customers-service] Single vip registry refresh property : null",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835070",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.945+08:00 INFO [customers-service] Force full registry fetch : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835075",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.946+08:00 INFO [customers-service] Application is null : false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835080",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.946+08:00 INFO [customers-service] Registered Applications size is zero : true",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835085",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.946+08:00 INFO [customers-service] Application version is -1: false",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835089",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.946+08:00 INFO [customers-service] Getting all instance registry info from the eureka server",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      },
+      {
+        "timestamp": "2026-04-24T16:56:41.835094",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-04-24T16:56:07.959+08:00 INFO [customers-service] The response status is 200",
+        "metadata": {
+          "service": "customers-service",
+          "source_file": "customers-service.log",
+          "logger": "[reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "customers-service",
+          "pid": "20892"
+        }
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [],
+    "overall_health": "健康",
+    "risk_level": "none",
+    "summary": "未发现明显故障，系统运行正常。"
+  },
+  "repair_suggestion": {
+    "actions": [],
+    "summary": "系统运行正常，暂无需要修复的问题。",
+    "immediate_actions": [],
+    "preventive_measures": [
+      "继续保持现有监控策略",
+      "定期进行系统健康检查"
+    ]
+  }
+}

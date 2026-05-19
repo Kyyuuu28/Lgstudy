@@ -1,0 +1,23 @@
+{
+  "record_id": "52928e3a278e",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {},
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:06:40.796Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners"
+  },
+  "elapsed_ms": 27.69,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:40.770",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "VALIDATION"
+  ]
+}

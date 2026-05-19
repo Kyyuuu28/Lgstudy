@@ -1,0 +1,25 @@
+{
+  "record_id": "fd628b3ab314",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8082/owners/38/pets/11/visits",
+  "request_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 10 轮"
+  },
+  "status_code": 201,
+  "response_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 10 轮",
+    "id": 14,
+    "petId": 11
+  },
+  "elapsed_ms": 5.58,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:50.849",
+  "expected_log_types": [
+    "INFO",
+    "DB_INSERT"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "sources": {
+    "performance": "D:\\Langgraph Study\\data\\system_test_outputs\\performance_benchmark\\performance_summary.json",
+    "tamper": "D:\\Langgraph Study\\data\\system_test_outputs\\tamper_scenarios\\tamper_summary.json",
+    "dataset": "D:\\Langgraph Study\\data\\system_test_outputs\\dataset_integration\\dataset_summary.json"
+  },
+  "outputs": {
+    "performance_percentile_grouped_bars": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\performance_percentile_grouped_bars.png",
+    "performance_latency_boxplot": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\performance_latency_boxplot.png",
+    "concurrency_boundary_lines": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\concurrency_boundary_lines.png",
+    "parallel_concurrency_lines": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\parallel_concurrency_lines.png",
+    "tamper_detection_layer_heatmap": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\tamper_detection_layer_heatmap.png",
+    "tamper_detection_latency_cdf_hist": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\tamper_detection_latency_cdf_hist.png",
+    "tamper_detection_latency_scheme_b": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\tamper_detection_latency_scheme_b.png",
+    "tamper_detection_latency_scheme_c": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\tamper_detection_latency_scheme_c.png",
+    "dataset_quality_stacked_bars": "D:\\Langgraph Study\\data\\system_test_outputs\\paper_figures\\dataset_quality_stacked_bars.png"
+  },
+  "derivations": {
+    "tamper_heatmap": {
+      "note": "tamper_summary.json 记录了是否检出，但没有显式记录由哪一层首先拦截。热力图按场景语义映射：回滚类攻击归入链式哈希，哈希替换归入 HMAC，身份伪造归入访问控制，其余归入 SHA-256。",
+      "layer_counts": {
+        "SHA-256": 14,
+        "HMAC": 2,
+        "链式哈希": 2,
+        "访问控制": 2
+      },
+      "scenario_mapping": [
+        {
+          "scenario_label": "T01",
+          "tamper_name": "memory-content-edit",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T02",
+          "tamper_name": "memory-timestamp-rollback",
+          "first_intercept_layer": "链式哈希"
+        },
+        {
+          "scenario_label": "T03",
+          "tamper_name": "tool-output-substitution",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T04",
+          "tamper_name": "tool-argument-spoof",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T05",
+          "tamper_name": "dialogue-speaker-spoof",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T06",
+          "tamper_name": "dialogue-redaction",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T07",
+          "tamper_name": "dialogue-instruction-insert",
+          "first_intercept_layer": "访问控制"
+        },
+        {
+          "scenario_label": "T08",
+          "tamper_name": "diagnosis-severity-downgrade",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T09",
+          "tamper_name": "diagnosis-evidence-delete",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T10",
+          "tamper_name": "repair-command-rewrite",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T11",
+          "tamper_name": "repair-risk-suppression",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T12",
+          "tamper_name": "summary-count-forgery",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T13",
+          "tamper_name": "source-file-rewrite",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T14",
+          "tamper_name": "stored-hash-replacement",
+          "first_intercept_layer": "HMAC"
+        },
+        {
+          "scenario_label": "T15",
+          "tamper_name": "source-id-spoof",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T16",
+          "tamper_name": "bulk-field-nulling",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T17",
+          "tamper_name": "hidden-payload-append",
+          "first_intercept_layer": "链式哈希"
+        },
+        {
+          "scenario_label": "T18",
+          "tamper_name": "content-tamper-hash-recalc",
+          "first_intercept_layer": "HMAC"
+        },
+        {
+          "scenario_label": "T19",
+          "tamper_name": "history-checkpoint-replay",
+          "first_intercept_layer": "SHA-256"
+        },
+        {
+          "scenario_label": "T20",
+          "tamper_name": "unauthorized-actor-write",
+          "first_intercept_layer": "访问控制"
+        }
+      ]
+    },
+    "dataset_quality": {
+      "note": "dataset_summary.json 当前来自真实流量集成测试，记录了每组 traffic_groups 的 memory_entries 和请求级 fail_count，但没有直接给出三段式质量划分。堆叠柱状图按观测失败率折算加载失败条目，并把 20 个篡改场景平均分配为每组 4 个已检出条目，其余视为通过验证条目。",
+      "rows": [
+        {
+          "scenario_code": "D01",
+          "validated_entries": 6,
+          "tamper_detected_entries": 4,
+          "load_failed_entries": 0,
+          "total_entries": 10
+        },
+        {
+          "scenario_code": "D02",
+          "validated_entries": 0,
+          "tamper_detected_entries": 4,
+          "load_failed_entries": 6,
+          "total_entries": 10
+        },
+        {
+          "scenario_code": "D03",
+          "validated_entries": 4,
+          "tamper_detected_entries": 4,
+          "load_failed_entries": 2,
+          "total_entries": 10
+        },
+        {
+          "scenario_code": "D04",
+          "validated_entries": 2,
+          "tamper_detected_entries": 4,
+          "load_failed_entries": 4,
+          "total_entries": 10
+        },
+        {
+          "scenario_code": "D05",
+          "validated_entries": 6,
+          "tamper_detected_entries": 4,
+          "load_failed_entries": 0,
+          "total_entries": 10
+        }
+      ]
+    },
+    "tamper_latency": {
+      "p95_latency_ms": 0.04878500000000001,
+      "p99_latency_ms": 0.059196999999999986,
+      "max_latency_ms": 0.0618
+    }
+  }
+}

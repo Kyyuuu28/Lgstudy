@@ -1,0 +1,79 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-04-24T16:55:27.873+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication    : Starting CustomersServiceApplication v4.0.1 using Java 17 with PID 20892 (D:\Langgraph Study\external\spring-petclinic-microservices\spring-petclinic-customers-service\target\spring-petclinic-customers-service-4.0.1.jar started by Qin in D:\Langgraph Study\external\spring-petclinic-microservices)
+2026-04-24T16:55:27.883+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-04-24T16:55:27.959+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888/
+2026-04-24T16:55:27.960+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=customers-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=
+2026-04-24T16:55:29.359+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-24T16:55:29.614+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 237 ms. Found 2 JPA repository interfaces.
+2026-04-24T16:55:30.102+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.cloud.context.scope.GenericScope     : BeanFactory id=19009a28-e54a-3956-822c-ba3d178c8218
+2026-04-24T16:55:31.119+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-04-24T16:55:31.147+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-24T16:55:31.148+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-04-24T16:55:31.197+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3234 ms
+2026-04-24T16:55:31.752+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-24T16:55:32.132+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+2026-04-24T16:55:32.134+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@4e1b5532
+2026-04-24T16:55:32.137+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-24T16:55:32.481+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-24T16:55:32.642+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-04-24T16:55:33.430+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-24T16:55:33.524+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:4d8ea2f4-f5a9-4f8e-8181-8c1807a86dec]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-24T16:55:33.710+08:00  WARN 20892 --- [customers-service] [           main] [                                                 ] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at org.springframework.samples.petclinic.customers.model.Pet.birthDate.
+2026-04-24T16:55:34.682+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-24T16:55:34.690+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-24T16:55:34.840+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-24T16:55:37.051+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-04-24T16:55:37.142+08:00  WARN 20892 --- [customers-service] [           main] [                                                 ] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-04-24T16:55:37.152+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 17 endpoints beneath base path '/actuator'
+2026-04-24T16:55:37.251+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-04-24T16:55:37.302+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-04-24T16:55:37.311+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-04-24T16:55:37.325+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-04-24T16:55:37.327+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-04-24T16:55:37.327+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-04-24T16:55:37.327+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-04-24T16:55:37.327+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-04-24T16:55:37.327+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-04-24T16:55:37.328+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-04-24T16:55:37.935+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-04-24T16:55:37.937+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-04-24T16:55:37.941+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-04-24T16:55:37.943+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1777020937943 with initial instances count: 0
+2026-04-24T16:55:37.950+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application CUSTOMERS-SERVICE with eureka with status UP
+2026-04-24T16:55:37.951+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1777020937951, current=UP, previous=STARTING]
+2026-04-24T16:55:37.954+08:00  INFO 20892 --- [customers-service] [foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf: registering service...
+2026-04-24T16:55:37.992+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-04-24T16:55:37.994+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+2026-04-24T16:55:38.083+08:00  INFO 20892 --- [customers-service] [           main] [                                                 ] o.s.s.p.c.CustomersServiceApplication    : Started CustomersServiceApplication in 13.136 seconds (process running for 13.943)
+2026-04-24T16:55:38.162+08:00  INFO 20892 --- [customers-service] [foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CUSTOMERS-SERVICE/customers-service:3cfe44b5-fdf2-42f5-8001-854a556ce7bf - registration status: 204
+2026-04-24T16:55:38.396+08:00  INFO 20892 --- [customers-service] [nio-8081-exec-1] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-24T16:55:38.396+08:00  INFO 20892 --- [customers-service] [nio-8081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-24T16:55:38.398+08:00  INFO 20892 --- [customers-service] [nio-8081-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-04-24T16:56:07.945+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-04-24T16:56:07.945+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-04-24T16:56:07.945+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-04-24T16:56:07.946+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-04-24T16:56:07.946+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-04-24T16:56:07.946+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-04-24T16:56:07.946+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-04-24T16:56:07.959+08:00  INFO 20892 --- [customers-service] [reshExecutor-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : The response status is 200

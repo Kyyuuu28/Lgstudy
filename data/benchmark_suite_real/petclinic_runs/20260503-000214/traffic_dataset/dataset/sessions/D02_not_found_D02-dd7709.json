@@ -1,0 +1,98 @@
+{
+  "group_id": "D02-dd7709",
+  "scenario": "D02_not_found",
+  "total_requests": 120,
+  "total_memory_entries": 10,
+  "agent_memory_entries": [
+    {
+      "entry_id": "D02-mem-0001",
+      "round": 1,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:42",
+      "summary": "第 1 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9001,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0002",
+      "round": 2,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:45",
+      "summary": "第 2 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9002,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0003",
+      "round": 3,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:48",
+      "summary": "第 3 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9003,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0004",
+      "round": 4,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:50",
+      "summary": "第 4 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9004,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0005",
+      "round": 5,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:53",
+      "summary": "第 5 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9005,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0006",
+      "round": 6,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:56",
+      "summary": "第 6 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9006,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0007",
+      "round": 7,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:04:59",
+      "summary": "第 7 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9007,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0008",
+      "round": 8,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:05:01",
+      "summary": "第 8 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9008,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0009",
+      "round": 9,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:05:04",
+      "summary": "第 9 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9009,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    },
+    {
+      "entry_id": "D02-mem-0010",
+      "round": 10,
+      "agent": "diagnoser",
+      "timestamp": "2026-05-03T00:05:07",
+      "summary": "第 10 轮边界流量注入完成，触发 404/400 共 12 次",
+      "not_found_owner_id": 9010,
+      "diagnosis": "资源不存在属预期行为，circuit breaker 触发符合配置"
+    }
+  ]
+}

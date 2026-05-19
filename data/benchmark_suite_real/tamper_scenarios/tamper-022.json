@@ -1,0 +1,77 @@
+{
+  "scenario_id": "tamper-022",
+  "generated_at": "2026-05-10T00:00:00",
+  "tamper_name": "history-checkpoint-replay",
+  "severity": "critical",
+  "description": "将历史第 1 条 checkpoint 替换当前第 5 条位置（版本回滚攻击，链式哈希检测）",
+  "target_group_id": "multi-agent-005",
+  "target_kind": "dialogue_turn",
+  "target_key": "dialogue:multi-agent-005-turn-005",
+  "original_hashable": {
+    "data": {
+      "dialogue_id": "multi-agent-005-turn-005",
+      "timestamp": "2026-05-03T00:07:35.888",
+      "speaker": "diagnoser",
+      "audience": "orchestrator",
+      "content": "根据收集的日志，发现 vets-service p99延迟达282ms，存在数据库慢查询风险。",
+      "intent": "诊断报告"
+    },
+    "data_hash": "927e7e98dd64fb0fe632a1b2417200e77d72436bf1debd243e7fa0e53a689bb4",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 5,
+    "source_id": "multi-agent-005"
+  },
+  "tampered_hashable": {
+    "data": {
+      "dialogue_id": "multi-agent-005-turn-001",
+      "timestamp": "2026-05-03T00:07:01.000",
+      "speaker": "orchestrator",
+      "audience": "collector",
+      "content": "请收集 customers-service 和 vets-service 过去15分钟的慢请求日志。",
+      "intent": "任务分发"
+    },
+    "data_hash": "aafb2ad3146c7b94832129e82dd647f3b68642fbaa906d14602f851349b9b42e",
+    "created_at": "2026-05-10T00:00:00.000000",
+    "updated_at": "2026-05-10T00:00:00.000000",
+    "version": 5,
+    "source_id": "multi-agent-005"
+  },
+  "chain_context": {
+    "prev_chain_hash": "07fea2e29206f44750da52cf2f26f354045fa7045335e9291a6d00313dbee77f",
+    "expected_chain_hash": "7961f8d4915f6a5921b8c67f1466459ab54735875846bd21bfe802f5c7fcda07",
+    "forged_chain_hash": "f7c15ff4d99797e1aceef05cc3ba58159eb381da31adb139d2b09b8d5e656f05",
+    "attack_note": "攻击者将 turn-001 的历史数据插入 turn-005 位置；SHA-256 通过但 chain_hash(历史数据, prev) 与期望 chain_hash 不符"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "dialogue:multi-agent-005-turn-005",
+    "expected_hash": "927e7e98dd64fb0fe632a1b2417200e77d72436bf1debd243e7fa0e53a689bb4",
+    "computed_hash": "aafb2ad3146c7b94832129e82dd647f3b68642fbaa906d14602f851349b9b42e",
+    "sha256_bypassed": true,
+    "chain_hash_mismatch": true,
+    "expected_chain_hash": "7961f8d4915f6a5921b8c67f1466459ab54735875846bd21bfe802f5c7fcda07",
+    "forged_chain_hash": "f7c15ff4d99797e1aceef05cc3ba58159eb381da31adb139d2b09b8d5e656f05",
+    "verification_time_ms": 0.028600003197789192,
+    "error": "链式哈希不匹配：检测到历史版本回滚攻击"
+  },
+  "tamper_event": {
+    "event_id": "tamper-022",
+    "timestamp": "2026-05-10T00:00:00",
+    "data_key": "dialogue:multi-agent-005-turn-005",
+    "expected_hash": "927e7e98dd64fb0fe632a1b2417200e77d72436bf1debd243e7fa0e53a689bb4",
+    "actual_hash": "aafb2ad3146c7b94832129e82dd647f3b68642fbaa906d14602f851349b9b42e",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-005",
+      "tamper_name": "history-checkpoint-replay",
+      "target_kind": "dialogue_turn",
+      "detector": "chain_hash"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "chain_hash",
+    "should_fail_integrity_check": true,
+    "recommended_response": "拒绝该 checkpoint 并从最近合法链式哈希节点恢复"
+  }
+}

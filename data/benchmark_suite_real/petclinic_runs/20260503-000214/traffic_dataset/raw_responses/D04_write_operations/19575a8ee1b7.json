@@ -1,0 +1,32 @@
+{
+  "record_id": "19575a8ee1b7",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {
+    "firstName": "TestOwner010",
+    "lastName": "Dataset010",
+    "address": "100 Test Street",
+    "city": "TestCity",
+    "telephone": "5550000010"
+  },
+  "status_code": 201,
+  "response_body": {
+    "address": "100 Test Street",
+    "city": "TestCity",
+    "firstName": "TestOwner010",
+    "id": 39,
+    "lastName": "Dataset010",
+    "pets": [],
+    "telephone": "5550000010"
+  },
+  "elapsed_ms": 25.9,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:51.373",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "CONSTRAINT_VIOLATION"
+  ]
+}

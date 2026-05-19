@@ -1,0 +1,709 @@
+{
+  "session_id": "petclinic-bench-007",
+  "status": "completed",
+  "created_at": "2026-05-03T00:07:30.248295",
+  "updated_at": "2026-05-03T00:07:30.248295",
+  "scenario": "Spring Petclinic - vets-service",
+  "log_summary": {
+    "total_count": 52,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "raw",
+      "vets-service"
+    ],
+    "time_range": "2026-05-03T00:07:30 ~ 2026-05-03T00:07:30.248640",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-05-03T00:07:30",
+        "level": "INFO",
+        "source": "vets-service",
+        "message": ". ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248365",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.048+08:00 INFO [vets-service] Starting VetsServiceApplication v4.0.1 using Java 17 with PID 27884 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-vets-service\\target\\spring-petclinic-vets-service-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248369",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.054+08:00 INFO [vets-service] The following 1 profile is active: \"production\"",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248375",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.151+08:00 INFO [vets-service] Fetching config from server at : http://localhost:8888/",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248391",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.152+08:00 INFO [vets-service] Located environment: name=vets-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248394",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.152+08:00 INFO [vets-service] Fetching config from server at : http://localhost:8888/",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248398",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:19.152+08:00 INFO [vets-service] Located environment: name=vets-service, profiles=[production], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248401",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:20.751+08:00 INFO [vets-service] Bootstrapping Spring Data JPA repositories in DEFAULT mode.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248404",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:21.057+08:00 INFO [vets-service] Finished Spring Data repository scanning in 285 ms. Found 1 JPA repository interface.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248408",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:21.577+08:00 INFO [vets-service] BeanFactory id=8c7593b7-bd57-3b4f-834d-62a2d7cd9595",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.cloud.context.scope.GenericScope",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248412",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:22.418+08:00 INFO [vets-service] Tomcat initialized with port 8083 (http)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248417",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:22.445+08:00 INFO [vets-service] Starting service [Tomcat]",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardService",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248422",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:22.445+08:00 INFO [vets-service] Starting Servlet engine: [Apache Tomcat/11.0.15]",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardEngine",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248426",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:22.505+08:00 INFO [vets-service] Root WebApplicationContext: initialization completed in 3347 ms",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248429",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:23.074+08:00 INFO [vets-service] HikariPool-1 - Starting...",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248432",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:23.474+08:00 INFO [vets-service] HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.PoolBase",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248437",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:23.476+08:00 INFO [vets-service] HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@63636de0",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248440",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:23.479+08:00 INFO [vets-service] HikariPool-1 - Start completed.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248444",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:23.884+08:00 INFO [vets-service] HHH008540: Processing PersistenceUnitInfo [name: default]",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.jpa",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248456",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:24.080+08:00 INFO [vets-service] HHH000001: Hibernate ORM core version 7.2.0.Final",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248459",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:24.797+08:00 INFO [vets-service] No LoadTimeWeaver setup: ignoring JPA class transformer",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248463",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:24.923+08:00 INFO [vets-service] HHH10001005: Database info: | Database JDBC URL [jdbc:hsqldb:mem:4513213f-3ff1-4dbd-9025-a9de2924de22] | Database driver: HSQL Database Engine Driver | Database dialect: HSQLDialect | Database version: 2.7.3 | Default catalog/schema: PUBLIC/PUBLIC | Autocommit mode: undefined/unknown | Isolation level: READ_COMMITTED [default READ_COMMITTED] | JDBC fetch size: none | Pool: DataSourceConnectionProvider | Minimum pool size: undefined/unknown | Maximum pool size: undefined/unknown",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.connections.pooling",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248466",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:26.160+08:00 INFO [vets-service] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248469",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:26.172+08:00 INFO [vets-service] Initialized JPA EntityManagerFactory for persistence unit 'default'",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248473",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:26.317+08:00 INFO [vets-service] Hibernate is in classpath; If applicable, HQL parser will be used.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248476",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:27.494+08:00 WARNING [vets-service] The cache 'vets' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] i.m.c.i.b.cache.CaffeineCacheMetrics",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248479",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:27.819+08:00 INFO [vets-service] Eureka HTTP Client uses RestClient.",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] DiscoveryClientOptionalArgsConfiguration",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248483",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:27.929+08:00 INFO [vets-service] Exposing 17 endpoints beneath base path '/actuator'",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248486",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.031+08:00 INFO [vets-service] Setting initial instance status as: STARTING",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.eureka.InstanceInfoFactory",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248496",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.099+08:00 INFO [vets-service] Initializing Eureka in region us-east-1",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248499",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.106+08:00 INFO [vets-service] Resolving eureka endpoints via configuration",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248503",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.127+08:00 INFO [vets-service] Disable delta property : false",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248553",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.127+08:00 INFO [vets-service] Single vip registry refresh property : null",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248556",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.127+08:00 INFO [vets-service] Force full registry fetch : false",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248559",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.127+08:00 INFO [vets-service] Application is null : false",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248563",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.128+08:00 INFO [vets-service] Registered Applications size is zero : true",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248566",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.128+08:00 INFO [vets-service] Application version is -1: true",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248571",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.128+08:00 INFO [vets-service] Getting all instance registry info from the eureka server",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248574",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.572+08:00 INFO [vets-service] The response status is 200",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248577",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.574+08:00 INFO [vets-service] Starting heartbeat executor: renew interval is: 30",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248590",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.575+08:00 INFO [vets-service] InstanceInfoReplicator onDemand update allowed rate per min is 4",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] c.n.discovery.InstanceInfoReplicator",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248593",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.577+08:00 INFO [vets-service] Discovery Client initialized at timestamp 1777737808576 with initial instances count: 1",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248596",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.581+08:00 INFO [vets-service] Registering application VETS-SERVICE with eureka with status UP",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.e.s.EurekaServiceRegistry",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248600",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.583+08:00 INFO [vets-service] Saw local status change event StatusChangeEvent [timestamp=1777737808583, current=UP, previous=STARTING]",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248603",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.590+08:00 INFO [vets-service] DiscoveryClient_VETS-SERVICE/Qin:vets-service:8083: registering service...",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248615",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.619+08:00 INFO [vets-service] Tomcat started on port 8083 (http) with context path '/'",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248618",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.621+08:00 INFO [vets-service] Updating port to 8083",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] .s.c.n.e.s.EurekaAutoServiceRegistration",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248621",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.658+08:00 INFO [vets-service] DiscoveryClient_VETS-SERVICE/Qin:vets-service:8083 - registration status: 204",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248624",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.727+08:00 INFO [vets-service] Started VetsServiceApplication in 14.095 seconds (process running for 15.034)",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248632",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.856+08:00 INFO [vets-service] Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[nio-8083-exec-1] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/]",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248635",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.857+08:00 INFO [vets-service] Initializing Servlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[nio-8083-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.248640",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:28.859+08:00 INFO [vets-service] Completed initialization in 2 ms",
+        "metadata": {
+          "service": "vets-service",
+          "source_file": "vets-service.log",
+          "logger": "[nio-8083-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "vets-service",
+          "pid": "27884"
+        }
+      }
+    ]
+  },
+  "diagnosis_result": {
+    "faults": [],
+    "overall_health": "健康",
+    "risk_level": "none",
+    "summary": "未发现明显故障，系统运行正常。"
+  },
+  "repair_suggestion": {
+    "actions": [],
+    "summary": "系统运行正常，暂无需要修复的问题。",
+    "immediate_actions": [],
+    "preventive_measures": [
+      "继续保持现有监控策略",
+      "定期进行系统健康检查"
+    ]
+  }
+}

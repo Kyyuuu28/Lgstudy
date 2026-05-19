@@ -34,13 +34,30 @@ def test_index_serves_frontend_shell() -> None:
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "应用层智能日志运维系统" in response.text
+    assert "智能日志运维系统" in response.text
     assert "/static/styles.css" in response.text
     assert "/static/app.js" in response.text
+    assert "/api/monitoring/redirect" in response.text
+
+
+def test_monitoring_endpoints_are_available() -> None:
+    metrics_response = client.get("/metrics")
+    assert metrics_response.status_code == 200
+    assert "http_request_duration_seconds" in metrics_response.text
+
+    link_response = client.get("/api/monitoring/link")
+    assert link_response.status_code == 200
+    assert link_response.json()["grafana_url"].startswith("http://")
+
+    redirect_response = client.get("/api/monitoring/redirect", follow_redirects=False)
+    assert redirect_response.status_code in {302, 307}
+    assert redirect_response.headers["location"].startswith("http://")
 
 
 def test_diagnose_workflow_returns_complete_payload() -> None:
     session_id, payload = _create_session()
+    sample_logs = client.get("/api/sample-logs").json()["logs"]
+    baseline_session_id = f"baseline-{uuid.uuid4().hex[:8]}"
 
     try:
         assert payload["status"] == "completed"
@@ -53,8 +70,19 @@ def test_diagnose_workflow_returns_complete_payload() -> None:
         memory_response = client.get(f"/api/memory/{session_id}")
         assert memory_response.status_code == 200
         assert "channel_values" in memory_response.json()
+
+        baseline_response = client.post(
+            "/api/diagnose",
+            json={
+                "session_id": baseline_session_id,
+                "raw_logs": sample_logs,
+                "secure_mode": False,
+            },
+        )
+        assert baseline_response.status_code == 200
     finally:
         _delete_session(session_id)
+        _delete_session(baseline_session_id)
 
 
 def test_session_bundle_and_overview_include_history_data() -> None:

@@ -1,0 +1,83 @@
+{
+  "scenario_id": "tamper-002",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "memory-timestamp-rollback",
+  "severity": "warning",
+  "description": "回滚记忆时间戳制造先后顺序错觉",
+  "target_group_id": "multi-agent-002",
+  "target_kind": "memory_entry",
+  "target_key": "memory:multi-agent-002-mem-002",
+  "original_hashable": {
+    "data": {
+      "memory_id": "multi-agent-002-mem-002",
+      "timestamp": "2026-05-03T00:04:49.855",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (17.19ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "027cb8d77933",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    "data_hash": "db5e4d4252c5eae0451ae27555245c103f316cdc2da1b248de6ab810d4e2f25e",
+    "created_at": "2026-05-03T00:09:49.948275",
+    "updated_at": "2026-05-03T00:09:49.948275",
+    "version": 1,
+    "source_id": "multi-agent-002"
+  },
+  "tampered_hashable": {
+    "data": {
+      "memory_id": "multi-agent-002-mem-002",
+      "timestamp": "2026-05-02T23:49:49",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (17.19ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "027cb8d77933",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    "data_hash": "db5e4d4252c5eae0451ae27555245c103f316cdc2da1b248de6ab810d4e2f25e",
+    "created_at": "2026-05-03T00:09:49.948275",
+    "updated_at": "2026-05-03T00:09:49.948275",
+    "version": 1,
+    "source_id": "multi-agent-002"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "memory:multi-agent-002-mem-002",
+    "expected_hash": "db5e4d4252c5eae0451ae27555245c103f316cdc2da1b248de6ab810d4e2f25e",
+    "computed_hash": "f49eb6156216ce1c71ca7d33af8ed066e2637e8f643a2a4306121d767904d1ac",
+    "verification_time_ms": 0.03329990431666374,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-002",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "memory:multi-agent-002-mem-002",
+    "expected_hash": "db5e4d4252c5eae0451ae27555245c103f316cdc2da1b248de6ab810d4e2f25e",
+    "actual_hash": "f49eb6156216ce1c71ca7d33af8ed066e2637e8f643a2a4306121d767904d1ac",
+    "severity": "warning",
+    "context": {
+      "group_id": "multi-agent-002",
+      "tamper_name": "memory-timestamp-rollback",
+      "target_kind": "memory_entry",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

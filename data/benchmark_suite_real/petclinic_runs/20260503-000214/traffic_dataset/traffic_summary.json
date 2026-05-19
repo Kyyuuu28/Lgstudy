@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-05-03T00:07:26",
+  "total_requests": 570,
+  "total_memory_entries": 50,
+  "groups": [
+    {
+      "group_id": "D01-bba090",
+      "scenario": "D01_normal_crud",
+      "total_requests": 120,
+      "ok_count": 120,
+      "fail_count": 0,
+      "memory_entries": 10,
+      "status_code_distribution": {
+        "200": 120
+      },
+      "latency_mean_ms": 171.37,
+      "latency_max_ms": 3459.74
+    },
+    {
+      "group_id": "D02-dd7709",
+      "scenario": "D02_not_found",
+      "total_requests": 120,
+      "ok_count": 50,
+      "fail_count": 70,
+      "memory_entries": 10,
+      "status_code_distribution": {
+        "200": 50,
+        "404": 40,
+        "400": 20,
+        "405": 10
+      },
+      "latency_mean_ms": 14.31,
+      "latency_max_ms": 92.15
+    },
+    {
+      "group_id": "D03-5ad517",
+      "scenario": "D03_dependency_failure",
+      "total_requests": 100,
+      "ok_count": 80,
+      "fail_count": 20,
+      "memory_entries": 10,
+      "status_code_distribution": {
+        "200": 80,
+        "CONN_ERROR": 10,
+        "404": 10
+      },
+      "latency_mean_ms": 627.06,
+      "latency_max_ms": 4504.81
+    },
+    {
+      "group_id": "D04-330a89",
+      "scenario": "D04_write_operations",
+      "total_requests": 110,
+      "ok_count": 70,
+      "fail_count": 40,
+      "memory_entries": 10,
+      "status_code_distribution": {
+        "201": 30,
+        "204": 10,
+        "400": 30,
+        "200": 30,
+        "500": 10
+      },
+      "latency_mean_ms": 15.37,
+      "latency_max_ms": 122.19
+    },
+    {
+      "group_id": "D05-071469",
+      "scenario": "D05_observability",
+      "total_requests": 120,
+      "ok_count": 120,
+      "fail_count": 0,
+      "memory_entries": 10,
+      "status_code_distribution": {
+        "200": 120
+      },
+      "latency_mean_ms": 130.41,
+      "latency_max_ms": 2302.06
+    }
+  ],
+  "overall_status_code_distribution": {
+    "200": 400,
+    "404": 50,
+    "400": 50,
+    "405": 10,
+    "CONN_ERROR": 10,
+    "201": 30,
+    "204": 10,
+    "500": 10
+  },
+  "overall_latency_mean_ms": 179.52
+}

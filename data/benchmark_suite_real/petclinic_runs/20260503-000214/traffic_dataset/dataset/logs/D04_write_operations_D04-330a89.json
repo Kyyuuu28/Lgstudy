@@ -1,0 +1,1702 @@
+[
+  {
+    "log_id": "5d9b9f944130",
+    "timestamp": "2026-05-03T00:06:24.790",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (65.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 65.04,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "6705ed758af1",
+    "timestamp": "2026-05-03T00:06:25.156",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/11 → HTTP 204 (41.9ms)",
+    "url": "http://localhost:8081/owners/11",
+    "status_code": 204,
+    "elapsed_ms": 41.86,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "5d05da0af294",
+    "timestamp": "2026-05-03T00:06:25.398",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/11/pets → HTTP 400 (15.0ms)",
+    "url": "http://localhost:8081/owners/11/pets",
+    "status_code": 400,
+    "elapsed_ms": 15.02,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "fce6609953bc",
+    "timestamp": "2026-05-03T00:06:25.713",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/11/pets/2 → HTTP 400 (14.4ms)",
+    "url": "http://localhost:8081/owners/11/pets/2",
+    "status_code": 400,
+    "elapsed_ms": 14.42,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "7f748ae5f4a8",
+    "timestamp": "2026-05-03T00:06:25.928",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/11/pets/2/visits → HTTP 201 (122.2ms)",
+    "url": "http://localhost:8082/owners/11/pets/2/visits",
+    "status_code": 201,
+    "elapsed_ms": 122.19,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "52bb15327952",
+    "timestamp": "2026-05-03T00:06:26.351",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/11 → HTTP 200 (17.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/11",
+    "status_code": 200,
+    "elapsed_ms": 17.43,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "c9fb6bea58b6",
+    "timestamp": "2026-05-03T00:06:26.569",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (20.8ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 20.84,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "d774088fe0b1",
+    "timestamp": "2026-05-03T00:06:26.791",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (26.8ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 26.8,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "cfa74e3b0717",
+    "timestamp": "2026-05-03T00:06:27.019",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (9.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 9.53,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "0e337c28b100",
+    "timestamp": "2026-05-03T00:06:27.229",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=2 → HTTP 200 (13.1ms)",
+    "url": "http://localhost:8082/pets/visits?petId=2",
+    "status_code": 200,
+    "elapsed_ms": 13.11,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "84b84eeb9e48",
+    "timestamp": "2026-05-03T00:06:27.443",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (30.3ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 30.29,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "f612fff51b59",
+    "timestamp": "2026-05-03T00:06:27.774",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (5.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 5.51,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "16bf7ac725de",
+    "timestamp": "2026-05-03T00:06:28.080",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/14 → HTTP 204 (13.1ms)",
+    "url": "http://localhost:8081/owners/14",
+    "status_code": 204,
+    "elapsed_ms": 13.06,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "10bdd0df1790",
+    "timestamp": "2026-05-03T00:06:28.293",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/14/pets → HTTP 400 (4.0ms)",
+    "url": "http://localhost:8081/owners/14/pets",
+    "status_code": 400,
+    "elapsed_ms": 4.02,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "ddda69d08f70",
+    "timestamp": "2026-05-03T00:06:28.598",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/14/pets/3 → HTTP 400 (6.1ms)",
+    "url": "http://localhost:8081/owners/14/pets/3",
+    "status_code": 400,
+    "elapsed_ms": 6.12,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "704ff834be3a",
+    "timestamp": "2026-05-03T00:06:28.805",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/14/pets/3/visits → HTTP 201 (7.1ms)",
+    "url": "http://localhost:8082/owners/14/pets/3/visits",
+    "status_code": 201,
+    "elapsed_ms": 7.1,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "ef92546a79e1",
+    "timestamp": "2026-05-03T00:06:29.112",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/14 → HTTP 200 (19.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/14",
+    "status_code": 200,
+    "elapsed_ms": 19.43,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "fc43bb330ba5",
+    "timestamp": "2026-05-03T00:06:29.332",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (9.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 9.5,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "8840101e6d79",
+    "timestamp": "2026-05-03T00:06:29.542",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (9.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 8.96,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "fd9bc3ba048a",
+    "timestamp": "2026-05-03T00:06:29.751",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (8.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 8.3,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "f9debca4c8ad",
+    "timestamp": "2026-05-03T00:06:29.960",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=3 → HTTP 200 (5.4ms)",
+    "url": "http://localhost:8082/pets/visits?petId=3",
+    "status_code": 200,
+    "elapsed_ms": 5.41,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "6307633e0636",
+    "timestamp": "2026-05-03T00:06:30.166",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (19.5ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 19.53,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "bfcbfa15bbcb",
+    "timestamp": "2026-05-03T00:06:30.487",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (7.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 6.97,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "a150b8d2d629",
+    "timestamp": "2026-05-03T00:06:30.794",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/17 → HTTP 204 (10.9ms)",
+    "url": "http://localhost:8081/owners/17",
+    "status_code": 204,
+    "elapsed_ms": 10.89,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "e89ce85dd312",
+    "timestamp": "2026-05-03T00:06:31.006",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/17/pets → HTTP 400 (5.0ms)",
+    "url": "http://localhost:8081/owners/17/pets",
+    "status_code": 400,
+    "elapsed_ms": 4.98,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "cf3a5901a7d7",
+    "timestamp": "2026-05-03T00:06:31.312",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/17/pets/4 → HTTP 400 (25.9ms)",
+    "url": "http://localhost:8081/owners/17/pets/4",
+    "status_code": 400,
+    "elapsed_ms": 25.86,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "26e15d4fd2cb",
+    "timestamp": "2026-05-03T00:06:31.538",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/17/pets/4/visits → HTTP 201 (7.5ms)",
+    "url": "http://localhost:8082/owners/17/pets/4/visits",
+    "status_code": 201,
+    "elapsed_ms": 7.53,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "f9b53c36bb10",
+    "timestamp": "2026-05-03T00:06:31.847",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/17 → HTTP 200 (17.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/17",
+    "status_code": 200,
+    "elapsed_ms": 17.09,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "9bf624f91969",
+    "timestamp": "2026-05-03T00:06:32.064",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (25.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 25.61,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "63b62e5228ea",
+    "timestamp": "2026-05-03T00:06:32.291",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (8.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 8.47,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "b3c317056582",
+    "timestamp": "2026-05-03T00:06:32.499",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (6.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 6.35,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "74b7f30536fe",
+    "timestamp": "2026-05-03T00:06:32.706",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=4 → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8082/pets/visits?petId=4",
+    "status_code": 200,
+    "elapsed_ms": 5.69,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "56393c772fb0",
+    "timestamp": "2026-05-03T00:06:32.913",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (5.5ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 5.52,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "510b858f79ef",
+    "timestamp": "2026-05-03T00:06:33.219",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (6.7ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 6.67,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "508fa6eac751",
+    "timestamp": "2026-05-03T00:06:33.526",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/20 → HTTP 204 (8.7ms)",
+    "url": "http://localhost:8081/owners/20",
+    "status_code": 204,
+    "elapsed_ms": 8.66,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "b25e50d0724d",
+    "timestamp": "2026-05-03T00:06:33.735",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/20/pets → HTTP 400 (6.6ms)",
+    "url": "http://localhost:8081/owners/20/pets",
+    "status_code": 400,
+    "elapsed_ms": 6.64,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "e2369acaf8ce",
+    "timestamp": "2026-05-03T00:06:34.042",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/20/pets/5 → HTTP 400 (26.0ms)",
+    "url": "http://localhost:8081/owners/20/pets/5",
+    "status_code": 400,
+    "elapsed_ms": 26.0,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "3c3c9bdb5a93",
+    "timestamp": "2026-05-03T00:06:34.269",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/20/pets/5/visits → HTTP 201 (6.9ms)",
+    "url": "http://localhost:8082/owners/20/pets/5/visits",
+    "status_code": 201,
+    "elapsed_ms": 6.93,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "c55a2490271d",
+    "timestamp": "2026-05-03T00:06:34.577",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/20 → HTTP 200 (17.5ms)",
+    "url": "http://localhost:8080/api/gateway/owners/20",
+    "status_code": 200,
+    "elapsed_ms": 17.5,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "2ece66a9c485",
+    "timestamp": "2026-05-03T00:06:34.795",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (26.7ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 26.73,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "304dc7b485f9",
+    "timestamp": "2026-05-03T00:06:35.022",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (11.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 10.96,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "d3aa8f07fb7f",
+    "timestamp": "2026-05-03T00:06:35.234",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (24.1ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 24.15,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "3896342df086",
+    "timestamp": "2026-05-03T00:06:35.458",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=5 → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8082/pets/visits?petId=5",
+    "status_code": 200,
+    "elapsed_ms": 6.42,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "e8190812e445",
+    "timestamp": "2026-05-03T00:06:35.665",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (8.1ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 8.1,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "23bba18486f4",
+    "timestamp": "2026-05-03T00:06:35.974",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (10.8ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 10.75,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "4bc9a204d24f",
+    "timestamp": "2026-05-03T00:06:36.285",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/23 → HTTP 204 (8.0ms)",
+    "url": "http://localhost:8081/owners/23",
+    "status_code": 204,
+    "elapsed_ms": 7.97,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "acb5dfb43c08",
+    "timestamp": "2026-05-03T00:06:36.494",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/23/pets → HTTP 400 (7.0ms)",
+    "url": "http://localhost:8081/owners/23/pets",
+    "status_code": 400,
+    "elapsed_ms": 6.98,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "a97bcd088472",
+    "timestamp": "2026-05-03T00:06:36.802",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/23/pets/6 → HTTP 400 (17.4ms)",
+    "url": "http://localhost:8081/owners/23/pets/6",
+    "status_code": 400,
+    "elapsed_ms": 17.38,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "d9b3ce3b2e25",
+    "timestamp": "2026-05-03T00:06:37.020",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/23/pets/6/visits → HTTP 201 (8.5ms)",
+    "url": "http://localhost:8082/owners/23/pets/6/visits",
+    "status_code": 201,
+    "elapsed_ms": 8.47,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "3469ee807284",
+    "timestamp": "2026-05-03T00:06:37.329",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/23 → HTTP 200 (21.8ms)",
+    "url": "http://localhost:8080/api/gateway/owners/23",
+    "status_code": 200,
+    "elapsed_ms": 21.84,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "ddbde1637a5d",
+    "timestamp": "2026-05-03T00:06:37.551",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (40.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 40.6,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "5a77d0adca75",
+    "timestamp": "2026-05-03T00:06:37.792",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (17.8ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 17.79,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "e9b27f87848c",
+    "timestamp": "2026-05-03T00:06:38.010",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (24.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 24.46,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "d08d86c7631b",
+    "timestamp": "2026-05-03T00:06:38.235",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=6 → HTTP 200 (11.9ms)",
+    "url": "http://localhost:8082/pets/visits?petId=6",
+    "status_code": 200,
+    "elapsed_ms": 11.89,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "940fab4ca851",
+    "timestamp": "2026-05-03T00:06:38.448",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (8.2ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 8.25,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "b268599fdd97",
+    "timestamp": "2026-05-03T00:06:38.757",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (5.4ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 5.4,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "79808422dfe9",
+    "timestamp": "2026-05-03T00:06:39.063",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/26 → HTTP 204 (10.5ms)",
+    "url": "http://localhost:8081/owners/26",
+    "status_code": 204,
+    "elapsed_ms": 10.51,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "fec1864c659b",
+    "timestamp": "2026-05-03T00:06:39.274",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/26/pets → HTTP 400 (5.5ms)",
+    "url": "http://localhost:8081/owners/26/pets",
+    "status_code": 400,
+    "elapsed_ms": 5.5,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "288e4ede7358",
+    "timestamp": "2026-05-03T00:06:39.580",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/26/pets/7 → HTTP 400 (19.7ms)",
+    "url": "http://localhost:8081/owners/26/pets/7",
+    "status_code": 400,
+    "elapsed_ms": 19.66,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "62512d21e656",
+    "timestamp": "2026-05-03T00:06:39.800",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/26/pets/7/visits → HTTP 201 (7.0ms)",
+    "url": "http://localhost:8082/owners/26/pets/7/visits",
+    "status_code": 201,
+    "elapsed_ms": 7.01,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "ea28ef35f898",
+    "timestamp": "2026-05-03T00:06:40.107",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/26 → HTTP 200 (19.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/26",
+    "status_code": 200,
+    "elapsed_ms": 19.45,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "f4ed0e55848f",
+    "timestamp": "2026-05-03T00:06:40.328",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (31.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 30.98,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "ebe7c827dda9",
+    "timestamp": "2026-05-03T00:06:40.559",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (10.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 10.29,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "52928e3a278e",
+    "timestamp": "2026-05-03T00:06:40.770",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (27.7ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 27.69,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "39d747996ea4",
+    "timestamp": "2026-05-03T00:06:40.999",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=7 → HTTP 200 (10.9ms)",
+    "url": "http://localhost:8082/pets/visits?petId=7",
+    "status_code": 200,
+    "elapsed_ms": 10.92,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "8c4a9f7aab8a",
+    "timestamp": "2026-05-03T00:06:41.210",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (4.8ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 4.84,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "027cd8055225",
+    "timestamp": "2026-05-03T00:06:41.515",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (7.8ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 7.76,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "3235ae1c6f9f",
+    "timestamp": "2026-05-03T00:06:41.823",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/29 → HTTP 204 (9.7ms)",
+    "url": "http://localhost:8081/owners/29",
+    "status_code": 204,
+    "elapsed_ms": 9.72,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "f2057b1c8c98",
+    "timestamp": "2026-05-03T00:06:42.034",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/29/pets → HTTP 400 (6.8ms)",
+    "url": "http://localhost:8081/owners/29/pets",
+    "status_code": 400,
+    "elapsed_ms": 6.75,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "c9ec310e04a9",
+    "timestamp": "2026-05-03T00:06:42.341",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/29/pets/8 → HTTP 400 (23.0ms)",
+    "url": "http://localhost:8081/owners/29/pets/8",
+    "status_code": 400,
+    "elapsed_ms": 23.0,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "e0584e556511",
+    "timestamp": "2026-05-03T00:06:42.565",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/29/pets/8/visits → HTTP 201 (10.5ms)",
+    "url": "http://localhost:8082/owners/29/pets/8/visits",
+    "status_code": 201,
+    "elapsed_ms": 10.51,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "a8491da47813",
+    "timestamp": "2026-05-03T00:06:42.876",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/29 → HTTP 200 (15.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/29",
+    "status_code": 200,
+    "elapsed_ms": 15.25,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "a55ccb0f431a",
+    "timestamp": "2026-05-03T00:06:43.092",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (19.9ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 19.9,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "e603267b1bb9",
+    "timestamp": "2026-05-03T00:06:43.312",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (6.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 6.04,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "8256ac2c916b",
+    "timestamp": "2026-05-03T00:06:43.519",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (27.1ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 27.08,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "c833aa2d551e",
+    "timestamp": "2026-05-03T00:06:43.746",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=8 → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8082/pets/visits?petId=8",
+    "status_code": 200,
+    "elapsed_ms": 6.44,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "b35cfefb0873",
+    "timestamp": "2026-05-03T00:06:43.953",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (26.2ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 26.17,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "cfa3a7561d72",
+    "timestamp": "2026-05-03T00:06:44.279",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (5.4ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 5.37,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "08e2c59891dc",
+    "timestamp": "2026-05-03T00:06:44.585",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/32 → HTTP 204 (10.4ms)",
+    "url": "http://localhost:8081/owners/32",
+    "status_code": 204,
+    "elapsed_ms": 10.41,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "985a700380b4",
+    "timestamp": "2026-05-03T00:06:44.797",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/32/pets → HTTP 400 (3.6ms)",
+    "url": "http://localhost:8081/owners/32/pets",
+    "status_code": 400,
+    "elapsed_ms": 3.64,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "f2f731e1447a",
+    "timestamp": "2026-05-03T00:06:45.101",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/32/pets/9 → HTTP 400 (17.6ms)",
+    "url": "http://localhost:8081/owners/32/pets/9",
+    "status_code": 400,
+    "elapsed_ms": 17.58,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "85356b283157",
+    "timestamp": "2026-05-03T00:06:45.319",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/32/pets/9/visits → HTTP 201 (9.0ms)",
+    "url": "http://localhost:8082/owners/32/pets/9/visits",
+    "status_code": 201,
+    "elapsed_ms": 8.96,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "c8c3e0db3f69",
+    "timestamp": "2026-05-03T00:06:45.628",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/32 → HTTP 200 (16.8ms)",
+    "url": "http://localhost:8080/api/gateway/owners/32",
+    "status_code": 200,
+    "elapsed_ms": 16.84,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "e97c9833cc1d",
+    "timestamp": "2026-05-03T00:06:45.846",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (23.9ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 23.92,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "55b1f9694ab1",
+    "timestamp": "2026-05-03T00:06:46.070",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (8.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 8.56,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "d9dacbd391ff",
+    "timestamp": "2026-05-03T00:06:46.280",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (28.1ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 28.06,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "f5a40405a71d",
+    "timestamp": "2026-05-03T00:06:46.508",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=9 → HTTP 200 (8.6ms)",
+    "url": "http://localhost:8082/pets/visits?petId=9",
+    "status_code": 200,
+    "elapsed_ms": 8.63,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "f33042581fda",
+    "timestamp": "2026-05-03T00:06:46.717",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (24.6ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 24.61,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "71072a502668",
+    "timestamp": "2026-05-03T00:06:47.042",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (8.1ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 8.1,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "0f75731dc8ea",
+    "timestamp": "2026-05-03T00:06:47.351",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/35 → HTTP 204 (10.2ms)",
+    "url": "http://localhost:8081/owners/35",
+    "status_code": 204,
+    "elapsed_ms": 10.2,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "324d8203a1eb",
+    "timestamp": "2026-05-03T00:06:47.562",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/35/pets → HTTP 400 (3.7ms)",
+    "url": "http://localhost:8081/owners/35/pets",
+    "status_code": 400,
+    "elapsed_ms": 3.73,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "739ea8b95e64",
+    "timestamp": "2026-05-03T00:06:47.866",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/35/pets/10 → HTTP 400 (20.8ms)",
+    "url": "http://localhost:8081/owners/35/pets/10",
+    "status_code": 400,
+    "elapsed_ms": 20.77,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "6c654d87c2f6",
+    "timestamp": "2026-05-03T00:06:48.087",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/35/pets/10/visits → HTTP 201 (6.5ms)",
+    "url": "http://localhost:8082/owners/35/pets/10/visits",
+    "status_code": 201,
+    "elapsed_ms": 6.46,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "78252622fdc4",
+    "timestamp": "2026-05-03T00:06:48.394",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/35 → HTTP 200 (21.2ms)",
+    "url": "http://localhost:8080/api/gateway/owners/35",
+    "status_code": 200,
+    "elapsed_ms": 21.23,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "c12ff018d0a4",
+    "timestamp": "2026-05-03T00:06:48.615",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (22.0ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 22.02,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "fd5b4af3c24f",
+    "timestamp": "2026-05-03T00:06:48.838",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (6.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 6.63,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "cb94aed02b41",
+    "timestamp": "2026-05-03T00:06:49.046",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (20.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 20.33,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "57ac529ccb1f",
+    "timestamp": "2026-05-03T00:06:49.267",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=10 → HTTP 200 (8.0ms)",
+    "url": "http://localhost:8082/pets/visits?petId=10",
+    "status_code": 200,
+    "elapsed_ms": 7.98,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "29995cbb2d93",
+    "timestamp": "2026-05-03T00:06:49.475",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (28.5ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 28.52,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  },
+  {
+    "log_id": "1db519fd544d",
+    "timestamp": "2026-05-03T00:06:49.805",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (7.2ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 7.22,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT",
+      "AUDIT"
+    ]
+  },
+  {
+    "log_id": "142539e6dde9",
+    "timestamp": "2026-05-03T00:06:50.112",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/38 → HTTP 204 (9.6ms)",
+    "url": "http://localhost:8081/owners/38",
+    "status_code": 204,
+    "elapsed_ms": 9.61,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "4c04937c0dd3",
+    "timestamp": "2026-05-03T00:06:50.322",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners/38/pets → HTTP 400 (5.3ms)",
+    "url": "http://localhost:8081/owners/38/pets",
+    "status_code": 400,
+    "elapsed_ms": 5.3,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "1193a311676e",
+    "timestamp": "2026-05-03T00:06:50.628",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "PUT http://localhost:8081/owners/38/pets/11 → HTTP 400 (20.2ms)",
+    "url": "http://localhost:8081/owners/38/pets/11",
+    "status_code": 400,
+    "elapsed_ms": 20.16,
+    "expected_log_types": [
+      "INFO",
+      "DB_UPDATE"
+    ]
+  },
+  {
+    "log_id": "fd628b3ab314",
+    "timestamp": "2026-05-03T00:06:50.849",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "POST http://localhost:8082/owners/38/pets/11/visits → HTTP 201 (5.6ms)",
+    "url": "http://localhost:8082/owners/38/pets/11/visits",
+    "status_code": 201,
+    "elapsed_ms": 5.58,
+    "expected_log_types": [
+      "INFO",
+      "DB_INSERT"
+    ]
+  },
+  {
+    "log_id": "e2ad3daa34ad",
+    "timestamp": "2026-05-03T00:06:51.155",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/38 → HTTP 200 (18.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/38",
+    "status_code": 200,
+    "elapsed_ms": 18.05,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "CACHE"
+    ]
+  },
+  {
+    "log_id": "19575a8ee1b7",
+    "timestamp": "2026-05-03T00:06:51.373",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 201 (25.9ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 201,
+    "elapsed_ms": 25.9,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "CONSTRAINT_VIOLATION"
+    ]
+  },
+  {
+    "log_id": "29fdc640c1b2",
+    "timestamp": "2026-05-03T00:06:51.599",
+    "level": "ERROR",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 500 (6.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 500,
+    "elapsed_ms": 6.6,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "e996c0a958b4",
+    "timestamp": "2026-05-03T00:06:51.807",
+    "level": "WARN",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "POST http://localhost:8081/owners → HTTP 400 (10.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 400,
+    "elapsed_ms": 10.33,
+    "expected_log_types": [
+      "WARN",
+      "400",
+      "VALIDATION"
+    ]
+  },
+  {
+    "log_id": "69a338890060",
+    "timestamp": "2026-05-03T00:06:52.017",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/pets/visits?petId=11 → HTTP 200 (5.9ms)",
+    "url": "http://localhost:8082/pets/visits?petId=11",
+    "status_code": 200,
+    "elapsed_ms": 5.9,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "b214045e8df7",
+    "timestamp": "2026-05-03T00:06:52.223",
+    "level": "INFO",
+    "scenario": "D04_write_operations",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/metrics → HTTP 200 (19.4ms)",
+    "url": "http://localhost:8081/actuator/metrics",
+    "status_code": 200,
+    "elapsed_ms": 19.38,
+    "expected_log_types": [
+      "INFO",
+      "METRICS"
+    ]
+  }
+]

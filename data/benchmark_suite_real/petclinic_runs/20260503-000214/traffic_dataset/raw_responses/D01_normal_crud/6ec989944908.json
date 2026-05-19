@@ -1,0 +1,50 @@
+{
+  "record_id": "6ec989944908",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8888/actuator/health",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "name": "actuator",
+    "profiles": [
+      "health"
+    ],
+    "label": null,
+    "version": "d291b8c8620101660094844a9b87dcaa68c2d2d1",
+    "state": "",
+    "propertySources": [
+      {
+        "name": "https://github.com/spring-petclinic/spring-petclinic-microservices-config/Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml' via location '' (document #0)",
+        "source": {
+          "server.port": 0,
+          "server.shutdown": "graceful",
+          "spring.sql.init.schema-locations": "classpath*:db/hsqldb/schema.sql",
+          "spring.sql.init.data-locations": "classpath*:db/hsqldb/data.sql",
+          "spring.sleuth.sampler.probability": 1.0,
+          "spring.cloud.config.allow-override": true,
+          "spring.cloud.config.override-none": true,
+          "spring.jpa.open-in-view": false,
+          "spring.jpa.hibernate.ddl-auto": "none",
+          "management.security.enabled": false,
+          "management.endpoints.web.exposure.include": "*",
+          "spring.cloud.refresh.refreshable": false,
+          "logging.level.org.springframework": "INFO",
+          "management.endpoint.metrics.enabled": true,
+          "management.endpoint.prometheus.enabled": true,
+          "management.metrics.export.prometheus.enabled": true,
+          "management.tracing.sampling.probability": 1,
+          "management.tracing.export.zipkin.endpoint": "http://tracing-server:9411/api/v2/spans",
+          "eureka.instance.prefer-ip-address": true
+        }
+      }
+    ]
+  },
+  "elapsed_ms": 2298.79,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:27.962",
+  "expected_log_types": [
+    "INFO"
+  ]
+}

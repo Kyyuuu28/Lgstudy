@@ -1,0 +1,23 @@
+{
+  "record_id": "fb0fa14f6452",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8761/eureka/apps/NONEXISTENT-SERVICE",
+  "request_body": null,
+  "status_code": 404,
+  "response_body": {
+    "timestamp": "2026-05-02T16:05:12.556Z",
+    "status": 404,
+    "error": "Not Found",
+    "path": "/eureka/apps/NONEXISTENT-SERVICE"
+  },
+  "elapsed_ms": 18.56,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:12.556",
+  "expected_log_types": [
+    "WARN",
+    "404",
+    "EUREKA"
+  ]
+}

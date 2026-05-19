@@ -1,0 +1,23 @@
+{
+  "record_id": "47f5c8ad8960",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8080/actuator/nonexistent",
+  "request_body": null,
+  "status_code": 404,
+  "response_body": {
+    "timestamp": "2026-05-02T16:05:03.690Z",
+    "path": "/actuator/nonexistent",
+    "status": 404,
+    "error": "Not Found",
+    "requestId": "8077435b-69"
+  },
+  "elapsed_ms": 6.53,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:03.685",
+  "expected_log_types": [
+    "WARN",
+    "404"
+  ]
+}

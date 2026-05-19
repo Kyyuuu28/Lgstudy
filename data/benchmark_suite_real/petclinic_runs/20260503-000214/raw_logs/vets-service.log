@@ -1,0 +1,72 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-05-03T00:03:19.048+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication      : Starting VetsServiceApplication v4.0.1 using Java 17 with PID 27884 (D:\Langgraph Study\external\spring-petclinic-microservices\spring-petclinic-vets-service\target\spring-petclinic-vets-service-4.0.1.jar started by Qin in D:\Langgraph Study\external\spring-petclinic-microservices)
+2026-05-03T00:03:19.054+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication      : The following 1 profile is active: "production"
+2026-05-03T00:03:19.151+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888/
+2026-05-03T00:03:19.152+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=vets-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=
+2026-05-03T00:03:19.152+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888/
+2026-05-03T00:03:19.152+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=vets-service, profiles=[production], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=
+2026-05-03T00:03:20.751+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-03T00:03:21.057+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 285 ms. Found 1 JPA repository interface.
+2026-05-03T00:03:21.577+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8c7593b7-bd57-3b4f-834d-62a2d7cd9595
+2026-05-03T00:03:22.418+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-05-03T00:03:22.445+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-03T00:03:22.445+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-05-03T00:03:22.505+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3347 ms
+2026-05-03T00:03:23.074+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-03T00:03:23.474+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+2026-05-03T00:03:23.476+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@63636de0
+2026-05-03T00:03:23.479+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-03T00:03:23.884+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-05-03T00:03:24.080+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-05-03T00:03:24.797+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-03T00:03:24.923+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:4513213f-3ff1-4dbd-9025-a9de2924de22]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-03T00:03:26.160+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-03T00:03:26.172+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-03T00:03:26.317+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-03T00:03:27.494+08:00  WARN 27884 --- [vets-service] [           main] [                                                 ] i.m.c.i.b.cache.CaffeineCacheMetrics     : The cache 'vets' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.
+2026-05-03T00:03:27.819+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-05-03T00:03:27.929+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 17 endpoints beneath base path '/actuator'
+2026-05-03T00:03:28.031+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-05-03T00:03:28.099+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-05-03T00:03:28.106+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-05-03T00:03:28.127+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-05-03T00:03:28.127+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-05-03T00:03:28.127+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-05-03T00:03:28.127+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-05-03T00:03:28.128+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-05-03T00:03:28.128+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-05-03T00:03:28.128+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-05-03T00:03:28.572+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-05-03T00:03:28.574+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-05-03T00:03:28.575+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-05-03T00:03:28.577+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1777737808576 with initial instances count: 1
+2026-05-03T00:03:28.581+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application VETS-SERVICE with eureka with status UP
+2026-05-03T00:03:28.583+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1777737808583, current=UP, previous=STARTING]
+2026-05-03T00:03:28.590+08:00  INFO 27884 --- [vets-service] [foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VETS-SERVICE/Qin:vets-service:8083: registering service...
+2026-05-03T00:03:28.619+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-05-03T00:03:28.621+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+2026-05-03T00:03:28.658+08:00  INFO 27884 --- [vets-service] [foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VETS-SERVICE/Qin:vets-service:8083 - registration status: 204
+2026-05-03T00:03:28.727+08:00  INFO 27884 --- [vets-service] [           main] [                                                 ] o.s.s.p.vets.VetsServiceApplication      : Started VetsServiceApplication in 14.095 seconds (process running for 15.034)
+2026-05-03T00:03:28.856+08:00  INFO 27884 --- [vets-service] [nio-8083-exec-1] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-03T00:03:28.857+08:00  INFO 27884 --- [vets-service] [nio-8083-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-03T00:03:28.859+08:00  INFO 27884 --- [vets-service] [nio-8083-exec-1] [                                                 ] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

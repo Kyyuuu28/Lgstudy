@@ -1,0 +1,17 @@
+{
+  "record_id": "9cee5cf4dcb6",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8082/owners/1/pets/9001/visits",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [],
+  "elapsed_ms": 8.87,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:40.332",
+  "expected_log_types": [
+    "WARN",
+    "404"
+  ]
+}

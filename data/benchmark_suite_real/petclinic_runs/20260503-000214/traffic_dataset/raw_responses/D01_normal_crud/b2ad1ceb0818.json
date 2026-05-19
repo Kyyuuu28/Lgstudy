@@ -1,0 +1,45 @@
+{
+  "record_id": "b2ad1ceb0818",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/10",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 10,
+    "firstName": "Carlos",
+    "lastName": "Estaban",
+    "address": "2335 Independence La.",
+    "city": "Waunakee",
+    "telephone": "6085555487",
+    "pets": [
+      {
+        "id": 12,
+        "name": "Lucky",
+        "birthDate": "2010-06-23T16:00:00.000Z",
+        "type": {
+          "name": "dog"
+        },
+        "visits": []
+      },
+      {
+        "id": 13,
+        "name": "Sly",
+        "birthDate": "2012-06-07T16:00:00.000Z",
+        "type": {
+          "name": "cat"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 31.93,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:31.629",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY",
+    "SERVICE_CALL"
+  ]
+}

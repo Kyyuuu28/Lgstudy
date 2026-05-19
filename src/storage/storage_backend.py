@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from src.storage.mysql_backend import MySQLMemoryBackend
 from src.storage.redis_backend import RedisMemoryBackend
+from src.monitoring import mark_storage_backend, observe_storage_operation
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,8 @@ class SyncStorageBackend:
         self._redis = redis or RedisMemoryBackend()
         self._mysql_available = self._mysql.ping()
         self._redis_available = self._check_redis()
+        mark_storage_backend("mysql", self._mysql_available)
+        mark_storage_backend("redis", self._redis_available)
         if not self._mysql_available:
             logger.error(
                 "MySQL 持久层不可用！数据将无法持久化。请检查 MySQL 服务是否启动。"
@@ -50,9 +53,13 @@ class SyncStorageBackend:
     def _check_redis(self) -> bool:
         """检测 Redis 是否可用"""
         try:
-            return self._redis.ping()
+            with observe_storage_operation("redis", "ping"):
+                result = self._redis.ping()
+            mark_storage_backend("redis", result)
+            return result
         except Exception:
             logger.warning("Redis 不可用，将降级为 MySQL 直读模式")
+            mark_storage_backend("redis", False)
             return False
 
     # ================================================================
@@ -277,11 +284,6 @@ class SyncStorageBackend:
         stats["redis_available"] = self._redis_available
         return stats
 
-    def refresh_redis_status(self) -> bool:
-        """刷新 Redis 可用状态（运维用）"""
-        self._redis_available = self._check_redis()
-        return self._redis_available
-
     def warm_cache(self, session_id: str) -> int:
         """预热缓存：将 MySQL 中指定会话的数据加载到 Redis
 
@@ -317,11 +319,13 @@ class SyncStorageBackend:
 
     def save_ops_session(self, session_id: str, data: Dict[str, Any]) -> bool:
         """保存运维会话：MySQL 先写，Redis 同步"""
-        ok = self._mysql.save_ops_session(session_id, data)
+        with observe_storage_operation("mysql", "write_ops_session"):
+            ok = self._mysql.save_ops_session(session_id, data)
         if ok and self._redis_available:
             try:
-                self._redis.save_ops_data("session", session_id, data)
-                self._redis.invalidate_ops_sessions_list()
+                with observe_storage_operation("redis", "write_ops_session"):
+                    self._redis.save_ops_data("session", session_id, data)
+                    self._redis.invalidate_ops_sessions_list()
             except Exception as e:
                 logger.warning("Redis 同步 save_ops_session 失败: %s", e)
         return ok
@@ -330,15 +334,18 @@ class SyncStorageBackend:
         """加载运维会话：Redis 优先，未命中回源 MySQL"""
         if self._redis_available:
             try:
-                cached = self._redis.load_ops_data("session", session_id)
+                with observe_storage_operation("redis", "read_ops_session"):
+                    cached = self._redis.load_ops_data("session", session_id)
                 if cached is not None:
                     return cached
             except Exception:
                 pass
-        result = self._mysql.load_ops_session(session_id)
+        with observe_storage_operation("mysql", "read_ops_session"):
+            result = self._mysql.load_ops_session(session_id)
         if result and self._redis_available:
             try:
-                self._redis.save_ops_data("session", session_id, result)
+                with observe_storage_operation("redis", "write_ops_session"):
+                    self._redis.save_ops_data("session", session_id, result)
             except Exception:
                 pass
         return result
@@ -347,26 +354,31 @@ class SyncStorageBackend:
         """列出所有运维会话：尝试 Redis 缓存，否则查 MySQL"""
         if self._redis_available:
             try:
-                cached = self._redis.load_ops_sessions_list()
+                with observe_storage_operation("redis", "list_ops_sessions"):
+                    cached = self._redis.load_ops_sessions_list()
                 if cached is not None:
                     return cached
             except Exception:
                 pass
-        result = self._mysql.list_ops_sessions()
+        with observe_storage_operation("mysql", "list_ops_sessions"):
+            result = self._mysql.list_ops_sessions()
         if result and self._redis_available:
             try:
-                self._redis.save_ops_sessions_list(result)
+                with observe_storage_operation("redis", "write_ops_sessions_list"):
+                    self._redis.save_ops_sessions_list(result)
             except Exception:
                 pass
         return result
 
     def delete_ops_session(self, session_id: str) -> bool:
         """删除运维会话：双端同时删除"""
-        ok = self._mysql.delete_ops_session(session_id)
+        with observe_storage_operation("mysql", "delete_ops_session"):
+            ok = self._mysql.delete_ops_session(session_id)
         if self._redis_available:
             try:
-                self._redis.delete_ops_data(session_id)
-                self._redis.invalidate_ops_sessions_list()
+                with observe_storage_operation("redis", "delete_ops_session"):
+                    self._redis.delete_ops_data(session_id)
+                    self._redis.invalidate_ops_sessions_list()
             except Exception as e:
                 logger.warning("Redis 同步 delete_ops_session 失败: %s", e)
         return ok
@@ -374,10 +386,12 @@ class SyncStorageBackend:
     # ---- 运维日志 ----
 
     def save_ops_logs(self, session_id: str, data: Dict[str, Any]) -> bool:
-        ok = self._mysql.save_ops_logs(session_id, data)
+        with observe_storage_operation("mysql", "write_ops_logs"):
+            ok = self._mysql.save_ops_logs(session_id, data)
         if ok and self._redis_available:
             try:
-                self._redis.save_ops_data("logs", session_id, data)
+                with observe_storage_operation("redis", "write_ops_logs"):
+                    self._redis.save_ops_data("logs", session_id, data)
             except Exception as e:
                 logger.warning("Redis 同步 save_ops_logs 失败: %s", e)
         return ok
@@ -385,15 +399,18 @@ class SyncStorageBackend:
     def load_ops_logs(self, session_id: str) -> Optional[Dict[str, Any]]:
         if self._redis_available:
             try:
-                cached = self._redis.load_ops_data("logs", session_id)
+                with observe_storage_operation("redis", "read_ops_logs"):
+                    cached = self._redis.load_ops_data("logs", session_id)
                 if cached is not None:
                     return cached
             except Exception:
                 pass
-        result = self._mysql.load_ops_logs(session_id)
+        with observe_storage_operation("mysql", "read_ops_logs"):
+            result = self._mysql.load_ops_logs(session_id)
         if result and self._redis_available:
             try:
-                self._redis.save_ops_data("logs", session_id, result)
+                with observe_storage_operation("redis", "write_ops_logs"):
+                    self._redis.save_ops_data("logs", session_id, result)
             except Exception:
                 pass
         return result
@@ -401,10 +418,12 @@ class SyncStorageBackend:
     # ---- 运维诊断 ----
 
     def save_ops_diagnosis(self, session_id: str, data: Dict[str, Any]) -> bool:
-        ok = self._mysql.save_ops_diagnosis(session_id, data)
+        with observe_storage_operation("mysql", "write_ops_diagnosis"):
+            ok = self._mysql.save_ops_diagnosis(session_id, data)
         if ok and self._redis_available:
             try:
-                self._redis.save_ops_data("diagnosis", session_id, data)
+                with observe_storage_operation("redis", "write_ops_diagnosis"):
+                    self._redis.save_ops_data("diagnosis", session_id, data)
             except Exception as e:
                 logger.warning("Redis 同步 save_ops_diagnosis 失败: %s", e)
         return ok
@@ -412,15 +431,18 @@ class SyncStorageBackend:
     def load_ops_diagnosis(self, session_id: str) -> Optional[Dict[str, Any]]:
         if self._redis_available:
             try:
-                cached = self._redis.load_ops_data("diagnosis", session_id)
+                with observe_storage_operation("redis", "read_ops_diagnosis"):
+                    cached = self._redis.load_ops_data("diagnosis", session_id)
                 if cached is not None:
                     return cached
             except Exception:
                 pass
-        result = self._mysql.load_ops_diagnosis(session_id)
+        with observe_storage_operation("mysql", "read_ops_diagnosis"):
+            result = self._mysql.load_ops_diagnosis(session_id)
         if result and self._redis_available:
             try:
-                self._redis.save_ops_data("diagnosis", session_id, result)
+                with observe_storage_operation("redis", "write_ops_diagnosis"):
+                    self._redis.save_ops_data("diagnosis", session_id, result)
             except Exception:
                 pass
         return result
@@ -428,10 +450,12 @@ class SyncStorageBackend:
     # ---- 运维修复 ----
 
     def save_ops_repair(self, session_id: str, data: Dict[str, Any]) -> bool:
-        ok = self._mysql.save_ops_repair(session_id, data)
+        with observe_storage_operation("mysql", "write_ops_repair"):
+            ok = self._mysql.save_ops_repair(session_id, data)
         if ok and self._redis_available:
             try:
-                self._redis.save_ops_data("repair", session_id, data)
+                with observe_storage_operation("redis", "write_ops_repair"):
+                    self._redis.save_ops_data("repair", session_id, data)
             except Exception as e:
                 logger.warning("Redis 同步 save_ops_repair 失败: %s", e)
         return ok
@@ -439,15 +463,18 @@ class SyncStorageBackend:
     def load_ops_repair(self, session_id: str) -> Optional[Dict[str, Any]]:
         if self._redis_available:
             try:
-                cached = self._redis.load_ops_data("repair", session_id)
+                with observe_storage_operation("redis", "read_ops_repair"):
+                    cached = self._redis.load_ops_data("repair", session_id)
                 if cached is not None:
                     return cached
             except Exception:
                 pass
-        result = self._mysql.load_ops_repair(session_id)
+        with observe_storage_operation("mysql", "read_ops_repair"):
+            result = self._mysql.load_ops_repair(session_id)
         if result and self._redis_available:
             try:
-                self._redis.save_ops_data("repair", session_id, result)
+                with observe_storage_operation("redis", "write_ops_repair"):
+                    self._redis.save_ops_data("repair", session_id, result)
             except Exception:
                 pass
         return result

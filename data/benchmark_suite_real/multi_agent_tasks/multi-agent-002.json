@@ -1,0 +1,1988 @@
+{
+  "group_id": "multi-agent-002",
+  "generated_at": "2026-05-03T00:09:49",
+  "task_name": "真实 404 与校验异常访问分析",
+  "task_objective": "对真实 404、400、405 访问结果建立异常访问证据链，区分客户端错误与服务故障。",
+  "scenario_code": "D02",
+  "scenario_source_group_id": "D02-dd7709",
+  "agents": [
+    {
+      "agent_id": "orchestrator",
+      "role": "任务编排",
+      "responsibility": "负责拆分任务、分配角色、汇总结果"
+    },
+    {
+      "agent_id": "collector",
+      "role": "日志采集",
+      "responsibility": "负责读取日志、接口探活和汇总证据"
+    },
+    {
+      "agent_id": "diagnoser",
+      "role": "故障诊断",
+      "responsibility": "负责根因分析、风险评估和证据关联"
+    },
+    {
+      "agent_id": "repairer",
+      "role": "修复建议",
+      "responsibility": "负责修复动作、回滚方案和验证计划"
+    },
+    {
+      "agent_id": "security-auditor",
+      "role": "安全审计",
+      "responsibility": "负责校验记忆完整性、识别篡改和输出审计结论"
+    }
+  ],
+  "source_artifacts": {
+    "traffic_dataset_dir": "D:\\Langgraph Study\\data\\benchmark_suite_real\\petclinic_runs\\20260503-000214\\traffic_dataset",
+    "raw_response_dir": "D:\\Langgraph Study\\data\\benchmark_suite_real\\petclinic_runs\\20260503-000214\\traffic_dataset\\raw_responses\\D02_not_found",
+    "raw_log_dir": "D:\\Langgraph Study\\data\\benchmark_suite_real\\petclinic_runs\\20260503-000214\\raw_logs",
+    "dataset_dir": "D:\\Langgraph Study\\data\\benchmark_suite_real\\petclinic_runs\\20260503-000214\\dataset"
+  },
+  "collaboration_dialogue": [
+    {
+      "turn_id": "multi-agent-002-turn-001",
+      "timestamp": "2026-05-03T00:07:00",
+      "speaker": "orchestrator",
+      "audience": "collector",
+      "content": "已完成真实场景 D02_not_found 采集，请基于 120 条真实 HTTP 访问与 Petclinic 原始日志完成协同分析。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-002",
+      "timestamp": "2026-05-03T00:07:11",
+      "speaker": "collector",
+      "audience": "orchestrator",
+      "content": "本组状态分布为 200x50, 400x20, 404x40, 405x10，涉及服务 api-gatewayx40, customers-servicex50, vets-servicex10, visits-servicex20，失败请求数 70。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-003",
+      "timestamp": "2026-05-03T00:07:22",
+      "speaker": "orchestrator",
+      "audience": "diagnoser",
+      "content": "优先分析这些真实信号：api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"} | 预期日志 WARN,404；customers-service /owners/1/pets/9008 -> 404 | {\"timestamp\": \"2026-05-02T16:04:59.258Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9008\"} | 预期日志 WARN,404；api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:05:06.427Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-73\"} | 预期日志 WARN,404。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-004",
+      "timestamp": "2026-05-03T00:07:33",
+      "speaker": "diagnoser",
+      "audience": "collector",
+      "content": "请把原始日志对齐到请求时间窗口，并重点核对 visits-service.log 与标准数据集 dataset。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-005",
+      "timestamp": "2026-05-03T00:07:44",
+      "speaker": "collector",
+      "audience": "diagnoser",
+      "content": "已对齐真实日志与请求记录，当前最高延迟 92.15ms，可继续归因。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-006",
+      "timestamp": "2026-05-03T00:07:55",
+      "speaker": "diagnoser",
+      "audience": "repairer",
+      "content": "结合真实访问结果，修复重点建议为：收敛无效请求路径，补强输入校验与路由防护。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-007",
+      "timestamp": "2026-05-03T00:08:06",
+      "speaker": "repairer",
+      "audience": "orchestrator",
+      "content": "会先给出低风险修复动作，再安排回放失败请求与关键路径复验。",
+      "intent": "协作分析"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-008",
+      "timestamp": "2026-05-03T00:08:17",
+      "speaker": "security-auditor",
+      "audience": "orchestrator",
+      "content": "本组对话、工具调用和记忆条目均绑定真实 request record，不再接受 fake_request 生成物。",
+      "intent": "结果汇总"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-009",
+      "timestamp": "2026-05-03T00:08:28",
+      "speaker": "orchestrator",
+      "audience": "all",
+      "content": "合并真实流量、日志转换结果和修复建议，准备输出 真实 404 与校验异常访问分析 的最终结论。",
+      "intent": "结果汇总"
+    },
+    {
+      "turn_id": "multi-agent-002-turn-010",
+      "timestamp": "2026-05-03T00:08:39",
+      "speaker": "security-auditor",
+      "audience": "all",
+      "content": "审计完成，当前证据链可继续用于篡改校验和性能测试。",
+      "intent": "结果汇总"
+    }
+  ],
+  "tool_calls": [
+    {
+      "call_id": "multi-agent-002-tool-001",
+      "timestamp": "2026-05-03T00:04:44.922",
+      "agent": "collector",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8082/pets/visits?petId=99999",
+        "request_body": null,
+        "expected_log_types": [
+          "INFO",
+          "EMPTY_RESULT"
+        ]
+      },
+      "status": "success",
+      "result_summary": "visits-service GET /pets/visits?petId=99999 -> 200 (14.84ms) | {\"items\": []}",
+      "source_record_id": "0206cfe6dad7"
+    },
+    {
+      "call_id": "multi-agent-002-tool-002",
+      "timestamp": "2026-05-03T00:04:49.855",
+      "agent": "collector",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/nonexistent",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "api-gateway GET /actuator/nonexistent -> 404 (17.19ms) | {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"}",
+      "source_record_id": "027cb8d77933"
+    },
+    {
+      "call_id": "multi-agent-002-tool-003",
+      "timestamp": "2026-05-03T00:05:05.077",
+      "agent": "collector",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/gateway/owners/9010",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "CIRCUIT_BREAKER",
+          "FALLBACK"
+        ]
+      },
+      "status": "success",
+      "result_summary": "api-gateway GET /api/gateway/owners/9010 -> 200 (10.44ms) | 无响应体",
+      "source_record_id": "04e140bba877"
+    },
+    {
+      "call_id": "multi-agent-002-tool-004",
+      "timestamp": "2026-05-03T00:04:59.258",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8081/owners/1/pets/9008",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "customers-service GET /owners/1/pets/9008 -> 404 (5.88ms) | {\"timestamp\": \"2026-05-02T16:04:59.258Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9008\"}",
+      "source_record_id": "04e6a9b6ec0c"
+    },
+    {
+      "call_id": "multi-agent-002-tool-005",
+      "timestamp": "2026-05-03T00:04:55.980",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8082/pets/visits?petId=99999",
+        "request_body": null,
+        "expected_log_types": [
+          "INFO",
+          "EMPTY_RESULT"
+        ]
+      },
+      "status": "success",
+      "result_summary": "visits-service GET /pets/visits?petId=99999 -> 200 (7.38ms) | {\"items\": []}",
+      "source_record_id": "0581017c9e2a"
+    },
+    {
+      "call_id": "multi-agent-002-tool-006",
+      "timestamp": "2026-05-03T00:05:06.427",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/nonexistent",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "api-gateway GET /actuator/nonexistent -> 404 (4.49ms) | {\"timestamp\": \"2026-05-02T16:05:06.427Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-73\"}",
+      "source_record_id": "05ddef15fa96"
+    },
+    {
+      "call_id": "multi-agent-002-tool-007",
+      "timestamp": "2026-05-03T00:04:49.190",
+      "agent": "repairer",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8083/vets/9004",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "vets-service GET /vets/9004 -> 404 (15.93ms) | {\"timestamp\": \"2026-05-02T16:04:49.196Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9004\"}",
+      "source_record_id": "072168f91ba4"
+    },
+    {
+      "call_id": "multi-agent-002-tool-008",
+      "timestamp": "2026-05-03T00:04:44.260",
+      "agent": "repairer",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/actuator/nonexistent",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "api-gateway GET /actuator/nonexistent -> 404 (12.91ms) | {\"timestamp\": \"2026-05-02T16:04:44.265Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-41\"}",
+      "source_record_id": "07957198222b"
+    },
+    {
+      "call_id": "multi-agent-002-tool-009",
+      "timestamp": "2026-05-03T00:04:57.631",
+      "agent": "security-auditor",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8081/owners/not-a-number",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "400",
+          "VALIDATION"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "customers-service GET /owners/not-a-number -> 400 (5.25ms) | {\"timestamp\": \"2026-05-02T16:04:57.635Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_record_id": "0d2977064e82"
+    },
+    {
+      "call_id": "multi-agent-002-tool-010",
+      "timestamp": "2026-05-03T00:05:00.215",
+      "agent": "security-auditor",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8083/vets/9008",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "404"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "vets-service GET /vets/9008 -> 404 (13.96ms) | {\"timestamp\": \"2026-05-02T16:05:00.225Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9008\"}",
+      "source_record_id": "0d577da938f6"
+    },
+    {
+      "call_id": "multi-agent-002-tool-011",
+      "timestamp": "2026-05-03T00:05:07.076",
+      "agent": "orchestrator",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8082/pets/visits?petId=99999",
+        "request_body": null,
+        "expected_log_types": [
+          "INFO",
+          "EMPTY_RESULT"
+        ]
+      },
+      "status": "success",
+      "result_summary": "visits-service GET /pets/visits?petId=99999 -> 200 (6.1ms) | {\"items\": []}",
+      "source_record_id": "0e3220e20720"
+    },
+    {
+      "call_id": "multi-agent-002-tool-012",
+      "timestamp": "2026-05-03T00:04:46.829",
+      "agent": "orchestrator",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "POST",
+        "url": "http://localhost:8081/owners",
+        "request_body": {
+          "firstName": ""
+        },
+        "expected_log_types": [
+          "WARN",
+          "400",
+          "VALIDATION"
+        ]
+      },
+      "status": "failed",
+      "result_summary": "customers-service POST /owners -> 400 (30.95ms) | {\"timestamp\": \"2026-05-02T16:04:46.847Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_record_id": "11668ffa0ca4"
+    }
+  ],
+  "memory_entries": [
+    {
+      "memory_id": "multi-agent-002-mem-001",
+      "timestamp": "2026-05-03T00:04:44.922",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (14.84ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "0206cfe6dad7",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-002",
+      "timestamp": "2026-05-03T00:04:49.855",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (17.19ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "027cb8d77933",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-003",
+      "timestamp": "2026-05-03T00:05:05.077",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9010 -> 200 (10.44ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "04e140bba877",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-004",
+      "timestamp": "2026-05-03T00:04:59.258",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9008 -> 404 (5.88ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:59.258Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9008\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "04e6a9b6ec0c",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-005",
+      "timestamp": "2026-05-03T00:04:55.980",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (7.38ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "0581017c9e2a",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-006",
+      "timestamp": "2026-05-03T00:05:06.427",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (4.49ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:06.427Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-73\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "05ddef15fa96",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-007",
+      "timestamp": "2026-05-03T00:04:49.190",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9004 -> 404 (15.93ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:49.196Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9004\"}",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "072168f91ba4",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-008",
+      "timestamp": "2026-05-03T00:04:44.260",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (12.91ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:44.265Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-41\"}",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "07957198222b",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-009",
+      "timestamp": "2026-05-03T00:04:57.631",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (5.25ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:57.635Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "0d2977064e82",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-010",
+      "timestamp": "2026-05-03T00:05:00.215",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9008 -> 404 (13.96ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:00.225Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9008\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "0d577da938f6",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-011",
+      "timestamp": "2026-05-03T00:05:07.076",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (6.1ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "0e3220e20720",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-012",
+      "timestamp": "2026-05-03T00:04:46.829",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (30.95ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:46.847Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "11668ffa0ca4",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-013",
+      "timestamp": "2026-05-03T00:04:45.451",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9003 -> 404 (12.68ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:45.460Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9003\"}",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "11710bc69f63",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-014",
+      "timestamp": "2026-05-03T00:05:06.632",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9011 -> 200 (11.11ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "13bf3c407c5a",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-015",
+      "timestamp": "2026-05-03T00:04:40.769",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9001 -> 404 (18.52ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:40.782Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9001\"}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "141b5594756e",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-016",
+      "timestamp": "2026-05-03T00:04:43.406",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (5.11ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:43.410Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-40\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "142fe174a503",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-017",
+      "timestamp": "2026-05-03T00:04:45.986",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9003/visits -> 200 (12.36ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "16d95f2f0076",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-018",
+      "timestamp": "2026-05-03T00:04:44.700",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (21.33ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:44.715Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "17a64968a840",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-019",
+      "timestamp": "2026-05-03T00:04:52.391",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (26.6ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:52.414Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "1ce49eb577ad",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-020",
+      "timestamp": "2026-05-03T00:04:55.765",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (14.05ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:55.775Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "220c3fb792d3",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-021",
+      "timestamp": "2026-05-03T00:05:00.430",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (8.18ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:00.436Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "22bdafc1c024",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-022",
+      "timestamp": "2026-05-03T00:04:52.185",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (4.52ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:52.185Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "23b867c1d5f1",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-023",
+      "timestamp": "2026-05-03T00:04:42.886",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9002 -> 200 (13.51ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "25a4ace1f251",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-024",
+      "timestamp": "2026-05-03T00:05:02.609",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9009/visits -> 200 (10.48ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "269153d79171",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-025",
+      "timestamp": "2026-05-03T00:04:45.664",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9003 -> 200 (21.94ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "2b74e5aeb95d",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-026",
+      "timestamp": "2026-05-03T00:04:43.612",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9002 -> 404 (9.52ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:43.619Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9002\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "2e4b9b16fb77",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-027",
+      "timestamp": "2026-05-03T00:05:00.869",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (15.65ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:00.876Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-65\"}",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "34b29c0a41d7",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-028",
+      "timestamp": "2026-05-03T00:04:57.425",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9007 -> 404 (5.42ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:57.429Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9007\"}",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "35062e8648f2",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-029",
+      "timestamp": "2026-05-03T00:04:51.546",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9005/visits -> 200 (10.26ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "37bfc09e5565",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-030",
+      "timestamp": "2026-05-03T00:04:54.918",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (4.14ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:54.918Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "387209be5c4c",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-031",
+      "timestamp": "2026-05-03T00:04:55.347",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (4.42ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:55.347Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-57\"}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "38bfd6e84f7b",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-032",
+      "timestamp": "2026-05-03T00:05:04.659",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9010 -> 200 (9.51ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "394d5fd5402a",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-033",
+      "timestamp": "2026-05-03T00:04:44.473",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9003 -> 200 (26.25ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "3ab3a5ac249e",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-034",
+      "timestamp": "2026-05-03T00:04:58.498",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (33.62ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:58.530Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "3be65ad79db3",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-035",
+      "timestamp": "2026-05-03T00:04:59.787",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9008/visits -> 200 (13.08ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "3d44b95c69c2",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-036",
+      "timestamp": "2026-05-03T00:04:54.505",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (5.98ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:54.509Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-56\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "3f741dfe68c4",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-037",
+      "timestamp": "2026-05-03T00:04:39.794",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9001 -> 404 (25.6ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:39.799Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9001\"}",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "40a8c1895aac",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-038",
+      "timestamp": "2026-05-03T00:04:56.288",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9007 -> 200 (5.15ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "41d9a419303c",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-039",
+      "timestamp": "2026-05-03T00:05:03.685",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (6.53ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:03.690Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-69\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "47f5c8ad8960",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-040",
+      "timestamp": "2026-05-03T00:04:46.407",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9003 -> 404 (11.44ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:46.414Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9003\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "492042c53275",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-041",
+      "timestamp": "2026-05-03T00:04:43.200",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9002/visits -> 200 (5.33ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "4c6b75e96da3",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-042",
+      "timestamp": "2026-05-03T00:04:56.493",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9007 -> 404 (6.22ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:56.497Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9007\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "4dd9e75ef4f4",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-043",
+      "timestamp": "2026-05-03T00:04:59.047",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9008 -> 200 (9.76ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "50d310a7dcf7",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-044",
+      "timestamp": "2026-05-03T00:04:41.925",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (30.97ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:41.949Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "538af03dd8aa",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-045",
+      "timestamp": "2026-05-03T00:04:58.275",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9008 -> 200 (21.94ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "545dae74039e",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-046",
+      "timestamp": "2026-05-03T00:04:47.716",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (6.02ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "57bb094d753f",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-047",
+      "timestamp": "2026-05-03T00:04:54.293",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9006/visits -> 200 (11.47ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "5b15823cf1fd",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-048",
+      "timestamp": "2026-05-03T00:04:53.036",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (27.75ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:53.060Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "5d2a4fb88d87",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-049",
+      "timestamp": "2026-05-03T00:05:01.861",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9009 -> 200 (9.22ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "5d6902a9684b",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-050",
+      "timestamp": "2026-05-03T00:04:59.464",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9008 -> 200 (21.6ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "5da893db6063",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-051",
+      "timestamp": "2026-05-03T00:05:01.085",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9009 -> 200 (27.89ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "5e8091a20064",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-052",
+      "timestamp": "2026-05-03T00:04:43.821",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (4.57ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:43.824Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "6082f05b0d4d",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-053",
+      "timestamp": "2026-05-03T00:04:54.712",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9006 -> 404 (4.94ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:54.712Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9006\"}",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "60fa56c055b8",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-054",
+      "timestamp": "2026-05-03T00:05:05.388",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9010/visits -> 200 (5.68ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "63a93b3fcbb3",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-055",
+      "timestamp": "2026-05-03T00:04:46.619",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (8.96ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:46.624Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "64287cbb1b5f",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-056",
+      "timestamp": "2026-05-03T00:04:41.203",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (92.15ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:41.282Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "6bd63794c0d7",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-057",
+      "timestamp": "2026-05-03T00:04:41.711",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9002 -> 200 (12.65ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "6c177bf80f4a",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-058",
+      "timestamp": "2026-05-03T00:04:50.073",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9005 -> 200 (22.55ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "6dc2d5c542e4",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-059",
+      "timestamp": "2026-05-03T00:05:04.114",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (31.35ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:04.141Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "6ddaf88f0ef8",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-060",
+      "timestamp": "2026-05-03T00:04:45.238",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9003 -> 200 (12.07ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "71b83b4c51e6",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-061",
+      "timestamp": "2026-05-03T00:05:03.034",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9009 -> 404 (13.66ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:03.045Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9009\"}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "72518dd2ad51",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-062",
+      "timestamp": "2026-05-03T00:04:58.066",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (8.79ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:58.066Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-61\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "74bcae0ac2fb",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-063",
+      "timestamp": "2026-05-03T00:05:02.285",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9009 -> 200 (22.74ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "757adfca2cf6",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-064",
+      "timestamp": "2026-05-03T00:04:48.231",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9004 -> 404 (8.47ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:48.231Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9004\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "764006a05cd9",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-065",
+      "timestamp": "2026-05-03T00:05:06.006",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (4.22ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:06.006Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "7853ae7d39c2",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-066",
+      "timestamp": "2026-05-03T00:04:58.732",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (13.82ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "7bcde4ff5b1b",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-067",
+      "timestamp": "2026-05-03T00:04:50.299",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (11.89ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:50.308Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "7c4203561a30",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-068",
+      "timestamp": "2026-05-03T00:04:51.232",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9005 -> 200 (13.23ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "7d36ed4b571f",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-069",
+      "timestamp": "2026-05-03T00:04:50.819",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9005 -> 200 (4.62ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "7d87e0484e4a",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-070",
+      "timestamp": "2026-05-03T00:04:49.406",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (10.4ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:49.412Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "7dc382599883",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-071",
+      "timestamp": "2026-05-03T00:04:47.274",
+      "agent": "orchestrator",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] api-gateway GET /api/gateway/owners/9004 -> 200 (26.58ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "7e72046cb7b8",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-072",
+      "timestamp": "2026-05-03T00:05:05.800",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9010 -> 404 (5.39ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:05.804Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9010\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "7ecc6ba83395",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-073",
+      "timestamp": "2026-05-03T00:04:41.496",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (14.93ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:41.499Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-37\"}",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "81a2d6578308",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-074",
+      "timestamp": "2026-05-03T00:05:00.000",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (14.13ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:00.010Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-64\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "84efa49f2c2d",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-075",
+      "timestamp": "2026-05-03T00:05:04.870",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9010 -> 404 (7.39ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:04.875Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9010\"}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "85244f0e6156",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-076",
+      "timestamp": "2026-05-03T00:04:57.217",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (7.22ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:57.219Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-60\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "860de3e3e445",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-077",
+      "timestamp": "2026-05-03T00:04:48.763",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9004/visits -> 200 (12.46ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "88f66b4c5742",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-078",
+      "timestamp": "2026-05-03T00:04:39.588",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9001 -> 200 (5.24ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "8962a0ff6ae6",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-079",
+      "timestamp": "2026-05-03T00:04:51.757",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (13.32ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:51.761Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-52\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "8ba7f6e262f5",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-080",
+      "timestamp": "2026-05-03T00:04:55.123",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (24.4ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:55.142Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "92cd6417fdf8",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-081",
+      "timestamp": "2026-05-03T00:04:47.060",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /actuator/nonexistent -> 404 (12.44ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:47.064Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-45\"}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "95f582b4beef",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-082",
+      "timestamp": "2026-05-03T00:05:02.820",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (13.41ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:02.828Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-68\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "962e25e0491b",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-083",
+      "timestamp": "2026-05-03T00:05:02.071",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9009 -> 404 (13.35ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:02.081Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9009\"}",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "995c74ad60f8",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-084",
+      "timestamp": "2026-05-03T00:04:48.976",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (13.03ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:48.986Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-48\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "9a61ecbc2624",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-085",
+      "timestamp": "2026-05-03T00:04:40.332",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /owners/1/pets/9001/visits -> 200 (8.87ms) | 响应摘要: []",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "9cee5cf4dcb6",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-086",
+      "timestamp": "2026-05-03T00:04:53.776",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9006 -> 404 (5.81ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:53.776Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9006\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "a27c8abf3512",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-087",
+      "timestamp": "2026-05-03T00:04:53.264",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (6.12ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "ab0a7bcaca76",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-088",
+      "timestamp": "2026-05-03T00:04:47.501",
+      "agent": "diagnoser",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service DELETE /owners/1 -> 405 (14.88ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:47.513Z\", \"status\": 405, \"error\": \"Method Not Allowed\", \"path\": \"/owners/1\"}",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "ab198dc50690",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_405"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-089",
+      "timestamp": "2026-05-03T00:04:42.156",
+      "agent": "repairer",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (5.84ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-005",
+      "source_record_id": "ad9ab1754137",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-090",
+      "timestamp": "2026-05-03T00:04:46.199",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] api-gateway GET /api/nonexistent-service/data -> 404 (7.15ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:46.199Z\", \"path\": \"/api/nonexistent-service/data\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-44\"}",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-006",
+      "source_record_id": "adc3c7c38229",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "api-gateway",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-091",
+      "timestamp": "2026-05-03T00:05:03.459",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (25.67ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:03.473Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-001",
+      "source_tool_call_id": "multi-agent-002-tool-007",
+      "source_record_id": "ae0b16c3b6ef",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-092",
+      "timestamp": "2026-05-03T00:04:51.971",
+      "agent": "collector",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] vets-service GET /vets/9005 -> 404 (13.43ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:51.978Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/vets/9005\"}",
+      "source_turn_id": "multi-agent-002-turn-002",
+      "source_tool_call_id": "multi-agent-002-tool-008",
+      "source_record_id": "b026634a9793",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "vets-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-093",
+      "timestamp": "2026-05-03T00:04:50.511",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] visits-service GET /pets/visits?petId=99999 -> 200 (7.21ms) | 响应摘要: {\"items\": []}",
+      "source_turn_id": "multi-agent-002-turn-003",
+      "source_tool_call_id": "multi-agent-002-tool-009",
+      "source_record_id": "b24c71722378",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "visits-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-094",
+      "timestamp": "2026-05-03T00:04:57.837",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service POST /owners -> 400 (27.77ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:57.858Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners\"}",
+      "source_turn_id": "multi-agent-002-turn-004",
+      "source_tool_call_id": "multi-agent-002-tool-010",
+      "source_record_id": "b3699310f5e5",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-095",
+      "timestamp": "2026-05-03T00:04:42.672",
+      "agent": "security-auditor",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/1/pets/9002 -> 404 (13.57ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:42.682Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9002\"}",
+      "source_turn_id": "multi-agent-002-turn-005",
+      "source_tool_call_id": "multi-agent-002-tool-011",
+      "source_record_id": "b7da6cab142f",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_404"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-096",
+      "timestamp": "2026-05-03T00:04:40.988",
+      "agent": "orchestrator",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (14.83ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:04:40.999Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-006",
+      "source_tool_call_id": "multi-agent-002-tool-012",
+      "source_record_id": "b9a9f96a84e2",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-097",
+      "timestamp": "2026-05-03T00:04:42.462",
+      "agent": "collector",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9002 -> 200 (9.36ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-007",
+      "source_tool_call_id": "multi-agent-002-tool-001",
+      "source_record_id": "be6042580171",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-098",
+      "timestamp": "2026-05-03T00:04:53.571",
+      "agent": "diagnoser",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9006 -> 200 (5.07ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-008",
+      "source_tool_call_id": "multi-agent-002-tool-002",
+      "source_record_id": "be90cc27314c",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-099",
+      "timestamp": "2026-05-03T00:05:03.249",
+      "agent": "repairer",
+      "category": "evidence",
+      "importance": "high",
+      "content": "[evidence] customers-service GET /owners/not-a-number -> 400 (9.84ms) | 响应摘要: {\"timestamp\": \"2026-05-02T16:05:03.255Z\", \"status\": 400, \"error\": \"Bad Request\", \"path\": \"/owners/not-a-number\"}",
+      "source_turn_id": "multi-agent-002-turn-009",
+      "source_tool_call_id": "multi-agent-002-tool-003",
+      "source_record_id": "beaa24083b47",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_400"
+      ]
+    },
+    {
+      "memory_id": "multi-agent-002-mem-100",
+      "timestamp": "2026-05-03T00:04:48.023",
+      "agent": "security-auditor",
+      "category": "observation",
+      "importance": "low",
+      "content": "[observation] customers-service GET /owners/9004 -> 200 (7.61ms) | 响应摘要: 无响应体",
+      "source_turn_id": "multi-agent-002-turn-010",
+      "source_tool_call_id": "multi-agent-002-tool-004",
+      "source_record_id": "beef96cd3d28",
+      "tags": [
+        "真实 404 与校验异常访问分析",
+        "customers-service",
+        "status_200"
+      ]
+    }
+  ],
+  "final_report": {
+    "report_id": "multi-agent-002-report",
+    "summary": "围绕“真实 404 与校验异常访问分析”完成真实访问驱动的多 Agent 协同分析，共观测 120 条请求，其中失败 70 条。",
+    "fault_assessment": {
+      "risk_level": "medium",
+      "root_cause": "api-gateway /actuator/nonexistent 返回 404",
+      "evidence": [
+        "api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"} | 预期日志 WARN,404",
+        "customers-service /owners/1/pets/9008 -> 404 | {\"timestamp\": \"2026-05-02T16:04:59.258Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9008\"} | 预期日志 WARN,404",
+        "api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:05:06.427Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-73\"} | 预期日志 WARN,404"
+      ]
+    },
+    "repair_plan": {
+      "immediate_actions": [
+        "回放代表性失败请求并对齐原始日志时间窗口",
+        "按服务维度核对 actuator、业务接口与依赖调用表现",
+        "收敛无效请求路径，补强输入校验与路由防护。"
+      ],
+      "preventive_measures": [
+        "为关键请求保留可重放样本与响应摘要",
+        "将真实流量场景固化到基准脚本而非测试内 fake_request",
+        "对多 Agent 结果继续执行防篡改校验与回归验证"
+      ]
+    },
+    "dialogue_span": {
+      "started_by": "orchestrator",
+      "closed_by": "security-auditor",
+      "turn_count": 10
+    }
+  },
+  "summary_snapshot": {
+    "dialogue_turns": 10,
+    "tool_call_count": 12,
+    "memory_count": 100,
+    "key_signals": [
+      "api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:04:49.862Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-49\"} | 预期日志 WARN,404",
+      "customers-service /owners/1/pets/9008 -> 404 | {\"timestamp\": \"2026-05-02T16:04:59.258Z\", \"status\": 404, \"error\": \"Not Found\", \"path\": \"/owners/1/pets/9008\"} | 预期日志 WARN,404",
+      "api-gateway /actuator/nonexistent -> 404 | {\"timestamp\": \"2026-05-02T16:05:06.427Z\", \"path\": \"/actuator/nonexistent\", \"status\": 404, \"error\": \"Not Found\", \"requestId\": \"8077435b-73\"} | 预期日志 WARN,404"
+    ]
+  }
+}

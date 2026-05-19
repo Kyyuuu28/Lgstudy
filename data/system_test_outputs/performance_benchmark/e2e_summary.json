@@ -1,0 +1,26 @@
+{
+  "c0_avg_e2e_s": 0.00044509,
+  "c3_avg_e2e_s": 0.00099977,
+  "e2e_overhead_ratio": 2.246217,
+  "runs_per_config": 1000,
+  "rows": [
+    {
+      "config_code": "C0",
+      "label": "Baseline",
+      "runs": 1000,
+      "avg_e2e_s": 0.00044509,
+      "avg_node_compute_s": 0.0004063,
+      "avg_checkpoint_s": 3.879e-05,
+      "checkpoint_share_ratio": 0.08716
+    },
+    {
+      "config_code": "C3",
+      "label": "SHA-256 + HMAC + RBAC",
+      "runs": 1000,
+      "avg_e2e_s": 0.00099977,
+      "avg_node_compute_s": 0.0004063,
+      "avg_checkpoint_s": 0.00059347,
+      "checkpoint_share_ratio": 0.59361
+    }
+  ]
+}

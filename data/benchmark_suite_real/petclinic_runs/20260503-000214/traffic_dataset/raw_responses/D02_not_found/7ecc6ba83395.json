@@ -1,0 +1,22 @@
+{
+  "record_id": "7ecc6ba83395",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8083/vets/9010",
+  "request_body": null,
+  "status_code": 404,
+  "response_body": {
+    "timestamp": "2026-05-02T16:05:05.804Z",
+    "status": 404,
+    "error": "Not Found",
+    "path": "/vets/9010"
+  },
+  "elapsed_ms": 5.39,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:05.800",
+  "expected_log_types": [
+    "WARN",
+    "404"
+  ]
+}

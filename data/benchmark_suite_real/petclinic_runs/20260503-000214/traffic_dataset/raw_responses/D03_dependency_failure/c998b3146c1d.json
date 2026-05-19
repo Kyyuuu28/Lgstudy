@@ -1,0 +1,36 @@
+{
+  "record_id": "c998b3146c1d",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/2",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 2,
+    "firstName": "Betty",
+    "lastName": "Davis",
+    "address": "638 Cardinal Ave.",
+    "city": "Sun Prairie",
+    "telephone": "6085551749",
+    "pets": [
+      {
+        "id": 2,
+        "name": "Basil",
+        "birthDate": "2012-08-05T16:00:00.000Z",
+        "type": {
+          "name": "hamster"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 18.91,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:32.221",
+  "expected_log_types": [
+    "INFO",
+    "WARN",
+    "TIMEOUT"
+  ]
+}

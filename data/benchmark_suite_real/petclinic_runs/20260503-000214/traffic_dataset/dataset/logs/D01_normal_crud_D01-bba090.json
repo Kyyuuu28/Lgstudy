@@ -1,0 +1,1762 @@
+[
+  {
+    "log_id": "51e3e6bd904b",
+    "timestamp": "2026-05-03T00:03:52.892",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (28.0ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 28.01,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "b9f908dee8de",
+    "timestamp": "2026-05-03T00:03:53.121",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (87.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 87.56,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "ab67c489b68d",
+    "timestamp": "2026-05-03T00:03:53.409",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/2 → HTTP 200 (35.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/2",
+    "status_code": 200,
+    "elapsed_ms": 35.65,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "f161fc5a787f",
+    "timestamp": "2026-05-03T00:03:53.645",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (498.3ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 498.32,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "ded54c56a8fa",
+    "timestamp": "2026-05-03T00:03:54.344",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (71.4ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 71.42,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "a58e15edc869",
+    "timestamp": "2026-05-03T00:03:54.616",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/2/visits → HTTP 200 (91.8ms)",
+    "url": "http://localhost:8082/owners/1/pets/2/visits",
+    "status_code": 200,
+    "elapsed_ms": 91.81,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "811e2b2fa53e",
+    "timestamp": "2026-05-03T00:03:54.909",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (29.1ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 29.08,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "6cfe1b17856f",
+    "timestamp": "2026-05-03T00:03:55.238",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (6.0ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 6.04,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c245f9882cba",
+    "timestamp": "2026-05-03T00:03:55.445",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1215.0ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1215.04,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "2153e059eedd",
+    "timestamp": "2026-05-03T00:03:56.860",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (12.4ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 12.41,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "76b9e21c5ba6",
+    "timestamp": "2026-05-03T00:03:57.073",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (9.0ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 9.02,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "bb7a60d4198d",
+    "timestamp": "2026-05-03T00:03:57.283",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (7.5ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.48,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "77a54f416048",
+    "timestamp": "2026-05-03T00:03:57.591",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (6.3ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.31,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "94b073efd106",
+    "timestamp": "2026-05-03T00:03:57.798",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (29.5ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 29.46,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "a75066b7ad9f",
+    "timestamp": "2026-05-03T00:03:58.028",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/3 → HTTP 200 (37.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/3",
+    "status_code": 200,
+    "elapsed_ms": 37.07,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "20aa1f5dc4e9",
+    "timestamp": "2026-05-03T00:03:58.265",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (7.7ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 7.74,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "14d2a8900096",
+    "timestamp": "2026-05-03T00:03:58.473",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (6.2ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 6.21,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "2c2a928689d1",
+    "timestamp": "2026-05-03T00:03:58.680",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/3/visits → HTTP 200 (8.6ms)",
+    "url": "http://localhost:8082/owners/1/pets/3/visits",
+    "status_code": 200,
+    "elapsed_ms": 8.55,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "577e55ee0635",
+    "timestamp": "2026-05-03T00:03:58.889",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.9ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.86,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "21214912a743",
+    "timestamp": "2026-05-03T00:03:59.194",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (5.4ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 5.36,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "60f8aa10495a",
+    "timestamp": "2026-05-03T00:03:59.399",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1129.9ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1129.93,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "994190851d69",
+    "timestamp": "2026-05-03T00:04:00.730",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (10.3ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 10.26,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "8e4ee0b4fd7c",
+    "timestamp": "2026-05-03T00:04:00.941",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.37,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "f92f91e5952f",
+    "timestamp": "2026-05-03T00:04:01.148",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (6.2ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.17,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "4a4c02fdb0f7",
+    "timestamp": "2026-05-03T00:04:01.455",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.71,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "d210ed7ffc25",
+    "timestamp": "2026-05-03T00:04:01.661",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (19.7ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 19.69,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "316a00417153",
+    "timestamp": "2026-05-03T00:04:01.881",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/4 → HTTP 200 (27.3ms)",
+    "url": "http://localhost:8080/api/gateway/owners/4",
+    "status_code": 200,
+    "elapsed_ms": 27.29,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "39ab15a461ef",
+    "timestamp": "2026-05-03T00:04:02.109",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (4.0ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 3.98,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "6efd88ea1439",
+    "timestamp": "2026-05-03T00:04:02.314",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (7.8ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 7.78,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "3469b3578432",
+    "timestamp": "2026-05-03T00:04:02.522",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/4/visits → HTTP 200 (7.5ms)",
+    "url": "http://localhost:8082/owners/1/pets/4/visits",
+    "status_code": 200,
+    "elapsed_ms": 7.55,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "3dc5380a76e7",
+    "timestamp": "2026-05-03T00:04:02.730",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.9ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.92,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "c1612a965558",
+    "timestamp": "2026-05-03T00:04:03.034",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (5.2ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 5.17,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "1acfa3171c30",
+    "timestamp": "2026-05-03T00:04:03.240",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (2199.6ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 2199.59,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "45462ad3f4df",
+    "timestamp": "2026-05-03T00:04:05.640",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (11.3ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 11.26,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "ac62088f5519",
+    "timestamp": "2026-05-03T00:04:05.852",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (11.3ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 11.33,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "d285990aa17c",
+    "timestamp": "2026-05-03T00:04:06.064",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (8.0ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.95,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "089fa944dbe3",
+    "timestamp": "2026-05-03T00:04:06.372",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (6.9ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.93,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "067b5f2ce67d",
+    "timestamp": "2026-05-03T00:04:06.580",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (21.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 21.33,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "c1bc91e52a84",
+    "timestamp": "2026-05-03T00:04:06.802",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/5 → HTTP 200 (24.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/5",
+    "status_code": 200,
+    "elapsed_ms": 24.88,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "396681e28cd4",
+    "timestamp": "2026-05-03T00:04:07.027",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (5.4ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 5.36,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "f8bc0fcdd7d4",
+    "timestamp": "2026-05-03T00:04:07.233",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (8.0ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 8.04,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "4eae53fcc3c3",
+    "timestamp": "2026-05-03T00:04:07.441",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/5/visits → HTTP 200 (9.8ms)",
+    "url": "http://localhost:8082/owners/1/pets/5/visits",
+    "status_code": 200,
+    "elapsed_ms": 9.81,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "ef2cd8696fa0",
+    "timestamp": "2026-05-03T00:04:07.652",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (4.2ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 4.23,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "745282a66ebe",
+    "timestamp": "2026-05-03T00:04:07.956",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (3.7ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 3.74,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "3b66a342252c",
+    "timestamp": "2026-05-03T00:04:08.161",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1146.2ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1146.16,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "2644404f9acd",
+    "timestamp": "2026-05-03T00:04:09.507",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (5.2ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.16,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "8faa0fc3f78b",
+    "timestamp": "2026-05-03T00:04:09.713",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (6.8ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.85,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "dd4ad5d8c5d8",
+    "timestamp": "2026-05-03T00:04:09.920",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (5.5ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.45,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "a6b06e170653",
+    "timestamp": "2026-05-03T00:04:10.226",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (8.5ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 8.51,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "a083d9c06913",
+    "timestamp": "2026-05-03T00:04:10.436",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (23.3ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 23.28,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "d90938d69f66",
+    "timestamp": "2026-05-03T00:04:10.659",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/6 → HTTP 200 (36.5ms)",
+    "url": "http://localhost:8080/api/gateway/owners/6",
+    "status_code": 200,
+    "elapsed_ms": 36.48,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "abba115b3d40",
+    "timestamp": "2026-05-03T00:04:10.896",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (4.5ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 4.48,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "898df5071c26",
+    "timestamp": "2026-05-03T00:04:11.101",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (5.9ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 5.86,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "e9d4210304ae",
+    "timestamp": "2026-05-03T00:04:11.308",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/6/visits → HTTP 200 (7.3ms)",
+    "url": "http://localhost:8082/owners/1/pets/6/visits",
+    "status_code": 200,
+    "elapsed_ms": 7.35,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "36af36aec697",
+    "timestamp": "2026-05-03T00:04:11.516",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.1ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.14,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "03a511890993",
+    "timestamp": "2026-05-03T00:04:11.820",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (3.6ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 3.61,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c49427765d59",
+    "timestamp": "2026-05-03T00:04:12.024",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (3053.5ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 3053.48,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "df25f80614b9",
+    "timestamp": "2026-05-03T00:04:15.278",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (7.4ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.44,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "974d5817e334",
+    "timestamp": "2026-05-03T00:04:15.486",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (6.6ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.57,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "5ed630b59701",
+    "timestamp": "2026-05-03T00:04:15.693",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (5.9ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.86,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "1779b03c4fa6",
+    "timestamp": "2026-05-03T00:04:16.000",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (6.2ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.16,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "71c25998c8aa",
+    "timestamp": "2026-05-03T00:04:16.207",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (18.4ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 18.38,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "2737673d1742",
+    "timestamp": "2026-05-03T00:04:16.426",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/7 → HTTP 200 (27.4ms)",
+    "url": "http://localhost:8080/api/gateway/owners/7",
+    "status_code": 200,
+    "elapsed_ms": 27.43,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "5d276cc31398",
+    "timestamp": "2026-05-03T00:04:16.654",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (6.3ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 6.26,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "ab414588518d",
+    "timestamp": "2026-05-03T00:04:16.860",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (6.1ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 6.14,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "6530dc137d57",
+    "timestamp": "2026-05-03T00:04:17.067",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/7/visits → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8082/owners/1/pets/7/visits",
+    "status_code": 200,
+    "elapsed_ms": 5.66,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "7cae5cb0a55d",
+    "timestamp": "2026-05-03T00:04:17.273",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 5.74,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "af87bbcc7e6f",
+    "timestamp": "2026-05-03T00:04:17.580",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (4.2ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 4.19,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "03b0bd3fa2f0",
+    "timestamp": "2026-05-03T00:04:17.785",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1315.1ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1315.13,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "4a8e4cfd53ec",
+    "timestamp": "2026-05-03T00:04:19.300",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.44,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "0efc6e44cec3",
+    "timestamp": "2026-05-03T00:04:19.507",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (7.8ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.83,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c8903d3f37ce",
+    "timestamp": "2026-05-03T00:04:19.716",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (5.5ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.55,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "38218c80a8e9",
+    "timestamp": "2026-05-03T00:04:20.022",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (7.5ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.46,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "5abcab75680f",
+    "timestamp": "2026-05-03T00:04:20.230",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (18.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 18.61,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "a96f8d302923",
+    "timestamp": "2026-05-03T00:04:20.449",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/8 → HTTP 200 (26.8ms)",
+    "url": "http://localhost:8080/api/gateway/owners/8",
+    "status_code": 200,
+    "elapsed_ms": 26.76,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "f4846c346e56",
+    "timestamp": "2026-05-03T00:04:20.677",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (3.6ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 3.62,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "79537c13ada6",
+    "timestamp": "2026-05-03T00:04:20.881",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (5.6ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 5.62,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "501e82274539",
+    "timestamp": "2026-05-03T00:04:21.087",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/8/visits → HTTP 200 (7.6ms)",
+    "url": "http://localhost:8082/owners/1/pets/8/visits",
+    "status_code": 200,
+    "elapsed_ms": 7.57,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "35df43a89a2f",
+    "timestamp": "2026-05-03T00:04:21.295",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.5ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.52,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "4a742d4de7af",
+    "timestamp": "2026-05-03T00:04:21.599",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (4.8ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 4.78,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "2283afabdec7",
+    "timestamp": "2026-05-03T00:04:21.804",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (3459.7ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 3459.74,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "31d115145844",
+    "timestamp": "2026-05-03T00:04:25.464",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (4.6ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 4.63,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "b6f1091dc231",
+    "timestamp": "2026-05-03T00:04:25.669",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (7.2ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.16,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "a10c7b7ed472",
+    "timestamp": "2026-05-03T00:04:25.877",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (5.5ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.54,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c41350608eb4",
+    "timestamp": "2026-05-03T00:04:26.183",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (8.2ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 8.16,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "851d2078b6dc",
+    "timestamp": "2026-05-03T00:04:26.392",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (18.2ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 18.18,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "b94288aacec9",
+    "timestamp": "2026-05-03T00:04:26.610",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/9 → HTTP 200 (25.1ms)",
+    "url": "http://localhost:8080/api/gateway/owners/9",
+    "status_code": 200,
+    "elapsed_ms": 25.05,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "049e7e05f264",
+    "timestamp": "2026-05-03T00:04:26.836",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (4.4ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 4.4,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "9610c4503c8e",
+    "timestamp": "2026-05-03T00:04:27.041",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (6.5ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 6.48,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "1412ded6758c",
+    "timestamp": "2026-05-03T00:04:27.247",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/9/visits → HTTP 200 (5.8ms)",
+    "url": "http://localhost:8082/owners/1/pets/9/visits",
+    "status_code": 200,
+    "elapsed_ms": 5.82,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "c806e2611ab6",
+    "timestamp": "2026-05-03T00:04:27.453",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.9ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.86,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "8a7d4396b38c",
+    "timestamp": "2026-05-03T00:04:27.758",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (3.8ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 3.81,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "6ec989944908",
+    "timestamp": "2026-05-03T00:04:27.962",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (2298.8ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 2298.79,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "2b016d5f6088",
+    "timestamp": "2026-05-03T00:04:30.462",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.7,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c3a4132a73e2",
+    "timestamp": "2026-05-03T00:04:30.668",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.43,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "f8de4bb3ff58",
+    "timestamp": "2026-05-03T00:04:30.875",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (8.0ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 7.97,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "c78e7da25ff3",
+    "timestamp": "2026-05-03T00:04:31.183",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (6.5ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.48,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "28ad71533dcc",
+    "timestamp": "2026-05-03T00:04:31.391",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (37.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 37.57,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "b2ad1ceb0818",
+    "timestamp": "2026-05-03T00:04:31.629",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/10 → HTTP 200 (31.9ms)",
+    "url": "http://localhost:8080/api/gateway/owners/10",
+    "status_code": 200,
+    "elapsed_ms": 31.93,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "24b09f118f5e",
+    "timestamp": "2026-05-03T00:04:31.862",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (5.5ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 5.45,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "ae59f9707210",
+    "timestamp": "2026-05-03T00:04:32.068",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (7.1ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 7.09,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "cbe68f0836a3",
+    "timestamp": "2026-05-03T00:04:32.276",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/10/visits → HTTP 200 (6.2ms)",
+    "url": "http://localhost:8082/owners/1/pets/10/visits",
+    "status_code": 200,
+    "elapsed_ms": 6.2,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "4646907d75f0",
+    "timestamp": "2026-05-03T00:04:32.482",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (6.7ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 6.73,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "849559a5515d",
+    "timestamp": "2026-05-03T00:04:32.790",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (4.1ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 4.08,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "cfc31f6b7c65",
+    "timestamp": "2026-05-03T00:04:32.994",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1155.0ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1154.98,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "018599781e3f",
+    "timestamp": "2026-05-03T00:04:34.350",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (6.4ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 6.4,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "32ea0fadc71b",
+    "timestamp": "2026-05-03T00:04:34.557",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (5.8ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.85,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "4d442c5dbd68",
+    "timestamp": "2026-05-03T00:04:34.763",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (4.8ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 4.77,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "f334cdb73e5a",
+    "timestamp": "2026-05-03T00:04:35.068",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/actuator/health → HTTP 200 (5.6ms)",
+    "url": "http://localhost:8080/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 5.64,
+    "expected_log_types": [
+      "INFO",
+      "HEALTH_CHECK"
+    ]
+  },
+  {
+    "log_id": "4164c8acb526",
+    "timestamp": "2026-05-03T00:04:35.274",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/owners → HTTP 200 (17.6ms)",
+    "url": "http://localhost:8081/owners",
+    "status_code": 200,
+    "elapsed_ms": 17.57,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "327e1ff948a0",
+    "timestamp": "2026-05-03T00:04:35.493",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/api/gateway/owners/1 → HTTP 200 (21.6ms)",
+    "url": "http://localhost:8080/api/gateway/owners/1",
+    "status_code": 200,
+    "elapsed_ms": 21.61,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY",
+      "SERVICE_CALL"
+    ]
+  },
+  {
+    "log_id": "d008fc0dc20a",
+    "timestamp": "2026-05-03T00:04:35.715",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/vets → HTTP 200 (5.7ms)",
+    "url": "http://localhost:8083/vets",
+    "status_code": 200,
+    "elapsed_ms": 5.68,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "2dba8b70ad81",
+    "timestamp": "2026-05-03T00:04:35.922",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/petTypes → HTTP 200 (5.9ms)",
+    "url": "http://localhost:8081/petTypes",
+    "status_code": 200,
+    "elapsed_ms": 5.9,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "e09b06b40285",
+    "timestamp": "2026-05-03T00:04:36.128",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/owners/1/pets/11/visits → HTTP 200 (5.1ms)",
+    "url": "http://localhost:8082/owners/1/pets/11/visits",
+    "status_code": 200,
+    "elapsed_ms": 5.11,
+    "expected_log_types": [
+      "INFO",
+      "DB_QUERY"
+    ]
+  },
+  {
+    "log_id": "9e3b7035a3db",
+    "timestamp": "2026-05-03T00:04:36.334",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "discovery-server",
+    "message": "GET http://localhost:8761/eureka/apps → HTTP 200 (3.7ms)",
+    "url": "http://localhost:8761/eureka/apps",
+    "status_code": 200,
+    "elapsed_ms": 3.69,
+    "expected_log_types": [
+      "INFO",
+      "EUREKA"
+    ]
+  },
+  {
+    "log_id": "2cdcd30b0020",
+    "timestamp": "2026-05-03T00:04:36.638",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "api-gateway",
+    "message": "GET http://localhost:8080/ → HTTP 200 (3.8ms)",
+    "url": "http://localhost:8080/",
+    "status_code": 200,
+    "elapsed_ms": 3.8,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "38a29121d678",
+    "timestamp": "2026-05-03T00:04:36.842",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "config-server",
+    "message": "GET http://localhost:8888/actuator/health → HTTP 200 (1748.6ms)",
+    "url": "http://localhost:8888/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 1748.61,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "10fd0e432c05",
+    "timestamp": "2026-05-03T00:04:38.791",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "customers-service",
+    "message": "GET http://localhost:8081/actuator/health → HTTP 200 (4.8ms)",
+    "url": "http://localhost:8081/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 4.76,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "38ec08443100",
+    "timestamp": "2026-05-03T00:04:38.996",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "visits-service",
+    "message": "GET http://localhost:8082/actuator/health → HTTP 200 (12.1ms)",
+    "url": "http://localhost:8082/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 12.05,
+    "expected_log_types": [
+      "INFO"
+    ]
+  },
+  {
+    "log_id": "fe5af0eaa951",
+    "timestamp": "2026-05-03T00:04:39.209",
+    "level": "INFO",
+    "scenario": "D01_normal_crud",
+    "source": "vets-service",
+    "message": "GET http://localhost:8083/actuator/health → HTTP 200 (13.2ms)",
+    "url": "http://localhost:8083/actuator/health",
+    "status_code": 200,
+    "elapsed_ms": 13.15,
+    "expected_log_types": [
+      "INFO"
+    ]
+  }
+]

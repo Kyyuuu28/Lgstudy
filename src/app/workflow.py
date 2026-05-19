@@ -10,16 +10,14 @@ from __future__ import annotations
 
 import logging
 import uuid
-from typing import Annotated, Any, Dict, Optional
+from typing import Any, Dict, Optional
 
 from langchain_core.messages import HumanMessage
 from langgraph.graph import StateGraph, END
-from operator import add
 
-from langgraph.checkpoint.memory import InMemorySaver
-
-from src.core import SafeMemorySaver, EnhancedState
+from src.core import SafeMemorySaver, EnhancedState, ObservedInMemorySaver
 from src.app.agents import log_collector_node, diagnosis_node, repair_node
+from src.monitoring import observe_workflow
 
 logger = logging.getLogger(__name__)
 
@@ -84,7 +82,7 @@ def build_ops_graph(memory: Optional[SafeMemorySaver] = None) -> Any:
 # 模块级共享实例
 _memory_saver: Optional[SafeMemorySaver] = None
 _ops_graph: Optional[Any] = None
-_original_memory: Optional[InMemorySaver] = None
+_original_memory: Optional[ObservedInMemorySaver] = None
 _original_graph: Optional[Any] = None
 
 
@@ -104,11 +102,11 @@ def get_ops_graph() -> Any:
     return _ops_graph
 
 
-def get_original_memory() -> InMemorySaver:
+def get_original_memory() -> ObservedInMemorySaver:
     """获取全局原始 InMemorySaver 实例（无安全校验）"""
     global _original_memory
     if _original_memory is None:
-        _original_memory = InMemorySaver()
+        _original_memory = ObservedInMemorySaver()
     return _original_memory
 
 
@@ -152,7 +150,8 @@ def run_diagnosis(raw_logs: str, session_id: Optional[str] = None) -> Dict[str, 
     logger.info("开始运维诊断工作流 session=%s", session_id)
 
     # 执行图
-    final_state = graph.invoke(initial_state, config=config)
+    with observe_workflow("diagnose", True):
+        final_state = graph.invoke(initial_state, config=config)
 
     logger.info("工作流完成 session=%s status=%s",
                 session_id, final_state.get("workflow_status"))
@@ -195,4 +194,5 @@ def run_original_diagnosis(raw_logs: str, session_id: str) -> Dict[str, Any]:
         "repair_suggestion": {},
     }
     config = {"configurable": {"thread_id": session_id}}
-    return graph.invoke(initial_state, config=config)
+    with observe_workflow("diagnose", False):
+        return graph.invoke(initial_state, config=config)

@@ -1,0 +1,36 @@
+{
+  "record_id": "2737673d1742",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/7",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 7,
+    "firstName": "Jeff",
+    "lastName": "Black",
+    "address": "1450 Oak Blvd.",
+    "city": "Monona",
+    "telephone": "6085555387",
+    "pets": [
+      {
+        "id": 9,
+        "name": "Lucky",
+        "birthDate": "2011-08-05T16:00:00.000Z",
+        "type": {
+          "name": "bird"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 27.43,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:16.426",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY",
+    "SERVICE_CALL"
+  ]
+}

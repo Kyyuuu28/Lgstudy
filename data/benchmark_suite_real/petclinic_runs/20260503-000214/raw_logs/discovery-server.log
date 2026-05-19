@@ -1,0 +1,64 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-05-03T00:02:32.112+08:00  INFO 21528 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : Starting DiscoveryServerApplication v4.0.1 using Java 17 with PID 21528 (D:\Langgraph Study\external\spring-petclinic-microservices\spring-petclinic-discovery-server\target\spring-petclinic-discovery-server-4.0.1.jar started by Qin in D:\Langgraph Study\external\spring-petclinic-microservices)
+2026-05-03T00:02:32.123+08:00  INFO 21528 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-05-03T00:02:32.195+08:00  INFO 21528 --- [discovery-server] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888/
+2026-05-03T00:02:32.200+08:00  INFO 21528 --- [discovery-server] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=discovery-server, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=
+2026-05-03T00:02:33.627+08:00  INFO 21528 --- [discovery-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=84fd98dd-dd53-32f5-9281-4fc95c535fbe
+2026-05-03T00:02:34.178+08:00  INFO 21528 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8761 (http)
+2026-05-03T00:02:34.206+08:00  INFO 21528 --- [discovery-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-03T00:02:34.206+08:00  INFO 21528 --- [discovery-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-05-03T00:02:34.261+08:00  INFO 21528 --- [discovery-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2061 ms
+2026-05-03T00:02:35.971+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-05-03T00:02:35.971+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-05-03T00:02:36.206+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-05-03T00:02:36.206+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-05-03T00:02:36.556+08:00  INFO 21528 --- [discovery-server] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-05-03T00:02:38.005+08:00  WARN 21528 --- [discovery-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-05-03T00:02:38.041+08:00  INFO 21528 --- [discovery-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-05-03T00:02:38.088+08:00  INFO 21528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-05-03T00:02:38.088+08:00  INFO 21528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-05-03T00:02:38.088+08:00  INFO 21528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1777737758088 with initial instances count: 0
+2026-05-03T00:02:38.153+08:00  INFO 21528 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-05-03T00:02:38.153+08:00  INFO 21528 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Adding new peer nodes [http://localhost:8761/eureka/]
+2026-05-03T00:02:38.326+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-05-03T00:02:38.326+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-05-03T00:02:38.326+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-05-03T00:02:38.326+08:00  INFO 21528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-05-03T00:02:38.403+08:00  INFO 21528 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : Replica node URL:  http://localhost:8761/eureka/
+2026-05-03T00:02:38.420+08:00  INFO 21528 --- [discovery-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-05-03T00:02:38.420+08:00  INFO 21528 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-05-03T00:02:38.428+08:00  INFO 21528 --- [discovery-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 16 endpoints beneath base path '/actuator'
+2026-05-03T00:02:38.532+08:00  INFO 21528 --- [discovery-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DISCOVERY-SERVER with eureka with status UP
+2026-05-03T00:02:38.556+08:00  INFO 21528 --- [discovery-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-05-03T00:02:38.556+08:00  INFO 21528 --- [discovery-server] [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-05-03T00:02:38.556+08:00  INFO 21528 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-05-03T00:02:38.556+08:00  INFO 21528 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-05-03T00:02:38.556+08:00  INFO 21528 --- [discovery-server] [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-05-03T00:02:38.565+08:00  INFO 21528 --- [discovery-server] [       Thread-9] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-05-03T00:02:38.572+08:00  INFO 21528 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8761 (http) with context path '/'
+2026-05-03T00:02:38.572+08:00  INFO 21528 --- [discovery-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+2026-05-03T00:02:38.740+08:00  INFO 21528 --- [discovery-server] [           main] o.s.s.p.d.DiscoveryServerApplication     : Started DiscoveryServerApplication in 10.433 seconds (process running for 11.239)
+2026-05-03T00:02:39.686+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-03T00:02:39.686+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-03T00:02:39.686+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-05-03T00:02:56.384+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance CUSTOMERS-SERVICE/customers-service:13fddf75-1891-4da8-9a74-fb43380e6b8d with status UP (replication=false)
+2026-05-03T00:02:57.111+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance CUSTOMERS-SERVICE/customers-service:13fddf75-1891-4da8-9a74-fb43380e6b8d with status UP (replication=true)
+2026-05-03T00:03:13.210+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233 with status UP (replication=false)
+2026-05-03T00:03:13.725+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233 with status UP (replication=true)
+2026-05-03T00:03:28.657+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=false)
+2026-05-03T00:03:29.166+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance VETS-SERVICE/Qin:vets-service:8083 with status UP (replication=true)
+2026-05-03T00:03:38.577+08:00  INFO 21528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-05-03T00:03:42.394+08:00  INFO 21528 --- [discovery-server] [io-8761-exec-10] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=false)
+2026-05-03T00:03:42.903+08:00  INFO 21528 --- [discovery-server] [nio-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/Qin:api-gateway:8080 with status UP (replication=true)
+2026-05-03T00:04:38.577+08:00  INFO 21528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-05-03T00:05:38.589+08:00  INFO 21528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 12ms
+2026-05-03T00:06:38.596+08:00  INFO 21528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 6ms

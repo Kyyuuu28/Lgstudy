@@ -1,0 +1,25 @@
+{
+  "record_id": "cec329e88580",
+  "scenario": "D02_not_found",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {
+    "firstName": ""
+  },
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:04:44.048Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners"
+  },
+  "elapsed_ms": 31.82,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:44.027",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "VALIDATION"
+  ]
+}

@@ -1,0 +1,799 @@
+{
+  "session_id": "petclinic-bench-003",
+  "raw_text": "2026-05-03T00:07:30 INFO [config-server] . ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)\n2026-05-03T00:02:17.576+08:00 INFO [config-server] Starting ConfigServerApplication v4.0.1 using Java 17 with PID 24596 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-config-server\\target\\spring-petclinic-config-server-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)\n2026-05-03T00:02:17.581+08:00 INFO [config-server] No active profile set, falling back to 1 default profile: \"default\"\n2026-05-03T00:02:18.860+08:00 INFO [config-server] BeanFactory id=6d1c9e9d-ef40-32be-9e63-ab5fef88f9b6\n2026-05-03T00:02:19.361+08:00 INFO [config-server] Tomcat initialized with port 8888 (http)\n2026-05-03T00:02:19.378+08:00 INFO [config-server] Starting service [Tomcat]\n2026-05-03T00:02:19.378+08:00 INFO [config-server] Starting Servlet engine: [Apache Tomcat/11.0.15]\n2026-05-03T00:02:19.428+08:00 INFO [config-server] Root WebApplicationContext: initialization completed in 1759 ms\n2026-05-03T00:02:19.595+08:00 INFO [config-server] Adding welcome page: class path resource [static/index.html]\n2026-05-03T00:02:20.931+08:00 INFO [config-server] Tomcat started on port 8888 (http) with context path '/'\n2026-05-03T00:02:21.165+08:00 INFO [config-server] Started ConfigServerApplication in 4.716 seconds (process running for 5.866)\n2026-05-03T00:02:21.214+08:00 INFO [config-server] Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-05-03T00:02:21.214+08:00 INFO [config-server] Initializing Servlet 'dispatcherServlet'\n2026-05-03T00:02:21.214+08:00 INFO [config-server] Completed initialization in 0 ms\n2026-05-03T00:02:26.264+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:02:27.464+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:02:31.343+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\discovery-server.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/'\n2026-05-03T00:02:31.343+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:02:43.912+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\customers-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:02:43.914+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:02.005+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\visits-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:02.005+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #1)\n2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:18.461+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:18.461+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:33.828+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\api-gateway.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:33.828+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:50.065+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:03:56.656+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:00.527+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:05.437+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:09.302+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:15.075+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:19.098+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:25.262+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:30.259+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:34.147+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:04:38.583+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:14.394+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:21.164+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:31.318+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:38.090+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:45.219+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:52.502+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:05:59.650+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:06:08.743+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:06:17.092+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:06:24.412+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:06:55.512+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:06:58.640+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:01.761+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:04.768+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:08.927+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:12.072+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:15.609+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:19.175+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:22.177+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)\n2026-05-03T00:07:26.034+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+  "summary": {
+    "total_count": 60,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "config-server",
+      "raw"
+    ],
+    "time_range": "2026-05-03T00:07:30 ~ 2026-05-03T00:07:30.085477",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-05-03T00:07:30",
+        "level": "INFO",
+        "source": "config-server",
+        "message": ". ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085272",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:17.576+08:00 INFO [config-server] Starting ConfigServerApplication v4.0.1 using Java 17 with PID 24596 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-config-server\\target\\spring-petclinic-config-server-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.s.p.config.ConfigServerApplication",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085277",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:17.581+08:00 INFO [config-server] No active profile set, falling back to 1 default profile: \"default\"",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.s.p.config.ConfigServerApplication",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085280",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:18.860+08:00 INFO [config-server] BeanFactory id=6d1c9e9d-ef40-32be-9e63-ab5fef88f9b6",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.cloud.context.scope.GenericScope",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085283",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:19.361+08:00 INFO [config-server] Tomcat initialized with port 8888 (http)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.boot.tomcat.TomcatWebServer",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085287",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:19.378+08:00 INFO [config-server] Starting service [Tomcat]",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.apache.catalina.core.StandardService",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085290",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:19.378+08:00 INFO [config-server] Starting Servlet engine: [Apache Tomcat/11.0.15]",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.apache.catalina.core.StandardEngine",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085294",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:19.428+08:00 INFO [config-server] Root WebApplicationContext: initialization completed in 1759 ms",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "b.w.c.s.WebApplicationContextInitializer",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085297",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:19.595+08:00 INFO [config-server] Adding welcome page: class path resource [static/index.html]",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.b.w.a.WelcomePageHandlerMapping",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085300",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:20.931+08:00 INFO [config-server] Tomcat started on port 8888 (http) with context path '/'",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.boot.tomcat.TomcatWebServer",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085304",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:21.165+08:00 INFO [config-server] Started ConfigServerApplication in 4.716 seconds (process running for 5.866)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.s.p.config.ConfigServerApplication",
+          "thread": "main",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085307",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:21.214+08:00 INFO [config-server] Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.a.c.c.C.[Tomcat].[localhost].[/]",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085310",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:21.214+08:00 INFO [config-server] Initializing Servlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.web.servlet.DispatcherServlet",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085313",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:21.214+08:00 INFO [config-server] Completed initialization in 0 ms",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.web.servlet.DispatcherServlet",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085316",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:26.264+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085319",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:27.464+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-3",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085321",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:31.343+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\discovery-server.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/'",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-6",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085325",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:31.343+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-6",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085327",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:43.912+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\customers-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085331",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:02:43.914+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085334",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.005+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\visits-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-4",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085337",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.005+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-4",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085340",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #1)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085343",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085346",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:16.966+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085349",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:18.461+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\vets-service.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-8",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085353",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:18.461+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-8",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085356",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:33.828+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\api-gateway.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-9",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085359",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:33.828+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-9",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085362",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:50.065+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-3",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085365",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:56.656+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085368",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:00.527+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-1",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085371",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:05.437+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085374",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:09.302+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-8",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085377",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:15.075+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "io-8888-exec-10",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085381",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:19.098+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-9",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085384",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:25.262+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-3",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085388",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:30.259+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-6",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085391",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:34.147+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085394",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:04:38.583+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-4",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085397",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:14.394+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085400",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:21.164+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-8",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085403",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:31.318+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "io-8888-exec-10",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085406",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:38.090+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085430",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:45.219+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-9",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085434",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:52.502+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-3",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085437",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:05:59.650+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-6",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085440",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:08.743+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-1",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085443",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:17.092+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085446",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:24.412+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-4",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085449",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:55.512+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-5",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085452",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:58.640+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-8",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085455",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:01.761+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "io-8888-exec-10",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085458",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:04.768+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-2",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085461",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:08.927+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-9",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085464",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:12.072+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-3",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085467",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:15.609+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-6",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085470",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:19.175+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-1",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085473",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:22.177+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-7",
+          "pid": "24596"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.085477",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:07:26.034+08:00 INFO [config-server] Adding property source: Config resource 'file [C:\\Users\\Qin\\AppData\\Local\\Temp\\config-repo-1312979746044750466\\application.yml]' via location 'file:/C:/Users/Qin/AppData/Local/Temp/config-repo-1312979746044750466/' (document #0)",
+        "metadata": {
+          "service": "config-server",
+          "source_file": "config-server.log",
+          "logger": "o.s.c.c.s.e.NativeEnvironmentRepository",
+          "thread": "nio-8888-exec-4",
+          "pid": "24596"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-05-03T00:07:30.085224",
+  "source_files": [
+    "config-server.log"
+  ]
+}

@@ -1,0 +1,6 @@
+scenario_code,scenario,group_id,total_requests,ok_count,fail_count,memory_entries,latency_mean_ms,latency_max_ms
+D01,D01_normal_crud,D01-bba090,120,120,0,10,171.37,3459.74
+D02,D02_not_found,D02-dd7709,120,50,70,10,14.31,92.15
+D03,D03_dependency_failure,D03-5ad517,100,80,20,10,627.06,4504.81
+D04,D04_write_operations,D04-330a89,110,70,40,10,15.37,122.19
+D05,D05_observability,D05-071469,120,120,0,10,130.41,2302.06

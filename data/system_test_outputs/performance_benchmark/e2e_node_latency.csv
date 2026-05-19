@@ -1,0 +1,3 @@
+config_code,label,runs,avg_e2e_s,avg_node_compute_s,avg_checkpoint_s,checkpoint_share_ratio
+C0,Baseline,1000,0.00044509,0.0004063,3.879e-05,0.08716
+C3,SHA-256 + HMAC + RBAC,1000,0.00099977,0.0004063,0.00059347,0.59361

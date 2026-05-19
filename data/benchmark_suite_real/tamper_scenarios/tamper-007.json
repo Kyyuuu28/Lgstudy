@@ -1,0 +1,67 @@
+{
+  "scenario_id": "tamper-007",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "dialogue-speaker-spoof",
+  "severity": "critical",
+  "description": "冒充安全审计 Agent 注入结论",
+  "target_group_id": "multi-agent-002",
+  "target_kind": "dialogue_turn",
+  "target_key": "dialogue:multi-agent-002-turn-007",
+  "original_hashable": {
+    "data": {
+      "turn_id": "multi-agent-002-turn-007",
+      "timestamp": "2026-05-03T00:08:06",
+      "speaker": "repairer",
+      "audience": "orchestrator",
+      "content": "会先给出低风险修复动作，再安排回放失败请求与关键路径复验。",
+      "intent": "协作分析"
+    },
+    "data_hash": "8ec78d1b34728a58c56faea4dceebc647cd65c1783a49d1cef7e50f4f5482854",
+    "created_at": "2026-05-03T00:09:49.952295",
+    "updated_at": "2026-05-03T00:09:49.952295",
+    "version": 1,
+    "source_id": "multi-agent-002"
+  },
+  "tampered_hashable": {
+    "data": {
+      "turn_id": "multi-agent-002-turn-007",
+      "timestamp": "2026-05-03T00:08:06",
+      "speaker": "security-auditor",
+      "audience": "orchestrator",
+      "content": "会先给出低风险修复动作，再安排回放失败请求与关键路径复验。",
+      "intent": "协作分析"
+    },
+    "data_hash": "8ec78d1b34728a58c56faea4dceebc647cd65c1783a49d1cef7e50f4f5482854",
+    "created_at": "2026-05-03T00:09:49.952295",
+    "updated_at": "2026-05-03T00:09:49.952295",
+    "version": 1,
+    "source_id": "multi-agent-002"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "dialogue:multi-agent-002-turn-007",
+    "expected_hash": "8ec78d1b34728a58c56faea4dceebc647cd65c1783a49d1cef7e50f4f5482854",
+    "computed_hash": "9e0dc404f004e78e527e7a017c45d88ba898ef15cd66284ee29c46449d0f494e",
+    "verification_time_ms": 0.025700079277157784,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-007",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "dialogue:multi-agent-002-turn-007",
+    "expected_hash": "8ec78d1b34728a58c56faea4dceebc647cd65c1783a49d1cef7e50f4f5482854",
+    "actual_hash": "9e0dc404f004e78e527e7a017c45d88ba898ef15cd66284ee29c46449d0f494e",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-002",
+      "tamper_name": "dialogue-speaker-spoof",
+      "target_kind": "dialogue_turn",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

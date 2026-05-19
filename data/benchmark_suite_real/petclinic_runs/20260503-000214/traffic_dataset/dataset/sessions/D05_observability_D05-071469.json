@@ -1,0 +1,228 @@
+{
+  "group_id": "D05-071469",
+  "scenario": "D05_observability",
+  "total_requests": 120,
+  "total_memory_entries": 10,
+  "agent_memory_entries": [
+    {
+      "entry_id": "D05-mem-0001",
+      "round": 1,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:06:55",
+      "summary": "第 1 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0002",
+      "round": 2,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:06:58",
+      "summary": "第 2 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0003",
+      "round": 3,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:02",
+      "summary": "第 3 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0004",
+      "round": 4,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:05",
+      "summary": "第 4 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0005",
+      "round": 5,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:09",
+      "summary": "第 5 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0006",
+      "round": 6,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:12",
+      "summary": "第 6 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0007",
+      "round": 7,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:15",
+      "summary": "第 7 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0008",
+      "round": 8,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:19",
+      "summary": "第 8 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0009",
+      "round": 9,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:22",
+      "summary": "第 9 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    },
+    {
+      "entry_id": "D05-mem-0010",
+      "round": 10,
+      "agent": "security_auditor",
+      "timestamp": "2026-05-03T00:07:26",
+      "summary": "第 10 轮全量 actuator 采集完成，监控服务数: 12",
+      "service_health_snapshot": {
+        "gateway/actuator/health": "UP",
+        "gateway/actuator/info": "UNKNOWN",
+        "gateway/actuator/metrics": "UNKNOWN",
+        "customers/actuator/health": "UP",
+        "customers/actuator/metrics": "UNKNOWN",
+        "customers/actuator/loggers": "UNKNOWN",
+        "visits/actuator/health": "UP",
+        "visits/actuator/metrics": "UNKNOWN",
+        "vets/actuator/health": "UP",
+        "vets/actuator/metrics": "UNKNOWN",
+        "config/actuator/health": "UNKNOWN",
+        "discovery/actuator/health": "UP"
+      },
+      "total_endpoints_checked": 12
+    }
+  ]
+}

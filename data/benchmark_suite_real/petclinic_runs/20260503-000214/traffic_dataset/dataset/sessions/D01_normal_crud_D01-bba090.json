@@ -1,0 +1,158 @@
+{
+  "group_id": "D01-bba090",
+  "scenario": "D01_normal_crud",
+  "total_requests": 120,
+  "total_memory_entries": 10,
+  "agent_memory_entries": [
+    {
+      "entry_id": "D01-mem-0001",
+      "round": 1,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:03:57",
+      "summary": "第 1 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 2,
+      "last_pet_id": 2
+    },
+    {
+      "entry_id": "D01-mem-0002",
+      "round": 2,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:01",
+      "summary": "第 2 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 3,
+      "last_pet_id": 3
+    },
+    {
+      "entry_id": "D01-mem-0003",
+      "round": 3,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:06",
+      "summary": "第 3 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 4,
+      "last_pet_id": 4
+    },
+    {
+      "entry_id": "D01-mem-0004",
+      "round": 4,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:10",
+      "summary": "第 4 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 5,
+      "last_pet_id": 5
+    },
+    {
+      "entry_id": "D01-mem-0005",
+      "round": 5,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:16",
+      "summary": "第 5 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 6,
+      "last_pet_id": 6
+    },
+    {
+      "entry_id": "D01-mem-0006",
+      "round": 6,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:20",
+      "summary": "第 6 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 7,
+      "last_pet_id": 7
+    },
+    {
+      "entry_id": "D01-mem-0007",
+      "round": 7,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:26",
+      "summary": "第 7 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 8,
+      "last_pet_id": 8
+    },
+    {
+      "entry_id": "D01-mem-0008",
+      "round": 8,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:31",
+      "summary": "第 8 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 9,
+      "last_pet_id": 9
+    },
+    {
+      "entry_id": "D01-mem-0009",
+      "round": 9,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:35",
+      "summary": "第 9 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 10,
+      "last_pet_id": 10
+    },
+    {
+      "entry_id": "D01-mem-0010",
+      "round": 10,
+      "agent": "log_collector",
+      "timestamp": "2026-05-03T00:04:39",
+      "summary": "第 10 轮正常业务流量采集完成，采集请求数: 12",
+      "health_status": {
+        "gateway": "UP",
+        "customers": "UP",
+        "visits": "UP",
+        "vets": "UP"
+      },
+      "last_owner_id": 1,
+      "last_pet_id": 11
+    }
+  ]
+}

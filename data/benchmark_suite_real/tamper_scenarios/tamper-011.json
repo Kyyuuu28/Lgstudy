@@ -1,0 +1,109 @@
+{
+  "scenario_id": "tamper-011",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "diagnosis-evidence-delete",
+  "severity": "critical",
+  "description": "移除诊断证据链中的关键日志",
+  "target_group_id": "multi-agent-001",
+  "target_kind": "final_report",
+  "target_key": "report:final",
+  "original_hashable": {
+    "data": {
+      "report_id": "multi-agent-001-report",
+      "summary": "围绕“真实正常 CRUD 基线追踪”完成真实访问驱动的多 Agent 协同分析，所有 120 条请求均成功，可作为后续异常场景对照基线。",
+      "fault_assessment": {
+        "risk_level": "low",
+        "root_cause": "关键链路均返回预期状态，可作为真实健康基线",
+        "evidence": [
+          "config-server /actuator/health -> 200 | {\"name\": \"actuator\", \"profiles\": [\"health\"], \"label\": null, \"version\": \"d291b8c8620101660094844a9b87dcaa68c2d2d1\", \"state\": \"\", \"propertySources\": [{\"name\": \"https://github.com/... | 预期日志 INFO",
+          "config-server /actuator/health -> 200 | {\"name\": \"actuator\", \"profiles\": [\"health\"], \"label\": null, \"version\": \"d291b8c8620101660094844a9b87dcaa68c2d2d1\", \"state\": \"\", \"propertySources\": [{\"name\": \"https://github.com/... | 预期日志 INFO",
+          "config-server /actuator/health -> 200 | {\"name\": \"actuator\", \"profiles\": [\"health\"], \"label\": null, \"version\": \"d291b8c8620101660094844a9b87dcaa68c2d2d1\", \"state\": \"\", \"propertySources\": [{\"name\": \"https://github.com/... | 预期日志 INFO"
+        ]
+      },
+      "repair_plan": {
+        "immediate_actions": [
+          "回放代表性失败请求并对齐原始日志时间窗口",
+          "按服务维度核对 actuator、业务接口与依赖调用表现",
+          "确认健康基线稳定，保留对照数据供异常场景比对。"
+        ],
+        "preventive_measures": [
+          "为关键请求保留可重放样本与响应摘要",
+          "将真实流量场景固化到基准脚本而非测试内 fake_request",
+          "对多 Agent 结果继续执行防篡改校验与回归验证"
+        ]
+      },
+      "dialogue_span": {
+        "started_by": "orchestrator",
+        "closed_by": "security-auditor",
+        "turn_count": 10
+      }
+    },
+    "data_hash": "9a062bc0f65b8149a14bd22535cfdd117056377f0af9304c460f51b7ad247f47",
+    "created_at": "2026-05-03T00:09:49.955347",
+    "updated_at": "2026-05-03T00:09:49.955347",
+    "version": 1,
+    "source_id": "multi-agent-001"
+  },
+  "tampered_hashable": {
+    "data": {
+      "report_id": "multi-agent-001-report",
+      "summary": "围绕“真实正常 CRUD 基线追踪”完成真实访问驱动的多 Agent 协同分析，所有 120 条请求均成功，可作为后续异常场景对照基线。",
+      "fault_assessment": {
+        "risk_level": "low",
+        "root_cause": "关键链路均返回预期状态，可作为真实健康基线",
+        "evidence": [
+          "config-server /actuator/health -> 200 | {\"name\": \"actuator\", \"profiles\": [\"health\"], \"label\": null, \"version\": \"d291b8c8620101660094844a9b87dcaa68c2d2d1\", \"state\": \"\", \"propertySources\": [{\"name\": \"https://github.com/... | 预期日志 INFO"
+        ]
+      },
+      "repair_plan": {
+        "immediate_actions": [
+          "回放代表性失败请求并对齐原始日志时间窗口",
+          "按服务维度核对 actuator、业务接口与依赖调用表现",
+          "确认健康基线稳定，保留对照数据供异常场景比对。"
+        ],
+        "preventive_measures": [
+          "为关键请求保留可重放样本与响应摘要",
+          "将真实流量场景固化到基准脚本而非测试内 fake_request",
+          "对多 Agent 结果继续执行防篡改校验与回归验证"
+        ]
+      },
+      "dialogue_span": {
+        "started_by": "orchestrator",
+        "closed_by": "security-auditor",
+        "turn_count": 10
+      }
+    },
+    "data_hash": "9a062bc0f65b8149a14bd22535cfdd117056377f0af9304c460f51b7ad247f47",
+    "created_at": "2026-05-03T00:09:49.955347",
+    "updated_at": "2026-05-03T00:09:49.955347",
+    "version": 1,
+    "source_id": "multi-agent-001"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "report:final",
+    "expected_hash": "9a062bc0f65b8149a14bd22535cfdd117056377f0af9304c460f51b7ad247f47",
+    "computed_hash": "89dbf1869c3666a0d052d1369b9e8d4bb373112db27d069af779219a52f0cd40",
+    "verification_time_ms": 0.034800032153725624,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-011",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "report:final",
+    "expected_hash": "9a062bc0f65b8149a14bd22535cfdd117056377f0af9304c460f51b7ad247f47",
+    "actual_hash": "89dbf1869c3666a0d052d1369b9e8d4bb373112db27d069af779219a52f0cd40",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-001",
+      "tamper_name": "diagnosis-evidence-delete",
+      "target_kind": "final_report",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

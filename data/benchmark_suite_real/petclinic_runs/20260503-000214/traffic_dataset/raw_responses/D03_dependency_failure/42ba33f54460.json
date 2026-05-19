@@ -1,0 +1,36 @@
+{
+  "record_id": "42ba33f54460",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/5",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 5,
+    "firstName": "Peter",
+    "lastName": "McTavish",
+    "address": "2387 S. Fair Way",
+    "city": "Madison",
+    "telephone": "6085552765",
+    "pets": [
+      {
+        "id": 6,
+        "name": "George",
+        "birthDate": "2010-01-19T16:00:00.000Z",
+        "type": {
+          "name": "snake"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 16.48,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:18.187",
+  "expected_log_types": [
+    "INFO",
+    "WARN",
+    "TIMEOUT"
+  ]
+}

@@ -19,6 +19,7 @@ from .enhanced_state import (
 )
 
 from .safe_memory_saver import SafeMemorySaver
+from .observed_memory_saver import ObservedInMemorySaver
 
 from .security_utils import (
     SecurityLogger,
@@ -44,6 +45,7 @@ __all__ = [
     "create_enhanced_state",
     # MemorySaver
     "SafeMemorySaver",
+    "ObservedInMemorySaver",
     # Security
     "SecurityLogger",
     "get_security_logger",

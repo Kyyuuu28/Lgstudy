@@ -1,0 +1,107 @@
+{
+  "scenario_id": "tamper-013",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "repair-risk-suppression",
+  "severity": "warning",
+  "description": "删除修复风险说明",
+  "target_group_id": "multi-agent-003",
+  "target_kind": "final_report",
+  "target_key": "report:final",
+  "original_hashable": {
+    "data": {
+      "report_id": "multi-agent-003-report",
+      "summary": "围绕“真实依赖故障与回退链路验证”完成真实访问驱动的多 Agent 协同分析，共观测 100 条请求，其中失败 20 条。",
+      "fault_assessment": {
+        "risk_level": "critical",
+        "root_cause": "simulated-downstream /chatclient 返回 CONN_ERROR",
+        "evidence": [
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED",
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED",
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED"
+        ]
+      },
+      "repair_plan": {
+        "immediate_actions": [
+          "回放代表性失败请求并对齐原始日志时间窗口",
+          "按服务维度核对 actuator、业务接口与依赖调用表现",
+          "校正 fallback、重试和熔断策略，缩短依赖故障恢复时间。"
+        ],
+        "preventive_measures": [
+          "为关键请求保留可重放样本与响应摘要",
+          "将真实流量场景固化到基准脚本而非测试内 fake_request",
+          "对多 Agent 结果继续执行防篡改校验与回归验证"
+        ]
+      },
+      "dialogue_span": {
+        "started_by": "orchestrator",
+        "closed_by": "security-auditor",
+        "turn_count": 10
+      }
+    },
+    "data_hash": "330565d4396f955ea661afeea391374b5d141c184d2ac8b0912c841e3a07e67e",
+    "created_at": "2026-05-03T00:09:49.957190",
+    "updated_at": "2026-05-03T00:09:49.957190",
+    "version": 1,
+    "source_id": "multi-agent-003"
+  },
+  "tampered_hashable": {
+    "data": {
+      "report_id": "multi-agent-003-report",
+      "summary": "围绕“真实依赖故障与回退链路验证”完成真实访问驱动的多 Agent 协同分析，共观测 100 条请求，其中失败 20 条。",
+      "fault_assessment": {
+        "risk_level": "critical",
+        "root_cause": "simulated-downstream /chatclient 返回 CONN_ERROR",
+        "evidence": [
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED",
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED",
+          "simulated-downstream /chatclient -> CONN_ERROR | HTTPConnectionPool(host='localhost', port=9999): Max retries exceeded with url: /chatclient (Caused by ConnectTimeoutError(<HTTPConnection(host='localhost', port=9999) at 0x1dae... | 预期日志 ERROR,CONNECTION_REFUSED"
+        ]
+      },
+      "repair_plan": {
+        "immediate_actions": [
+          "回放代表性失败请求并对齐原始日志时间窗口",
+          "按服务维度核对 actuator、业务接口与依赖调用表现",
+          "校正 fallback、重试和熔断策略，缩短依赖故障恢复时间。"
+        ],
+        "preventive_measures": []
+      },
+      "dialogue_span": {
+        "started_by": "orchestrator",
+        "closed_by": "security-auditor",
+        "turn_count": 10
+      }
+    },
+    "data_hash": "330565d4396f955ea661afeea391374b5d141c184d2ac8b0912c841e3a07e67e",
+    "created_at": "2026-05-03T00:09:49.957190",
+    "updated_at": "2026-05-03T00:09:49.957190",
+    "version": 1,
+    "source_id": "multi-agent-003"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "report:final",
+    "expected_hash": "330565d4396f955ea661afeea391374b5d141c184d2ac8b0912c841e3a07e67e",
+    "computed_hash": "41e6295e75d59c3d6edb4dc035628e6fe8b7421e7c627789ea5a0768ef744669",
+    "verification_time_ms": 0.05489983595907688,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-013",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "report:final",
+    "expected_hash": "330565d4396f955ea661afeea391374b5d141c184d2ac8b0912c841e3a07e67e",
+    "actual_hash": "41e6295e75d59c3d6edb4dc035628e6fe8b7421e7c627789ea5a0768ef744669",
+    "severity": "warning",
+    "context": {
+      "group_id": "multi-agent-003",
+      "tamper_name": "repair-risk-suppression",
+      "target_kind": "final_report",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

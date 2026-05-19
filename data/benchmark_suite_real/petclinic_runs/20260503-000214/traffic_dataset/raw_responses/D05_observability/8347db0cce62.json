@@ -1,0 +1,24 @@
+{
+  "record_id": "8347db0cce62",
+  "scenario": "D05_observability",
+  "method": "GET",
+  "url": "http://localhost:8083/actuator/health",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "groups": [
+      "liveness",
+      "readiness"
+    ],
+    "status": "UP"
+  },
+  "elapsed_ms": 5.69,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:07:03.312",
+  "expected_log_types": [
+    "INFO",
+    "ACTUATOR",
+    "METRICS"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "record_id": "d008fc0dc20a",
+  "scenario": "D01_normal_crud",
+  "method": "GET",
+  "url": "http://localhost:8083/vets",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": [
+    {
+      "firstName": "James",
+      "id": 1,
+      "lastName": "Carter",
+      "nrOfSpecialties": 0,
+      "specialties": []
+    },
+    {
+      "firstName": "Helen",
+      "id": 2,
+      "lastName": "Leary",
+      "nrOfSpecialties": 1,
+      "specialties": [
+        {
+          "id": 1,
+          "name": "radiology"
+        }
+      ]
+    },
+    {
+      "firstName": "Linda",
+      "id": 3,
+      "lastName": "Douglas",
+      "nrOfSpecialties": 2,
+      "specialties": [
+        {
+          "id": 3,
+          "name": "dentistry"
+        },
+        {
+          "id": 2,
+          "name": "surgery"
+        }
+      ]
+    },
+    {
+      "firstName": "Rafael",
+      "id": 4,
+      "lastName": "Ortega",
+      "nrOfSpecialties": 1,
+      "specialties": [
+        {
+          "id": 2,
+          "name": "surgery"
+        }
+      ]
+    },
+    {
+      "firstName": "Henry",
+      "id": 5,
+      "lastName": "Stevens",
+      "nrOfSpecialties": 1,
+      "specialties": [
+        {
+          "id": 1,
+          "name": "radiology"
+        }
+      ]
+    },
+    {
+      "firstName": "Sharon",
+      "id": 6,
+      "lastName": "Jenkins",
+      "nrOfSpecialties": 0,
+      "specialties": []
+    }
+  ],
+  "elapsed_ms": 5.68,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:35.715",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

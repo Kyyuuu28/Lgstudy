@@ -15,23 +15,26 @@ import copy
 import hashlib
 import json
 import logging
+import time
 import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import BaseModel, Field
 
+from config import GRAFANA_BASE_URL, GRAFANA_OVERVIEW_DASHBOARD_PATH
 from src.app import file_store
 from src.app.agents.diagnosis import _assess_health, _match_faults
 from src.app.agents.log_collector import _build_summary, _parse_raw_logs
 from src.app.agents.repair import _generate_suggestions
 from src.app.models import WorkflowSession, WorkflowStatus
 from src.app.models import DiagnosisResult
+from src.monitoring import record_http_request, record_tamper_detection, render_metrics
 from src.app.workflow import (
     run_diagnosis, get_workflow_state, get_memory_saver,
     run_original_diagnosis, get_original_memory,
@@ -74,6 +77,27 @@ async def disable_frontend_cache(request: Request, call_next):
         response.headers["Expires"] = "0"
     return response
 
+
+@app.middleware("http")
+async def collect_prometheus_metrics(request: Request, call_next):
+    started_at = time.perf_counter()
+    status_code = 500
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
+    finally:
+        route = request.scope.get("route")
+        path_label = getattr(route, "path", request.url.path)
+        secure_mode = getattr(request.state, "metrics_secure_mode", "unknown")
+        record_http_request(
+            path=path_label,
+            method=request.method,
+            status_code=status_code,
+            secure_mode=secure_mode,
+            duration_seconds=time.perf_counter() - started_at,
+        )
+
 # 静态文件
 STATIC_DIR = Path(__file__).parent / "static"
 if STATIC_DIR.exists():
@@ -88,6 +112,7 @@ class DiagnoseRequest(BaseModel):
     """诊断请求"""
     raw_logs: str = Field(..., min_length=1, description="原始日志文本")
     session_id: Optional[str] = Field(None, description="会话ID，不提供则自动生成")
+    secure_mode: bool = Field(True, description="是否启用防篡改安全模式")
 
 
 class DiagnoseResponse(BaseModel):
@@ -204,9 +229,30 @@ async def index():
     return HTMLResponse(content="<h1>前端文件未找到</h1><p>请创建 src/app/static/index.html</p>")
 
 
+@app.get("/metrics")
+async def metrics_endpoint():
+    """Prometheus 指标暴露端点。"""
+    return render_metrics()
+
+
+@app.get("/api/monitoring/link")
+async def monitoring_link():
+    """返回 Grafana 系统总览看板链接。"""
+    grafana_url = f"{GRAFANA_BASE_URL.rstrip('/')}{GRAFANA_OVERVIEW_DASHBOARD_PATH}"
+    return {"grafana_url": grafana_url}
+
+
+@app.get("/api/monitoring/redirect")
+async def monitoring_redirect():
+    """跳转到 Grafana 系统总览看板。"""
+    grafana_url = f"{GRAFANA_BASE_URL.rstrip('/')}{GRAFANA_OVERVIEW_DASHBOARD_PATH}"
+    return RedirectResponse(url=grafana_url)
+
+
 @app.post("/api/diagnose", response_model=DiagnoseResponse)
-async def diagnose(req: DiagnoseRequest):
+async def diagnose(req: DiagnoseRequest, request: Request):
     """提交日志进行诊断"""
+    request.state.metrics_secure_mode = req.secure_mode
     session_id = req.session_id or str(uuid.uuid4())[:8]
 
     # 保存初始会话状态
@@ -218,7 +264,7 @@ async def diagnose(req: DiagnoseRequest):
 
     try:
         # 执行工作流
-        final_state = run_diagnosis(req.raw_logs, session_id)
+        final_state = run_diagnosis(req.raw_logs, session_id) if req.secure_mode else run_original_diagnosis(req.raw_logs, session_id)
 
         # 提取消息内容
         messages = []
@@ -346,6 +392,7 @@ async def get_memory_snapshot(session_id: str):
 @app.post("/api/simulate-tamper/{session_id}")
 async def simulate_tamper(session_id: str):
     """模拟篡改攻击：修改 Memory 中的数据并返回验证结果"""
+    tamper_started_at = time.perf_counter()
     from src.tamper_proof import TamperProofEngine
 
     memory = get_memory_saver()
@@ -375,6 +422,7 @@ async def simulate_tamper(session_id: str):
 
     # 比对
     is_tampered = (tampered_hash != stored_hash)
+    record_tamper_detection("memory_payload_rewrite", True, is_tampered, time.perf_counter() - tamper_started_at)
 
     return {
         "original_hash": stored_hash,
@@ -388,6 +436,7 @@ async def simulate_tamper(session_id: str):
 @app.get("/api/verify-memory/{session_id}")
 async def verify_memory(session_id: str):
     """重新读取 Memory 并验证完整性"""
+    verify_started_at = time.perf_counter()
     from src.tamper_proof import TamperProofEngine
 
     memory = get_memory_saver()
@@ -404,6 +453,7 @@ async def verify_memory(session_id: str):
     computed_hash = engine.compute_hash(hashable)
 
     is_valid = (computed_hash == stored_hash)
+    record_tamper_detection("reload_checkpoint_verification", True, not is_valid, time.perf_counter() - verify_started_at)
 
     shared_state = {
         "log": channel_values.get("raw_logs", ""),
@@ -714,8 +764,9 @@ def _persist_tampered_checkpoint(memory: Any, checkpoint_tuple: Any, channel_val
 
 
 @app.post("/api/run_both_systems")
-async def run_both_systems(req: DiagnoseRequest):
+async def run_both_systems(req: DiagnoseRequest, request: Request):
     """同时运行原始版本和安全版本，返回对比结果"""
+    request.state.metrics_secure_mode = "compare"
     import uuid as _uuid
     session_id = req.session_id or str(_uuid.uuid4())[:8]
 
@@ -785,6 +836,7 @@ async def run_both_systems(req: DiagnoseRequest):
 @app.post("/api/tamper_both_systems")
 async def tamper_both_systems(req: dict):
     """模拟同时篡改两个系统的 Memory 数据"""
+    tamper_started_at = time.perf_counter()
     original_sid = req.get("original_session_id")
     secure_sid = req.get("secure_session_id")
     if not original_sid or not secure_sid:
@@ -838,6 +890,7 @@ async def tamper_both_systems(req: dict):
                 "attack_type": "数据篡改（Data Tampering）— 修改日志输入与后续共享状态",
             },
         }
+        record_tamper_detection("memory_payload_rewrite", False, False, time.perf_counter() - tamper_started_at)
     else:
         results["original"] = {"tampered": False, "detection": "会话不存在"}
 
@@ -905,6 +958,7 @@ async def tamper_both_systems(req: dict):
                 "attack_type": "数据篡改（Data Tampering）— 修改日志输入与后续共享状态",
             },
         }
+        record_tamper_detection("memory_payload_rewrite", True, is_detected, time.perf_counter() - tamper_started_at)
     else:
         results["secure"] = {"tampered": False, "detection": "会话不存在"}
 
@@ -919,6 +973,7 @@ async def tamper_both_systems(req: dict):
 @app.get("/api/reload_both")
 async def reload_both(original_session_id: str, secure_session_id: str):
     """重新读取两个系统的 Memory，展示篡改后差异"""
+    reload_started_at = time.perf_counter()
     from src.tamper_proof import TamperProofEngine
 
     result = {}
@@ -939,6 +994,7 @@ async def reload_both(original_session_id: str, secure_session_id: str):
             "repair_suggestion": orig_cv.get("repair_suggestion", {}),
             "workflow_notice": "原始 LangGraph 已经接受了被篡改后的 Memory，重新读取不会恢复，只会继续展示当前被污染的判断结果。",
         }
+        record_tamper_detection("reload_checkpoint_verification", False, False, time.perf_counter() - reload_started_at)
     else:
         result["original"] = {"shared_state": {}, "verification": "会话不存在", "is_valid": None}
 
@@ -1029,6 +1085,7 @@ async def reload_both(original_session_id: str, secure_session_id: str):
             "workflow_notice": secure_workflow_result.get("workflow_notice", ""),
             "workflow_result": secure_workflow_result,
         }
+        record_tamper_detection("reload_checkpoint_verification", True, not is_valid, time.perf_counter() - reload_started_at)
     else:
         result["secure"] = {"shared_state": {}, "verification": "会话不存在", "is_valid": None}
 

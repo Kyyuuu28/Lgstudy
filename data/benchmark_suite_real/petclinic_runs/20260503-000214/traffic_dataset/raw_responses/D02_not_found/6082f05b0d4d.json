@@ -1,0 +1,23 @@
+{
+  "record_id": "6082f05b0d4d",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8081/owners/not-a-number",
+  "request_body": null,
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:04:43.824Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners/not-a-number"
+  },
+  "elapsed_ms": 4.57,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:43.821",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "VALIDATION"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "record_id": "4dd9e75ef4f4",
+  "scenario": "D02_not_found",
+  "method": "GET",
+  "url": "http://localhost:8081/owners/1/pets/9007",
+  "request_body": null,
+  "status_code": 404,
+  "response_body": {
+    "timestamp": "2026-05-02T16:04:56.497Z",
+    "status": 404,
+    "error": "Not Found",
+    "path": "/owners/1/pets/9007"
+  },
+  "elapsed_ms": 6.22,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:56.493",
+  "expected_log_types": [
+    "WARN",
+    "404"
+  ]
+}

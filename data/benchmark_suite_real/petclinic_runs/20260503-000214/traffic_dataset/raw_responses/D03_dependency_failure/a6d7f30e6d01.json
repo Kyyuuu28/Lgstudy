@@ -1,0 +1,36 @@
+{
+  "record_id": "a6d7f30e6d01",
+  "scenario": "D03_dependency_failure",
+  "method": "GET",
+  "url": "http://localhost:8080/api/gateway/owners/1",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "id": 1,
+    "firstName": "George",
+    "lastName": "Franklin",
+    "address": "110 W. Liberty St.",
+    "city": "Madison",
+    "telephone": "6085551023",
+    "pets": [
+      {
+        "id": 1,
+        "name": "Leo",
+        "birthDate": "2010-09-06T16:00:00.000Z",
+        "type": {
+          "name": "cat"
+        },
+        "visits": []
+      }
+    ]
+  },
+  "elapsed_ms": 28.97,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:05:38.619",
+  "expected_log_types": [
+    "WARN",
+    "CIRCUIT_BREAKER",
+    "FALLBACK"
+  ]
+}

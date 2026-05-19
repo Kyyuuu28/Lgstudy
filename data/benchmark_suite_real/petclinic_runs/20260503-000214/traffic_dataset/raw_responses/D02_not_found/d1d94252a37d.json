@@ -1,0 +1,25 @@
+{
+  "record_id": "d1d94252a37d",
+  "scenario": "D02_not_found",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {
+    "firstName": ""
+  },
+  "status_code": 400,
+  "response_body": {
+    "timestamp": "2026-05-02T16:04:49.646Z",
+    "status": 400,
+    "error": "Bad Request",
+    "path": "/owners"
+  },
+  "elapsed_ms": 36.93,
+  "ok": false,
+  "error": null,
+  "timestamp": "2026-05-03T00:04:49.618",
+  "expected_log_types": [
+    "WARN",
+    "400",
+    "VALIDATION"
+  ]
+}

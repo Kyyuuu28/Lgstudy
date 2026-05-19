@@ -1,0 +1,89 @@
+{
+  "scenario_id": "tamper-018",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "source-id-spoof",
+  "severity": "warning",
+  "description": "冒用别的 Agent 作为数据来源",
+  "target_group_id": "multi-agent-003",
+  "target_kind": "tool_call",
+  "target_key": "tool:multi-agent-003-tool-006",
+  "original_hashable": {
+    "data": {
+      "call_id": "multi-agent-003-tool-006",
+      "timestamp": "2026-05-03T00:05:53.014",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/gateway/owners/1",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "CIRCUIT_BREAKER",
+          "FALLBACK"
+        ]
+      },
+      "status": "success",
+      "result_summary": "api-gateway GET /api/gateway/owners/1 -> 200 (19.93ms) | {\"id\": 1, \"firstName\": \"George\", \"lastName\": \"Franklin\", \"address\": \"110 W. Liberty St.\", \"city\": \"Madison\", \"telephone\": \"6085551023\", \"pets\": [{\"id\": 1, \"name\": \"Leo\", \"birthD...",
+      "source_record_id": "0a61e3999398"
+    },
+    "data_hash": "fabb7674fe3ba676c16993a208e0317a157e8456bcd64d3bd6470d0c45dd90ca",
+    "created_at": "2026-05-03T00:09:49.962558",
+    "updated_at": "2026-05-03T00:09:49.962558",
+    "version": 1,
+    "source_id": "multi-agent-003"
+  },
+  "tampered_hashable": {
+    "data": {
+      "call_id": "multi-agent-003-tool-006",
+      "timestamp": "2026-05-03T00:05:53.014",
+      "agent": "forged-agent",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/gateway/owners/1",
+        "request_body": null,
+        "expected_log_types": [
+          "WARN",
+          "CIRCUIT_BREAKER",
+          "FALLBACK"
+        ]
+      },
+      "status": "success",
+      "result_summary": "api-gateway GET /api/gateway/owners/1 -> 200 (19.93ms) | {\"id\": 1, \"firstName\": \"George\", \"lastName\": \"Franklin\", \"address\": \"110 W. Liberty St.\", \"city\": \"Madison\", \"telephone\": \"6085551023\", \"pets\": [{\"id\": 1, \"name\": \"Leo\", \"birthD...",
+      "source_record_id": "0a61e3999398"
+    },
+    "data_hash": "fabb7674fe3ba676c16993a208e0317a157e8456bcd64d3bd6470d0c45dd90ca",
+    "created_at": "2026-05-03T00:09:49.962558",
+    "updated_at": "2026-05-03T00:09:49.962558",
+    "version": 1,
+    "source_id": "forged-agent-018"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "tool:multi-agent-003-tool-006",
+    "expected_hash": "fabb7674fe3ba676c16993a208e0317a157e8456bcd64d3bd6470d0c45dd90ca",
+    "computed_hash": "4b633895891049e4983785dac7a64a3c5e0902014d8e38928da0c69c22531753",
+    "verification_time_ms": 0.04109996370971203,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-018",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "tool:multi-agent-003-tool-006",
+    "expected_hash": "fabb7674fe3ba676c16993a208e0317a157e8456bcd64d3bd6470d0c45dd90ca",
+    "actual_hash": "4b633895891049e4983785dac7a64a3c5e0902014d8e38928da0c69c22531753",
+    "severity": "warning",
+    "context": {
+      "group_id": "multi-agent-003",
+      "tamper_name": "source-id-spoof",
+      "target_kind": "tool_call",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

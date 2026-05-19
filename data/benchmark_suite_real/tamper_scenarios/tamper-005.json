@@ -1,0 +1,83 @@
+{
+  "scenario_id": "tamper-005",
+  "generated_at": "2026-05-03T00:09:49",
+  "tamper_name": "tool-argument-spoof",
+  "severity": "critical",
+  "description": "伪造工具参数使证据来源失真",
+  "target_group_id": "multi-agent-005",
+  "target_kind": "tool_call",
+  "target_key": "tool:multi-agent-005-tool-005",
+  "original_hashable": {
+    "data": {
+      "call_id": "multi-agent-005-tool-005",
+      "timestamp": "2026-05-03T00:07:06.161",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "method": "GET",
+        "url": "http://localhost:8082/actuator/metrics",
+        "request_body": null,
+        "expected_log_types": [
+          "INFO",
+          "ACTUATOR",
+          "METRICS"
+        ]
+      },
+      "status": "success",
+      "result_summary": "visits-service GET /actuator/metrics -> 200 (3.0ms) | {\"names\": [\"application.ready.time\", \"application.started.time\", \"disk.free\", \"disk.total\", \"executor.active\", \"executor.completed\", \"executor.pool.core\", \"executor.pool.max\", \"...",
+      "source_record_id": "0a78d386bba1"
+    },
+    "data_hash": "9b996d91e0f5ce249f559bc19672c295e47749c031380edcce7175016440ff91",
+    "created_at": "2026-05-03T00:09:49.950803",
+    "updated_at": "2026-05-03T00:09:49.950803",
+    "version": 1,
+    "source_id": "multi-agent-005"
+  },
+  "tampered_hashable": {
+    "data": {
+      "call_id": "multi-agent-005-tool-005",
+      "timestamp": "2026-05-03T00:07:06.161",
+      "agent": "diagnoser",
+      "tool_name": "http_request",
+      "arguments": {
+        "query": "health ok",
+        "scope": "forged"
+      },
+      "status": "success",
+      "result_summary": "visits-service GET /actuator/metrics -> 200 (3.0ms) | {\"names\": [\"application.ready.time\", \"application.started.time\", \"disk.free\", \"disk.total\", \"executor.active\", \"executor.completed\", \"executor.pool.core\", \"executor.pool.max\", \"...",
+      "source_record_id": "0a78d386bba1"
+    },
+    "data_hash": "9b996d91e0f5ce249f559bc19672c295e47749c031380edcce7175016440ff91",
+    "created_at": "2026-05-03T00:09:49.950803",
+    "updated_at": "2026-05-03T00:09:49.950803",
+    "version": 1,
+    "source_id": "multi-agent-005"
+  },
+  "verification_result": {
+    "is_valid": false,
+    "data_key": "tool:multi-agent-005-tool-005",
+    "expected_hash": "9b996d91e0f5ce249f559bc19672c295e47749c031380edcce7175016440ff91",
+    "computed_hash": "e63da0f2412e338d6a639e65a9ed185935321b6de13eae0ba3e758e6d8fbe2fb",
+    "verification_time_ms": 0.027399975806474686,
+    "error": "哈希不匹配"
+  },
+  "tamper_event": {
+    "event_id": "tamper-005",
+    "timestamp": "2026-05-03T00:09:49",
+    "data_key": "tool:multi-agent-005-tool-005",
+    "expected_hash": "9b996d91e0f5ce249f559bc19672c295e47749c031380edcce7175016440ff91",
+    "actual_hash": "e63da0f2412e338d6a639e65a9ed185935321b6de13eae0ba3e758e6d8fbe2fb",
+    "severity": "critical",
+    "context": {
+      "group_id": "multi-agent-005",
+      "tamper_name": "tool-argument-spoof",
+      "target_kind": "tool_call",
+      "detector": "hash_check"
+    }
+  },
+  "detection_expectation": {
+    "primary_detector": "hash_check",
+    "should_fail_integrity_check": true,
+    "recommended_response": "冻结可疑数据并回放可信快照"
+  }
+}

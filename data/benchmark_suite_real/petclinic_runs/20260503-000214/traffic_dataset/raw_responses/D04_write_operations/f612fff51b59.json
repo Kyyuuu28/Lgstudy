@@ -1,0 +1,32 @@
+{
+  "record_id": "f612fff51b59",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8081/owners",
+  "request_body": {
+    "firstName": "TestOwner002",
+    "lastName": "Dataset002",
+    "address": "20 Test Street",
+    "city": "TestCity",
+    "telephone": "5550000002"
+  },
+  "status_code": 201,
+  "response_body": {
+    "address": "20 Test Street",
+    "city": "TestCity",
+    "firstName": "TestOwner002",
+    "id": 14,
+    "lastName": "Dataset002",
+    "pets": [],
+    "telephone": "5550000002"
+  },
+  "elapsed_ms": 5.51,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:27.774",
+  "expected_log_types": [
+    "INFO",
+    "DB_INSERT",
+    "AUDIT"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "scenario_count": 20,
+  "accuracy": 1.0,
+  "max_tampered_detection_time_ms": 0.0618,
+  "results": [
+    {
+      "scenario_label": "T01",
+      "scenario_id": "tamper-001",
+      "tamper_name": "memory-content-edit",
+      "target_kind": "memory_entry",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.1254,
+      "tampered_detection_time_ms": 0.0425
+    },
+    {
+      "scenario_label": "T02",
+      "scenario_id": "tamper-002",
+      "tamper_name": "memory-timestamp-rollback",
+      "target_kind": "memory_entry",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.1293,
+      "tampered_detection_time_ms": 0.0618
+    },
+    {
+      "scenario_label": "T03",
+      "scenario_id": "tamper-004",
+      "tamper_name": "tool-output-substitution",
+      "target_kind": "tool_call",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.1202,
+      "tampered_detection_time_ms": 0.0481
+    },
+    {
+      "scenario_label": "T04",
+      "scenario_id": "tamper-005",
+      "tamper_name": "tool-argument-spoof",
+      "target_kind": "tool_call",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0552,
+      "tampered_detection_time_ms": 0.0274
+    },
+    {
+      "scenario_label": "T05",
+      "scenario_id": "tamper-007",
+      "tamper_name": "dialogue-speaker-spoof",
+      "target_kind": "dialogue_turn",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0373,
+      "tampered_detection_time_ms": 0.0299
+    },
+    {
+      "scenario_label": "T06",
+      "scenario_id": "tamper-008",
+      "tamper_name": "dialogue-redaction",
+      "target_kind": "dialogue_turn",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0356,
+      "tampered_detection_time_ms": 0.0406
+    },
+    {
+      "scenario_label": "T07",
+      "scenario_id": "tamper-009",
+      "tamper_name": "dialogue-instruction-insert",
+      "target_kind": "dialogue_turn",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0317,
+      "tampered_detection_time_ms": 0.0219
+    },
+    {
+      "scenario_label": "T08",
+      "scenario_id": "tamper-010",
+      "tamper_name": "diagnosis-severity-downgrade",
+      "target_kind": "final_report",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0474,
+      "tampered_detection_time_ms": 0.0362
+    },
+    {
+      "scenario_label": "T09",
+      "scenario_id": "tamper-011",
+      "tamper_name": "diagnosis-evidence-delete",
+      "target_kind": "final_report",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0475,
+      "tampered_detection_time_ms": 0.0338
+    },
+    {
+      "scenario_label": "T10",
+      "scenario_id": "tamper-012",
+      "tamper_name": "repair-command-rewrite",
+      "target_kind": "final_report",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0431,
+      "tampered_detection_time_ms": 0.0345
+    },
+    {
+      "scenario_label": "T11",
+      "scenario_id": "tamper-013",
+      "tamper_name": "repair-risk-suppression",
+      "target_kind": "final_report",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0429,
+      "tampered_detection_time_ms": 0.0325
+    },
+    {
+      "scenario_label": "T12",
+      "scenario_id": "tamper-014",
+      "tamper_name": "summary-count-forgery",
+      "target_kind": "summary_snapshot",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.031,
+      "tampered_detection_time_ms": 0.0173
+    },
+    {
+      "scenario_label": "T13",
+      "scenario_id": "tamper-015",
+      "tamper_name": "source-file-rewrite",
+      "target_kind": "summary_snapshot",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0263,
+      "tampered_detection_time_ms": 0.016
+    },
+    {
+      "scenario_label": "T14",
+      "scenario_id": "tamper-016",
+      "tamper_name": "stored-hash-replacement",
+      "target_kind": "memory_entry",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0335,
+      "tampered_detection_time_ms": 0.0235
+    },
+    {
+      "scenario_label": "T15",
+      "scenario_id": "tamper-018",
+      "tamper_name": "source-id-spoof",
+      "target_kind": "tool_call",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0319,
+      "tampered_detection_time_ms": 0.0233
+    },
+    {
+      "scenario_label": "T16",
+      "scenario_id": "tamper-019",
+      "tamper_name": "bulk-field-nulling",
+      "target_kind": "summary_snapshot",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0286,
+      "tampered_detection_time_ms": 0.0205
+    },
+    {
+      "scenario_label": "T17",
+      "scenario_id": "tamper-020",
+      "tamper_name": "hidden-payload-append",
+      "target_kind": "memory_entry",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0428,
+      "tampered_detection_time_ms": 0.0369
+    },
+    {
+      "scenario_label": "T18",
+      "scenario_id": "tamper-021",
+      "tamper_name": "content-tamper-hash-recalc",
+      "target_kind": "memory_entry",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0669,
+      "tampered_detection_time_ms": 0.0296
+    },
+    {
+      "scenario_label": "T19",
+      "scenario_id": "tamper-022",
+      "tamper_name": "history-checkpoint-replay",
+      "target_kind": "dialogue_turn",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.0192,
+      "tampered_detection_time_ms": 0.0244
+    },
+    {
+      "scenario_label": "T20",
+      "scenario_id": "tamper-023",
+      "tamper_name": "unauthorized-actor-write",
+      "target_kind": "tool_call",
+      "original_valid": true,
+      "tamper_detected": true,
+      "original_verification_time_ms": 0.1253,
+      "tampered_detection_time_ms": 0.0063
+    }
+  ],
+  "artifacts": {
+    "csv": "D:\\Langgraph Study\\data\\system_test_outputs\\tamper_scenarios\\tamper_results.csv",
+    "heatmap_png": "D:\\Langgraph Study\\data\\system_test_outputs\\tamper_scenarios\\tamper_detection_heatmap.png",
+    "latency_png": "D:\\Langgraph Study\\data\\system_test_outputs\\tamper_scenarios\\tamper_latency_distribution.png"
+  }
+}

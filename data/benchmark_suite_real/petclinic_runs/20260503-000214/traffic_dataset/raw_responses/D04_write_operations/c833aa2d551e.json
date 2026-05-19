@@ -1,0 +1,38 @@
+{
+  "record_id": "c833aa2d551e",
+  "scenario": "D04_write_operations",
+  "method": "GET",
+  "url": "http://localhost:8082/pets/visits?petId=8",
+  "request_body": null,
+  "status_code": 200,
+  "response_body": {
+    "items": [
+      {
+        "date": "2013-01-01",
+        "description": "rabies shot",
+        "id": 2,
+        "petId": 8
+      },
+      {
+        "date": "2013-01-02",
+        "description": "neutered",
+        "id": 3,
+        "petId": 8
+      },
+      {
+        "date": "2026-05-02",
+        "description": "常规检查第 7 轮",
+        "id": 11,
+        "petId": 8
+      }
+    ]
+  },
+  "elapsed_ms": 6.44,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:43.746",
+  "expected_log_types": [
+    "INFO",
+    "DB_QUERY"
+  ]
+}

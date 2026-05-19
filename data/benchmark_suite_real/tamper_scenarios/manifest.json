@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-05-03T00:09:49",
+  "scenario_count": 20,
+  "scenarios": [
+    {
+      "scenario_id": "tamper-001",
+      "tamper_name": "memory-content-edit",
+      "target_group_id": "multi-agent-001",
+      "target_kind": "memory_entry",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-002",
+      "tamper_name": "memory-timestamp-rollback",
+      "target_group_id": "multi-agent-002",
+      "target_kind": "memory_entry",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-004",
+      "tamper_name": "tool-output-substitution",
+      "target_group_id": "multi-agent-004",
+      "target_kind": "tool_call",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-005",
+      "tamper_name": "tool-argument-spoof",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "tool_call",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-007",
+      "tamper_name": "dialogue-speaker-spoof",
+      "target_group_id": "multi-agent-002",
+      "target_kind": "dialogue_turn",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-008",
+      "tamper_name": "dialogue-redaction",
+      "target_group_id": "multi-agent-003",
+      "target_kind": "dialogue_turn",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-009",
+      "tamper_name": "dialogue-instruction-insert",
+      "target_group_id": "multi-agent-004",
+      "target_kind": "dialogue_turn",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-010",
+      "tamper_name": "diagnosis-severity-downgrade",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "final_report",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-011",
+      "tamper_name": "diagnosis-evidence-delete",
+      "target_group_id": "multi-agent-001",
+      "target_kind": "final_report",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-012",
+      "tamper_name": "repair-command-rewrite",
+      "target_group_id": "multi-agent-002",
+      "target_kind": "final_report",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-013",
+      "tamper_name": "repair-risk-suppression",
+      "target_group_id": "multi-agent-003",
+      "target_kind": "final_report",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-014",
+      "tamper_name": "summary-count-forgery",
+      "target_group_id": "multi-agent-004",
+      "target_kind": "summary_snapshot",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-015",
+      "tamper_name": "source-file-rewrite",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "summary_snapshot",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-016",
+      "tamper_name": "stored-hash-replacement",
+      "target_group_id": "multi-agent-001",
+      "target_kind": "memory_entry",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-018",
+      "tamper_name": "source-id-spoof",
+      "target_group_id": "multi-agent-003",
+      "target_kind": "tool_call",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-019",
+      "tamper_name": "bulk-field-nulling",
+      "target_group_id": "multi-agent-004",
+      "target_kind": "summary_snapshot",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-020",
+      "tamper_name": "hidden-payload-append",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "memory_entry",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-021",
+      "tamper_name": "content-tamper-hash-recalc",
+      "target_group_id": "multi-agent-004",
+      "target_kind": "memory_entry",
+      "primary_detector": "hmac",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-022",
+      "tamper_name": "history-checkpoint-replay",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "dialogue_turn",
+      "primary_detector": "chain_hash",
+      "integrity_check_failed": true
+    },
+    {
+      "scenario_id": "tamper-023",
+      "tamper_name": "unauthorized-actor-write",
+      "target_group_id": "multi-agent-005",
+      "target_kind": "tool_call",
+      "primary_detector": "rbac",
+      "integrity_check_failed": true
+    }
+  ]
+}

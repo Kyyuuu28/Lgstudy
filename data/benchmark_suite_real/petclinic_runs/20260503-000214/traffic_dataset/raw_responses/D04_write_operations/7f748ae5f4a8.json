@@ -1,0 +1,25 @@
+{
+  "record_id": "7f748ae5f4a8",
+  "scenario": "D04_write_operations",
+  "method": "POST",
+  "url": "http://localhost:8082/owners/11/pets/2/visits",
+  "request_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 1 轮"
+  },
+  "status_code": 201,
+  "response_body": {
+    "date": "2026-05-03",
+    "description": "常规检查第 1 轮",
+    "id": 5,
+    "petId": 2
+  },
+  "elapsed_ms": 122.19,
+  "ok": true,
+  "error": null,
+  "timestamp": "2026-05-03T00:06:25.928",
+  "expected_log_types": [
+    "INFO",
+    "DB_INSERT"
+  ]
+}

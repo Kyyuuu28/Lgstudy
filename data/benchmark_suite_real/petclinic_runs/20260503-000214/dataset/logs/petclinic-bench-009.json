@@ -1,0 +1,812 @@
+{
+  "session_id": "petclinic-bench-009",
+  "raw_text": "2026-05-03T00:07:30 INFO [visits-service] . ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)\n2026-05-03T00:03:02.772+08:00 INFO [visits-service] Starting VisitsServiceApplication v4.0.1 using Java 17 with PID 21476 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-visits-service\\target\\spring-petclinic-visits-service-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)\n2026-05-03T00:03:02.776+08:00 INFO [visits-service] No active profile set, falling back to 1 default profile: \"default\"\n2026-05-03T00:03:02.859+08:00 INFO [visits-service] Fetching config from server at : http://localhost:8888/\n2026-05-03T00:03:02.859+08:00 INFO [visits-service] Located environment: name=visits-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=\n2026-05-03T00:03:04.430+08:00 INFO [visits-service] Bootstrapping Spring Data JPA repositories in DEFAULT mode.\n2026-05-03T00:03:04.671+08:00 INFO [visits-service] Finished Spring Data repository scanning in 225 ms. Found 1 JPA repository interface.\n2026-05-03T00:03:05.239+08:00 INFO [visits-service] BeanFactory id=b8aa1690-c1a0-39ef-92ed-9cf0b6b440ee\n2026-05-03T00:03:06.589+08:00 INFO [visits-service] Tomcat initialized with port 8082 (http)\n2026-05-03T00:03:06.621+08:00 INFO [visits-service] Starting service [Tomcat]\n2026-05-03T00:03:06.622+08:00 INFO [visits-service] Starting Servlet engine: [Apache Tomcat/11.0.15]\n2026-05-03T00:03:06.694+08:00 INFO [visits-service] Root WebApplicationContext: initialization completed in 3828 ms\n2026-05-03T00:03:07.274+08:00 INFO [visits-service] HikariPool-1 - Starting...\n2026-05-03T00:03:07.669+08:00 INFO [visits-service] HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)\n2026-05-03T00:03:07.670+08:00 INFO [visits-service] HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@45635ae1\n2026-05-03T00:03:07.672+08:00 INFO [visits-service] HikariPool-1 - Start completed.\n2026-05-03T00:03:07.994+08:00 INFO [visits-service] HHH008540: Processing PersistenceUnitInfo [name: default]\n2026-05-03T00:03:08.115+08:00 INFO [visits-service] HHH000001: Hibernate ORM core version 7.2.0.Final\n2026-05-03T00:03:09.007+08:00 INFO [visits-service] No LoadTimeWeaver setup: ignoring JPA class transformer\n2026-05-03T00:03:09.111+08:00 INFO [visits-service] HHH10001005: Database info: | Database JDBC URL [jdbc:hsqldb:mem:e2c490f7-6b27-4c05-892c-a1d5813de911] | Database driver: HSQL Database Engine Driver | Database dialect: HSQLDialect | Database version: 2.7.3 | Default catalog/schema: PUBLIC/PUBLIC | Autocommit mode: undefined/unknown | Isolation level: READ_COMMITTED [default READ_COMMITTED] | JDBC fetch size: none | Pool: DataSourceConnectionProvider | Minimum pool size: undefined/unknown | Maximum pool size: undefined/unknown\n2026-05-03T00:03:09.275+08:00 WARNING [visits-service] HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at org.springframework.samples.petclinic.visits.model.Visit.date.\n2026-05-03T00:03:10.177+08:00 INFO [visits-service] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)\n2026-05-03T00:03:10.188+08:00 INFO [visits-service] Initialized JPA EntityManagerFactory for persistence unit 'default'\n2026-05-03T00:03:10.348+08:00 INFO [visits-service] Hibernate is in classpath; If applicable, HQL parser will be used.\n2026-05-03T00:03:12.275+08:00 INFO [visits-service] Eureka HTTP Client uses RestClient.\n2026-05-03T00:03:12.370+08:00 WARNING [visits-service] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.\n2026-05-03T00:03:12.381+08:00 INFO [visits-service] Exposing 17 endpoints beneath base path '/actuator'\n2026-05-03T00:03:12.487+08:00 INFO [visits-service] Setting initial instance status as: STARTING\n2026-05-03T00:03:12.538+08:00 INFO [visits-service] Initializing Eureka in region us-east-1\n2026-05-03T00:03:12.545+08:00 INFO [visits-service] Resolving eureka endpoints via configuration\n2026-05-03T00:03:12.566+08:00 INFO [visits-service] Disable delta property : false\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Single vip registry refresh property : null\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Force full registry fetch : false\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Application is null : false\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Registered Applications size is zero : true\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Application version is -1: true\n2026-05-03T00:03:12.567+08:00 INFO [visits-service] Getting all instance registry info from the eureka server\n2026-05-03T00:03:13.092+08:00 INFO [visits-service] The response status is 200\n2026-05-03T00:03:13.094+08:00 INFO [visits-service] Starting heartbeat executor: renew interval is: 30\n2026-05-03T00:03:13.106+08:00 INFO [visits-service] InstanceInfoReplicator onDemand update allowed rate per min is 4\n2026-05-03T00:03:13.107+08:00 INFO [visits-service] Discovery Client initialized at timestamp 1777737793107 with initial instances count: 1\n2026-05-03T00:03:13.114+08:00 INFO [visits-service] Registering application VISITS-SERVICE with eureka with status UP\n2026-05-03T00:03:13.115+08:00 INFO [visits-service] Saw local status change event StatusChangeEvent [timestamp=1777737793115, current=UP, previous=STARTING]\n2026-05-03T00:03:13.121+08:00 INFO [visits-service] DiscoveryClient_VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233: registering service...\n2026-05-03T00:03:13.169+08:00 INFO [visits-service] Tomcat started on port 8082 (http) with context path '/'\n2026-05-03T00:03:13.171+08:00 INFO [visits-service] Updating port to 8082\n2026-05-03T00:03:13.212+08:00 INFO [visits-service] DiscoveryClient_VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233 - registration status: 204\n2026-05-03T00:03:13.284+08:00 INFO [visits-service] Started VisitsServiceApplication in 13.971 seconds (process running for 14.984)\n2026-05-03T00:03:13.540+08:00 INFO [visits-service] Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-05-03T00:03:13.541+08:00 INFO [visits-service] Initializing Servlet 'dispatcherServlet'\n2026-05-03T00:03:13.543+08:00 INFO [visits-service] Completed initialization in 2 ms\n2026-05-03T00:06:25.954+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@4ed486a\n2026-05-03T00:06:28.807+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@7de7c435\n2026-05-03T00:06:31.538+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@580ec57b\n2026-05-03T00:06:34.269+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@78b5232d\n2026-05-03T00:06:37.020+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@2f0a10a4\n2026-05-03T00:06:39.802+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@51be8fdc\n2026-05-03T00:06:42.569+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5a288f44\n2026-05-03T00:06:45.323+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5394c37c\n2026-05-03T00:06:48.089+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5f296965\n2026-05-03T00:06:50.850+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@4c9ff536",
+  "summary": {
+    "total_count": 61,
+    "error_count": 0,
+    "warning_count": 0,
+    "critical_count": 0,
+    "sources": [
+      "raw",
+      "visits-service"
+    ],
+    "time_range": "2026-05-03T00:07:30 ~ 2026-05-03T00:07:30.276531",
+    "error_messages": [],
+    "parsed_logs": [
+      {
+        "timestamp": "2026-05-03T00:07:30",
+        "level": "INFO",
+        "source": "visits-service",
+        "message": ". ____ _ __ _ _ | /\\\\ / ___'_ __ _ _(_)_ __ __ _ \\ \\ \\ \\ | ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\ | \\\\/ ___)| |_)| | | | | || (_| | ) ) ) ) | ' |____| .__|_| |_|_| |_\\__, | / / / / | =========|_|==============|___/=/_/_/_/ | :: Spring Boot :: (v4.0.1)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276279",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.772+08:00 INFO [visits-service] Starting VisitsServiceApplication v4.0.1 using Java 17 with PID 21476 (D:\\Langgraph Study\\external\\spring-petclinic-microservices\\spring-petclinic-visits-service\\target\\spring-petclinic-visits-service-4.0.1.jar started by Qin in D:\\Langgraph Study\\external\\spring-petclinic-microservices)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.visits.VisitsServiceApplication",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276284",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.776+08:00 INFO [visits-service] No active profile set, falling back to 1 default profile: \"default\"",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.visits.VisitsServiceApplication",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276289",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.859+08:00 INFO [visits-service] Fetching config from server at : http://localhost:8888/",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276293",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:02.859+08:00 INFO [visits-service] Located environment: name=visits-service, profiles=[default], label=null, version=d291b8c8620101660094844a9b87dcaa68c2d2d1, state=",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.c.c.ConfigServerConfigDataLoader",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276297",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:04.430+08:00 INFO [visits-service] Bootstrapping Spring Data JPA repositories in DEFAULT mode.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276301",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:04.671+08:00 INFO [visits-service] Finished Spring Data repository scanning in 225 ms. Found 1 JPA repository interface.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] .s.d.r.c.RepositoryConfigurationDelegate",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276307",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:05.239+08:00 INFO [visits-service] BeanFactory id=b8aa1690-c1a0-39ef-92ed-9cf0b6b440ee",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.cloud.context.scope.GenericScope",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276314",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:06.589+08:00 INFO [visits-service] Tomcat initialized with port 8082 (http)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276318",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:06.621+08:00 INFO [visits-service] Starting service [Tomcat]",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardService",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276323",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:06.622+08:00 INFO [visits-service] Starting Servlet engine: [Apache Tomcat/11.0.15]",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.apache.catalina.core.StandardEngine",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276341",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:06.694+08:00 INFO [visits-service] Root WebApplicationContext: initialization completed in 3828 ms",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] b.w.c.s.WebApplicationContextInitializer",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276345",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:07.274+08:00 INFO [visits-service] HikariPool-1 - Starting...",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276349",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:07.669+08:00 INFO [visits-service] HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.PoolBase",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276352",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:07.670+08:00 INFO [visits-service] HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@45635ae1",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.pool.HikariPool",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276356",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:07.672+08:00 INFO [visits-service] HikariPool-1 - Start completed.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.zaxxer.hikari.HikariDataSource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276360",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:07.994+08:00 INFO [visits-service] HHH008540: Processing PersistenceUnitInfo [name: default]",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.jpa",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276364",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:08.115+08:00 INFO [visits-service] HHH000001: Hibernate ORM core version 7.2.0.Final",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276367",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:09.007+08:00 INFO [visits-service] No LoadTimeWeaver setup: ignoring JPA class transformer",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.o.j.p.SpringPersistenceUnitInfo",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276371",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:09.111+08:00 INFO [visits-service] HHH10001005: Database info: | Database JDBC URL [jdbc:hsqldb:mem:e2c490f7-6b27-4c05-892c-a1d5813de911] | Database driver: HSQL Database Engine Driver | Database dialect: HSQLDialect | Database version: 2.7.3 | Default catalog/schema: PUBLIC/PUBLIC | Autocommit mode: undefined/unknown | Isolation level: READ_COMMITTED [default READ_COMMITTED] | JDBC fetch size: none | Pool: DataSourceConnectionProvider | Minimum pool size: undefined/unknown | Maximum pool size: undefined/unknown",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.connections.pooling",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276375",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:09.275+08:00 WARNING [visits-service] HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at org.springframework.samples.petclinic.visits.model.Visit.date.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.deprecation",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276379",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:10.177+08:00 INFO [visits-service] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] org.hibernate.orm.core",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276382",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:10.188+08:00 INFO [visits-service] Initialized JPA EntityManagerFactory for persistence unit 'default'",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] j.LocalContainerEntityManagerFactoryBean",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276386",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:10.348+08:00 INFO [visits-service] Hibernate is in classpath; If applicable, HQL parser will be used.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.d.j.r.query.QueryEnhancerFactories",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276390",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.275+08:00 INFO [visits-service] Eureka HTTP Client uses RestClient.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] DiscoveryClientOptionalArgsConfiguration",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276394",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.370+08:00 WARNING [visits-service] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] iguration$LoadBalancerCaffeineWarnLogger",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276397",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.381+08:00 INFO [visits-service] Exposing 17 endpoints beneath base path '/actuator'",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.b.a.e.web.EndpointLinksResolver",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276401",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.487+08:00 INFO [visits-service] Setting initial instance status as: STARTING",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.eureka.InstanceInfoFactory",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276405",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.538+08:00 INFO [visits-service] Initializing Eureka in region us-east-1",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276408",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.545+08:00 INFO [visits-service] Resolving eureka endpoints via configuration",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] c.n.d.s.r.aws.ConfigClusterResolver",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276412",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.566+08:00 INFO [visits-service] Disable delta property : false",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276416",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Single vip registry refresh property : null",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276419",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Force full registry fetch : false",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276423",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Application is null : false",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276426",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Registered Applications size is zero : true",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276430",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Application version is -1: true",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276434",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:12.567+08:00 INFO [visits-service] Getting all instance registry info from the eureka server",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276438",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.092+08:00 INFO [visits-service] The response status is 200",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276441",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.094+08:00 INFO [visits-service] Starting heartbeat executor: renew interval is: 30",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276446",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.106+08:00 INFO [visits-service] InstanceInfoReplicator onDemand update allowed rate per min is 4",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] c.n.discovery.InstanceInfoReplicator",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276449",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.107+08:00 INFO [visits-service] Discovery Client initialized at timestamp 1777737793107 with initial instances count: 1",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276453",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.114+08:00 INFO [visits-service] Registering application VISITS-SERVICE with eureka with status UP",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.c.n.e.s.EurekaServiceRegistry",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276457",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.115+08:00 INFO [visits-service] Saw local status change event StatusChangeEvent [timestamp=1777737793115, current=UP, previous=STARTING]",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276461",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.121+08:00 INFO [visits-service] DiscoveryClient_VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233: registering service...",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276464",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.169+08:00 INFO [visits-service] Tomcat started on port 8082 (http) with context path '/'",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.boot.tomcat.TomcatWebServer",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276468",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.171+08:00 INFO [visits-service] Updating port to 8082",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] .s.c.n.e.s.EurekaAutoServiceRegistration",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276472",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.212+08:00 INFO [visits-service] DiscoveryClient_VISITS-SERVICE/visits-service:0e2e6686-92b1-4294-8d2a-d35a584b0233 - registration status: 204",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[foReplicator-%d] [                                                 ] com.netflix.discovery.DiscoveryClient",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276475",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.284+08:00 INFO [visits-service] Started VisitsServiceApplication in 13.971 seconds (process running for 14.984)",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[           main] [                                                 ] o.s.s.p.visits.VisitsServiceApplication",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276479",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.540+08:00 INFO [visits-service] Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-2] [                                                 ] o.a.c.c.C.[Tomcat].[localhost].[/]",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276483",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.541+08:00 INFO [visits-service] Initializing Servlet 'dispatcherServlet'",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-2] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276486",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:03:13.543+08:00 INFO [visits-service] Completed initialization in 2 ms",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-2] [                                                 ] o.s.web.servlet.DispatcherServlet",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276490",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:25.954+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@4ed486a",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-6] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276494",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:28.807+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@7de7c435",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[io-8082-exec-10] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276498",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:31.538+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@580ec57b",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-1] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276501",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:34.269+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@78b5232d",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-4] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276505",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:37.020+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@2f0a10a4",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-9] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276509",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:39.802+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@51be8fdc",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-2] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276512",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:42.569+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5a288f44",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-5] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276516",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:45.323+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5394c37c",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-7] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276528",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:48.089+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@5f296965",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-8] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      },
+      {
+        "timestamp": "2026-05-03T00:07:30.276531",
+        "level": "INFO",
+        "source": "raw",
+        "message": "2026-05-03T00:06:50.850+08:00 INFO [visits-service] Saving visit org.springframework.samples.petclinic.visits.model.Visit@4c9ff536",
+        "metadata": {
+          "service": "visits-service",
+          "source_file": "visits-service.log",
+          "logger": "[nio-8082-exec-3] [                                                 ] o.s.s.p.visits.web.VisitResource",
+          "thread": "visits-service",
+          "pid": "21476"
+        }
+      }
+    ]
+  },
+  "collected_at": "2026-05-03T00:07:30.276222",
+  "source_files": [
+    "visits-service.log"
+  ]
+}
