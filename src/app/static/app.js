@@ -1,1537 +1,870 @@
-/* ================================================================== */
-/*  智能日志运维系统 - 算法流程可视化前端脚本                         */
-/* ================================================================== */
+/* ═══════════════════════════════════════════════════════════════
+   智能日志运维系统 · Pipeline 前端可视化
+   版本: 2026-05-19 · 双轨 Agent 流水线主视图
+   ═══════════════════════════════════════════════════════════════ */
 
-const WORKFLOW_PROGRESS_STEPS = ["input", "collect", "protect", "diagnose", "repair"];
-const WORKFLOW_PROGRESS_LABELS = {
-    input: "输入日志",
-    collect: "LogCollector 收集",
-    protect: "安全机制校验",
-    diagnose: "Diagnosis 诊断",
-    repair: "Repair 修复",
-};
-const PAGE_STEPS = [
-    { key: "input", label: "1. 输入区" },
-    { key: "workflow", label: "2. 工作流状态" },
-    { key: "memory", label: "3. Memory 对比" },
-    { key: "result", label: "4. 结果对比" },
-    { key: "tamper", label: "5. 模拟攻击" },
-    { key: "reload", label: "6. 重新读取" },
-];
-const REVIEW_PAGE_DURATIONS = {
-    workflow: 2200,
-    memory: 1550,
-    result: 1300,
-};
+/* ── CONSTANTS ────────────────────────────────────────────── */
 
 const AGENT_META = {
-    LogCollectorAgent: {
-        icon: "🤖",
-        title: "LogCollectorAgent",
-        caption: "解析日志并提炼结构化特征",
-    },
-    DiagnosisAgent: {
-        icon: "🤖",
-        title: "DiagnosisAgent",
-        caption: "根据统计特征匹配故障与风险",
-    },
-    RepairAgent: {
-        icon: "🤖",
-        title: "RepairAgent",
-        caption: "基于诊断结果生成修复策略",
-    },
+  LogCollectorAgent: { icon:'\u{1F4CB}', title:'LogCollectorAgent', caption:'解析日志并提炼结构化摘要' },
+  DiagnosisAgent:    { icon:'\u{1F50D}', title:'DiagnosisAgent',    caption:'匹配故障规则并评估风险' },
+  RepairAgent:       { icon:'\u{1F527}', title:'RepairAgent',      caption:'生成修复策略与优先级动作' },
 };
+
+const AGENT_MAP = { 1:'LogCollectorAgent', 2:'DiagnosisAgent', 3:'RepairAgent' };
+
+/* ── STATE ────────────────────────────────────────────────── */
 
 const state = {
-    sessionId: null,
-    originalSessionId: null,
-    secureSessionId: null,
-    baselineMemory: null,
-    baselineCheckpoint: null,
-    latestRun: null,
-    latestTamper: null,
-    latestReload: null,
-    latestRawLogs: "",
-    workflowStreamToken: 0,
-    detailStreamToken: 0,
-    activePage: "input",
-    completedPages: new Set(),
-    pageRailCollapsed: false,
-    runningNavAction: null,
+  sessionId: null, originalSessionId: null, secureSessionId: null,
+  latestRun: null, latestTamper: null, latestReload: null,
+  latestRawLogs: '', pipelineToken: 0, detailStreamToken: 0,
 };
 
-const el = {
-    rawLogsInput: document.getElementById("rawLogsInput"),
-    submitStatus: document.getElementById("submitStatus"),
-    runBothButton: document.getElementById("runBothButton"),
-    loadSampleButton: document.getElementById("loadSampleButton"),
-    clearButton: document.getElementById("clearButton"),
-    tamperNavAction: document.getElementById("tamperNavAction"),
-    reloadNavAction: document.getElementById("reloadNavAction"),
-    securityBadge: document.getElementById("securityBadge"),
-    resultContent: document.getElementById("resultContent"),
-    memoryBefore: document.getElementById("memoryBefore"),
-    memoryAfter: document.getElementById("memoryAfter"),
-    tamperImpact: document.getElementById("tamperImpact"),
-    attackDetail: document.getElementById("attackDetail"),
-    verifyDetail: document.getElementById("verifyDetail"),
-    originalWorkflowDialog: document.getElementById("originalWorkflowDialog"),
-    secureWorkflowDialog: document.getElementById("secureWorkflowDialog"),
-    workflowProgressCurrent: document.getElementById("workflowProgressCurrent"),
-    workflowProgressBar: document.getElementById("workflowProgressBar"),
-    pageProgressShell: document.getElementById("pageProgressShell"),
-    pageProgressCurrent: document.getElementById("pageProgressCurrent"),
-    pageProgressBar: document.getElementById("pageProgressBar"),
-    pageProgressLinks: Array.from(document.querySelectorAll(".page-progress-link")),
-    pageProgressToggle: document.getElementById("pageProgressToggle"),
-    subpagePanels: Array.from(document.querySelectorAll(".subpage-panel")),
-    pageNavButtons: Array.from(document.querySelectorAll("[data-nav-direction]")),
-};
+/* ── ELEMENT REFERENCES ──────────────────────────────────── */
 
-function getPageIndex(pageKey) {
-    return PAGE_STEPS.findIndex((item) => item.key === pageKey);
+const el = {};
+
+function id(s) { return document.getElementById(s) }
+
+function initElements() {
+  el.securityBadge = id('securityBadge');
+  el.rawLogsInput = id('rawLogsInput');
+  el.submitStatus = id('submitStatus');
+  el.runBothButton = id('runBothButton');
+  el.loadSampleButton = id('loadSampleButton');
+  el.clearButton = id('clearButton');
+  el.pipelineStatus = id('pipelineStatus');
+  el.laneStatusOriginal = id('laneStatusOriginal');
+  el.laneStatusSecure = id('laneStatusSecure');
+  el.conclusionSection = id('conclusionSection');
+  el.conclusionTimestamp = id('conclusionTimestamp');
+  el.conclusionBodyOriginal = id('conclusionBodyOriginal');
+  el.conclusionBodySecure = id('conclusionBodySecure');
+  el.verdictOriginal = id('verdictOriginal');
+  el.verdictSecure = id('verdictSecure');
+  el.tamperAlert = id('tamperAlert');
+  el.memoryBefore = id('memoryBefore');
+  el.memoryAfter = id('memoryAfter');
+  el.tamperImpact = id('tamperImpact');
+  el.attackDetail = id('attackDetail');
+  el.verifyDetail = id('verifyDetail');
+  el.navInput = id('navInput');
+  el.navTamper = id('navTamper');
+  el.navVerify = id('navVerify');
+  el.hashchainOrigRow = id('hashchainOrigRow');
+  el.hashchainSecRow = id('hashchainSecRow');
+  el.hashchainOrigSection = id('hashchainOrigSection');
+  el.hashchainSecSection = id('hashchainSecSection');
 }
 
-function markPagesCompleted(pageKeys) {
-    safeArray(pageKeys).forEach((pageKey) => state.completedPages.add(pageKey));
+function agentEl(lane, step, part) {
+  const p = lane === 'original' ? 'orig' : 'sec';
+  return id(p + '-' + part + '-' + step);
 }
 
-function getAdjacentPage(pageKey, direction) {
-    const startIndex = getPageIndex(pageKey);
-    if (startIndex < 0) return null;
-
-    for (let index = startIndex + direction; index >= 0 && index < PAGE_STEPS.length; index += direction) {
-        return PAGE_STEPS[index].key;
-    }
-    return null;
+function connEl(lane, step) {
+  return id((lane === 'original' ? 'orig' : 'sec') + '-conn-' + step);
 }
 
-function syncPageNavigationState() {
-    const prevPage = getAdjacentPage(state.activePage, -1);
-    const nextPage = getAdjacentPage(state.activePage, 1);
+/* ── UTILITY ──────────────────────────────────────────────── */
 
-    el.pageNavButtons.forEach((button) => {
-        const direction = button.dataset.navDirection;
-        if (direction === "prev") {
-            button.disabled = !prevPage;
-        }
-        if (direction === "next") {
-            button.disabled = !nextPage;
-        }
-    });
+function escapeHtml(v) {
+  return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function sleep(ms) { return new Promise(r=>setTimeout(r,ms)) }
+function safeArray(v) { return Array.isArray(v) ? v : [] }
+function shortText(v,m=96) {
+  const s=String(v||'').replace(/\s+/g,' ').trim();
+  return s.length<=m?s:s.slice(0,m)+'...';
+}
+function formatJson(v) { return typeof v==='string'?v:(()=>{try{return JSON.stringify(v??{},null,2)}catch(e){return String(v??'')}})() }
+function cloneValue(v) { return typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v)) }
+function priorityClass(p) { const n=String(p||'low').toLowerCase();return n==='high'?'priority-high':n==='medium'?'priority-medium':'priority-low' }
+function hasAbnormality(r) { const d=r?.diagnosis_result||{};const f=safeArray(d.faults);return f.length>0||d.risk_level==='critical'||d.risk_level==='high' }
+function truncateHash(h) {
+  const t=String(h||'');if(!t)return '-';
+  return t.length<=20?t:t.slice(0,10)+'...'+t.slice(-6);
 }
 
-function updatePageProgress() {
-    if (el.pageProgressCurrent) {
-        const activePage = PAGE_STEPS.find((item) => item.key === state.activePage);
-        el.pageProgressCurrent.textContent = activePage?.label || "1. 输入区";
-    }
-    if (!el.pageProgressBar) return;
-
-    el.pageProgressBar.querySelectorAll(".page-progress-step").forEach((node) => {
-        const pageKey = node.dataset.pageStep || "";
-        node.classList.toggle("is-active", pageKey === state.activePage);
-        node.classList.toggle("is-complete", state.completedPages.has(pageKey));
-        node.classList.toggle("is-pending", pageKey !== state.activePage && !state.completedPages.has(pageKey));
-        node.disabled = false;
-    });
+async function requestJson(url,opts={}) {
+  const r=await fetch(url,{headers:{'Content-Type':'application/json',...opts.headers},...opts});
+  if(!r.ok){let m='请求失败: '+r.status;try{const p=await r.json();m=p.detail||JSON.stringify(p)}catch(e){m=await r.text()}throw new Error(m)}
+  return r.json();
 }
 
-function setActiveSubpage(pageKey, options = {}) {
-    state.activePage = pageKey;
-    el.subpagePanels.forEach((panel) => {
-        panel.classList.toggle("is-active", panel.dataset.page === pageKey);
-    });
-    updatePageProgress();
-    syncPageNavigationState();
+function setStatus(text,mode='idle') {
+  el.submitStatus.textContent=text;
+  el.submitStatus.className='status-pill';
+  if(mode==='busy')el.submitStatus.classList.add('is-busy');
+  if(mode==='error')el.submitStatus.classList.add('is-error');
+  if(mode==='done')el.submitStatus.classList.add('is-done');
 }
 
-function resetSubpageFlow() {
-    state.completedPages = new Set();
-    setActiveSubpage("input");
+function setSecurityBadge(mode,text) {
+  el.securityBadge.className='security-badge';
+  if(mode==='success')el.securityBadge.classList.add('is-success');
+  if(mode==='danger')el.securityBadge.classList.add('is-danger');
+  if(mode==='warning')el.securityBadge.classList.add('is-warning');
+  const dot=el.securityBadge.querySelector('.security-badge-dot');
+  el.securityBadge.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=''});
+  if(dot)dot.after(' '+text);else el.securityBadge.append(' '+text);
 }
 
-function setPageRailCollapsed(collapsed) {
-    state.pageRailCollapsed = collapsed;
-    if (el.pageProgressShell) {
-        el.pageProgressShell.classList.toggle("is-collapsed", collapsed);
-    }
-    if (el.pageProgressToggle) {
-        el.pageProgressToggle.textContent = collapsed ? "展开" : "收起";
-        el.pageProgressToggle.setAttribute("aria-expanded", String(!collapsed));
-    }
+function setButtonsDisabled(v) {
+  el.runBothButton.disabled=v;
+  el.loadSampleButton.disabled=v;
+  el.clearButton.disabled=v;
+  if(!state.latestRun)return;
+  el.navTamper.classList.toggle('is-disabled',v);
+  el.navVerify.classList.toggle('is-disabled',v);
 }
 
-async function playReviewPages(pages, dwell = 950) {
-    for (let index = 0; index < pages.length; index += 1) {
-        const pageKey = pages[index];
-        setActiveSubpage(pageKey);
-        if (index < pages.length - 1) {
-            await sleep(REVIEW_PAGE_DURATIONS[pageKey] || dwell);
-        }
-    }
+function setNavEnabled(id,enabled) {
+  const btn=id(el);if(!btn)return;
+  btn.classList.toggle('is-disabled',!enabled);
 }
 
-function updateNavActionButtons() {
-    const buttons = [
-        { key: "tamper", node: el.tamperNavAction, idleText: "执行" },
-        { key: "reload", node: el.reloadNavAction, idleText: "执行" },
-    ];
+/* ── SUMMARY HELPERS ──────────────────────────────────────── */
 
-    buttons.forEach(({ key, node, idleText }) => {
-        if (!node) return;
-        const isRunning = state.runningNavAction === key;
-        node.textContent = isRunning ? "执行中..." : idleText;
-        node.classList.toggle("is-running", isRunning);
-        node.disabled = isRunning;
-    });
+function summarizeCollectorPlain(r) {
+  const s=r?.log_summary||{};
+  return s.collector_conclusion||'已将 '+String(Number(s.total_count||0))+' 条日志格式标准化，错误日志 '+String(s.error_count||0)+' 条。';
+}
+function summarizeDiagnosisPlain(r) {
+  const d=r?.diagnosis_result||{};const f=safeArray(d.faults);
+  if(d.summary)return d.summary;
+  if(!f.length)return '未识别出明确故障。';
+  const g=f[0]||{};return (g.fault_type||'未知故障')+' / '+(g.severity||'unknown')+' / '+(g.root_cause||g.description||'无描述');
+}
+function summarizeRepairPlain(r) {
+  const p=r?.repair_suggestion||{};const a=safeArray(p.actions);
+  if(p.summary)return p.summary;
+  if(!a.length)return '暂无修复建议。';
+  return (a[0]?.title||'未命名建议')+'（优先级: '+(a[0]?.priority||'low')+'）';
+}
+function summarizeCollector(r){return escapeHtml(summarizeCollectorPlain(r))}
+function summarizeDiagnosis(r){
+  const d=r?.diagnosis_result||{};const f=safeArray(d.faults);
+  if(!f.length)return escapeHtml(d.summary||'未识别出明确故障');
+  return '<ul class="fault-list">'+f.map(t=>'<li>'+escapeHtml(t.fault_type||'未知故障')+' / '+escapeHtml(t.severity||'unknown')+' / '+escapeHtml(t.root_cause||t.description||'无描述')+'</li>').join('')+'</ul>';
+}
+function summarizeRepair(r){
+  const p=r?.repair_suggestion||{};const a=safeArray(p.actions);
+  if(!a.length)return escapeHtml(p.summary||'暂无修复建议');
+  return '<ul class="repair-list">'+a.slice(0,3).map(t=>'<li><span class="priority-tag '+priorityClass(t.priority)+'">'+escapeHtml(t.priority||'low')+'</span> '+escapeHtml(t.title||'未命名建议')+'</li>').join('')+'</ul>';
 }
 
-function setRunningNavAction(actionKey) {
-    state.runningNavAction = actionKey;
-    updateNavActionButtons();
+/* ── DIALOGUE BUILDERS ───────────────────────────────────── */
+
+function buildCheckpointPayload(cv, dh) {
+  if(!cv&&!dh)return null;
+  return {
+    checkpoint_id: cv?.checkpoint_id||'',
+    data_hash: dh||cv?.data_hash||'',
+    field_hashes: safeArray(cv?.field_views).map(i=>({field:i.field,label:i.label,hash:i.field_hash})),
+  };
 }
 
-function escapeHtml(value) {
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function setStatus(text, mode = "idle") {
-    el.submitStatus.textContent = text;
-    el.submitStatus.className = "status-pill";
-    if (mode === "busy") el.submitStatus.classList.add("is-busy");
-    if (mode === "error") el.submitStatus.classList.add("is-error");
-    if (mode === "done") el.submitStatus.classList.add("is-done");
-}
-
-async function requestJson(url, options = {}) {
-    const response = await fetch(url, {
-        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-        ...options,
-    });
-    if (!response.ok) {
-        let message = `请求失败: ${response.status}`;
-        try {
-            const payload = await response.json();
-            message = payload.detail || JSON.stringify(payload);
-        } catch (_) {
-            message = await response.text();
-        }
-        throw new Error(message);
-    }
-    return response.json();
-}
-
-function sleep(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function safeArray(value) {
-    return Array.isArray(value) ? value : [];
-}
-
-function shortText(value, maxLength = 96) {
-    const text = String(value || "").replace(/\s+/g, " ").trim();
-    if (text.length <= maxLength) return text;
-    return `${text.slice(0, maxLength)}...`;
-}
-
-function formatJson(value) {
-    if (typeof value === "string") return value;
-    try {
-        return JSON.stringify(value ?? {}, null, 2);
-    } catch (_) {
-        return String(value ?? "");
-    }
-}
-
-function cloneValue(value) {
-    if (typeof structuredClone === "function") {
-        return structuredClone(value);
-    }
-    return JSON.parse(JSON.stringify(value));
-}
-
-function priorityClass(priority) {
-    const normalized = String(priority || "low").toLowerCase();
-    if (normalized === "high") return "priority-high";
-    if (normalized === "medium") return "priority-medium";
-    return "priority-low";
-}
-
-function hasAbnormality(result) {
-    const diagnosis = result?.diagnosis_result || {};
-    const faults = safeArray(diagnosis.faults);
-    return faults.length > 0 || diagnosis.risk_level === "critical" || diagnosis.risk_level === "high";
-}
-
-function setButtonsDisabled(disabled) {
-    el.runBothButton.disabled = disabled;
-    el.loadSampleButton.disabled = disabled;
-    el.clearButton.disabled = disabled;
-    if (el.tamperNavAction && state.runningNavAction !== "tamper") el.tamperNavAction.disabled = disabled;
-    if (el.reloadNavAction && state.runningNavAction !== "reload") el.reloadNavAction.disabled = disabled;
-}
-
-function setSecurityBadge(mode, text) {
-    el.securityBadge.textContent = text;
-    el.securityBadge.className = "security-badge";
-    if (mode === "success") el.securityBadge.classList.add("badge-success");
-    if (mode === "danger") el.securityBadge.classList.add("badge-danger");
-}
-
-function truncateHash(hash) {
-    const text = String(hash || "");
-    if (!text) return "-";
-    if (text.length <= 20) return text;
-    return `${text.slice(0, 12)}...${text.slice(-8)}`;
-}
-
-function summarizeCollectorPlain(result) {
-    const logSummary = result?.log_summary || {};
-    return logSummary.collector_conclusion
-        || `已将 ${String(Number(logSummary.total_count || 0))} 条日志格式标准化，错误日志 ${String(logSummary.error_count || 0)} 条，严重日志 ${String(logSummary.critical_count || 0)} 条。`;
-}
-
-function summarizeDiagnosisPlain(result) {
-    const diagnosis = result?.diagnosis_result || {};
-    const faults = safeArray(diagnosis.faults);
-    if (diagnosis.summary) return diagnosis.summary;
-    if (faults.length === 0) return "未识别出明确故障。";
-
-    const firstFault = faults[0] || {};
-    return `${firstFault.fault_type || "未知故障"} / ${firstFault.severity || "unknown"} / ${firstFault.root_cause || firstFault.description || "无根因描述"}`;
-}
-
-function summarizeRepairPlain(result) {
-    const repair = result?.repair_suggestion || {};
-    const actions = safeArray(repair.actions);
-    if (repair.summary) return repair.summary;
-    if (actions.length === 0) return "暂无修复建议。";
-
-    const firstAction = actions[0] || {};
-    return `${firstAction.title || "未命名建议"}（优先级: ${firstAction.priority || "low"}）`;
-}
-
-function renderStatusCell(text, kind) {
-    return `<div class="result-status-cell ${kind}">${escapeHtml(text)}</div>`;
-}
-
-function summarizeCollector(result) {
-    return escapeHtml(summarizeCollectorPlain(result));
-}
-
-function summarizeDiagnosis(result) {
-    const diagnosis = result?.diagnosis_result || {};
-    const faults = safeArray(diagnosis.faults);
-    if (faults.length === 0) {
-        return escapeHtml(diagnosis.summary || "未识别出明确故障");
-    }
-
-    return `<ul class="fault-list">${faults.map((fault) => `<li>${escapeHtml(fault.fault_type || "未知故障")} / ${escapeHtml(fault.severity || "unknown")} / ${escapeHtml(fault.root_cause || fault.description || "无根因描述")}</li>`).join("")}</ul>`;
-}
-
-function summarizeRepair(result) {
-    const repair = result?.repair_suggestion || {};
-    const actions = safeArray(repair.actions);
-    if (actions.length === 0) {
-        return escapeHtml(repair.summary || "暂无修复建议");
-    }
-
-    return `<ul class="repair-list">${actions.slice(0, 3).map((action) => `<li><span class="priority-tag ${priorityClass(action.priority)}">${escapeHtml(action.priority || "low")}</span> ${escapeHtml(action.title || "未命名建议")}</li>`).join("")}</ul>`;
-}
-
-function buildResultColumn(title, headerClass, result) {
-    return `
-        <div class="dual-col">
-            <div class="col-header ${headerClass}">${escapeHtml(title)}</div>
-            <div class="result-agent-block">
-                <div class="result-agent-title">LogCollectorAgent</div>
-                <div class="result-agent-content">${summarizeCollector(result)}</div>
-            </div>
-            <div class="result-agent-block">
-                <div class="result-agent-title">DiagnosisAgent</div>
-                <div class="result-agent-content">${summarizeDiagnosis(result)}</div>
-            </div>
-            <div class="result-agent-block">
-                <div class="result-agent-title">RepairAgent</div>
-                <div class="result-agent-content">${summarizeRepair(result)}</div>
-            </div>
-        </div>`;
-}
-
-function renderResultComparison(data) {
-    const original = data?.original_result || data?.original || {};
-    const secure = data?.secure_result || data?.secure || {};
-    const secureDetected = data?.secure?.is_detected === true || data?.secure?.is_valid === false;
-
-    el.resultContent.className = "";
-    el.resultContent.innerHTML = `
-        <div class="result-status-grid">
-            <div class="result-status-row">
-                <div class="result-status-label">状态</div>
-                ${renderStatusCell(hasAbnormality(original) ? "发生异常" : "未见异常", hasAbnormality(original) ? "status-bad" : "status-ok")}
-                ${renderStatusCell(hasAbnormality(secure) ? "发生异常" : "未见异常", hasAbnormality(secure) ? "status-bad" : "status-ok")}
-            </div>
-            <div class="result-status-row">
-                <div class="result-status-label">篡改检测</div>
-                ${renderStatusCell("未检测", "status-na")}
-                ${renderStatusCell(secureDetected ? "已检测到篡改" : "未检测到篡改", secureDetected ? "status-bad" : "status-ok")}
-            </div>
-        </div>
-        <div class="dual-columns">
-            ${buildResultColumn("原始 LangGraph", "col-header-original", original)}
-            ${buildResultColumn("安全 LangGraph", "col-header-secure", secure)}
-        </div>`;
-}
-
-function renderHashBadge(label, value, tone = "") {
-    return `<span class="checkpoint-hash ${tone}"><strong>${escapeHtml(label)}</strong>${escapeHtml(truncateHash(value))}</span>`;
-}
-
-function renderCheckpointFieldList(fieldViews, changedFieldSet = new Set()) {
-    return safeArray(fieldViews).map((item) => `
-        <div class="checkpoint-field ${changedFieldSet.has(item.field) ? "is-changed" : ""}">
-            <div class="checkpoint-field-top">
-                <span class="checkpoint-field-label">${escapeHtml(item.label || item.field || "field")}</span>
-                ${renderHashBadge("hash", item.field_hash || "", changedFieldSet.has(item.field) ? "is-danger" : "")}
-            </div>
-            <pre class="checkpoint-field-value">${escapeHtml(item.value || "")}</pre>
-        </div>`).join("");
-}
-
-function renderCheckpointPane(container, checkpointView, changedFieldSet = new Set()) {
-    if (!container) return;
-    if (!checkpointView) {
-        container.textContent = "等待分析执行...";
-        return;
-    }
-
-    container.innerHTML = `
-        <div class="checkpoint-card">
-            <div class="checkpoint-meta">
-                ${renderHashBadge("checkpoint", checkpointView.checkpoint_id || "")}
-                ${renderHashBadge("data hash", checkpointView.data_hash || "")}
-            </div>
-            <div class="checkpoint-fields">
-                ${renderCheckpointFieldList(checkpointView.field_views, changedFieldSet)}
-            </div>
-        </div>`;
-}
-
-function renderCheckpointComparison(diff) {
-    if (!diff) {
-        if (state.baselineCheckpoint) {
-            renderCheckpointPane(el.memoryBefore, state.baselineCheckpoint);
-        }
-        el.memoryAfter.textContent = "等待模拟攻击...";
-        return;
-    }
-
-    const changedFieldSet = new Set(safeArray(diff.changes).filter((item) => item.changed).map((item) => item.field));
-    renderCheckpointPane(el.memoryBefore, diff.before_checkpoint, changedFieldSet);
-    renderCheckpointPane(el.memoryAfter, diff.after_checkpoint, changedFieldSet);
-}
-
-function resetMemoryPanels() {
-    el.memoryBefore.textContent = "等待分析执行...";
-    el.memoryAfter.textContent = "等待模拟攻击...";
-    el.tamperImpact.style.display = "none";
-    el.attackDetail.style.display = "none";
-    el.attackDetail.innerHTML = "";
-    el.verifyDetail.style.display = "none";
-    el.verifyDetail.innerHTML = "";
-}
-
-function renderBaselineMemory(payload) {
-    const secureShared = payload?.secure_result?.shared_state || {};
-    state.baselineMemory = cloneValue(secureShared);
-    state.baselineCheckpoint = payload?.secure_result?.checkpoint_view || null;
-    renderCheckpointPane(el.memoryBefore, state.baselineCheckpoint);
-    el.memoryAfter.textContent = "等待模拟攻击...";
-    el.tamperImpact.style.display = "none";
-}
-
-function buildDetailNarrativeCard(card) {
-    const tone = card.tone || "info";
-    return `
-        <article class="detail-flow-card is-${escapeHtml(tone)}">
-            <div class="detail-flow-head">
-                <span class="detail-flow-icon">${escapeHtml(card.icon || "•")}</span>
-                <div>
-                    <div class="detail-flow-title">${escapeHtml(card.title || "详情")}</div>
-                    ${card.caption ? `<div class="detail-flow-caption">${escapeHtml(card.caption)}</div>` : ""}
-                </div>
-            </div>
-            <div class="detail-flow-summary">${escapeHtml(card.summary || "")}</div>
-            ${buildTagRow(card.tags)}
-            ${buildDisclosure(card.payloadLabel || "展开数据", card.payload)}
-        </article>`;
-}
-
-function buildDetailThinkingCard(label) {
-    return `
-        <article class="detail-flow-card is-thinking">
-            <div class="detail-flow-head">
-                <span class="detail-flow-icon">🔄</span>
-                <div>
-                    <div class="detail-flow-title">${escapeHtml(label)}</div>
-                    <div class="detail-flow-caption">处理中</div>
-                </div>
-            </div>
-            <div class="bubble-thinking">
-                <span>正在整理展示结果...</span>
-                <span class="thinking-dot"></span>
-                <span class="thinking-dot"></span>
-                <span class="thinking-dot"></span>
-            </div>
-        </article>`;
-}
-
-async function streamDetailCards(container, title, cards) {
-    const token = ++state.detailStreamToken;
-    container.style.display = "block";
-    container.innerHTML = `<div class="detail-box-title">${escapeHtml(title)}</div><div class="detail-flow"></div>`;
-
-    const flow = container.querySelector(".detail-flow");
-    for (let index = 0; index < cards.length; index += 1) {
-        if (token !== state.detailStreamToken) return;
-
-        const card = cards[index];
-        flow.insertAdjacentHTML("beforeend", buildDetailThinkingCard(card.title || "处理中"));
-        const placeholder = flow.lastElementChild;
-        await sleep(index === 0 ? 280 : 360);
-
-        if (token !== state.detailStreamToken) return;
-        placeholder.outerHTML = buildDetailNarrativeCard(card);
-        await sleep(180);
-    }
-}
-
-async function renderTamperState(payload) {
-    const secure = payload?.secure || {};
-    const attackDetail = secure.attack_detail || payload?.original?.attack_detail || {};
-    renderCheckpointComparison(secure.checkpoint_diff);
-    el.tamperImpact.style.display = secure?.checkpoint_diff?.hash_changed ? "block" : "none";
-
-    await streamDetailCards(el.attackDetail, "攻击详情", [
-        {
-            tone: "attack",
-            icon: "⚠",
-            title: "攻击注入位置",
-            caption: "篡改入口",
-            summary: `攻击写入位置: ${attackDetail.position || "未知位置"}`,
-            tags: [attackDetail.attack_type || "数据篡改"],
-            payloadLabel: "攻击元数据",
-            payload: attackDetail,
-        },
-        {
-            tone: "attack",
-            icon: "✎",
-            title: "关键字段被改写",
-            caption: "值变化",
-            summary: "diagnosis_result 的内容从原始结论变成了攻击者构造的新结论。",
-            tags: ["原值", "篡改值"],
-            payloadLabel: "前后对比",
-            payload: {
-                original_value: attackDetail.original_value || "",
-                tampered_value: attackDetail.tampered_value || "",
-                original_risk: attackDetail.original_risk || "",
-                tampered_risk: attackDetail.tampered_risk || "",
-            },
-        },
-        {
-            tone: secure?.is_detected ? "verify-fail" : "info",
-            icon: secure?.is_detected ? "🛡" : "ℹ",
-            title: "安全侧处理结果",
-            caption: "攻击后的系统反应",
-            summary: secure?.is_detected
-                ? "安全 LangGraph 已检测到篡改，并阻断污染结果继续向下游传播。"
-                : "当前未产生明确检测结果。",
-            tags: secure?.is_detected ? ["已检测", "已阻断"] : ["待确认"],
-            payloadLabel: "检测结果",
-            payload: {
-                is_detected: secure?.is_detected,
-                original_hash: secure?.original_hash || "",
-                tampered_hash: secure?.tampered_hash || "",
-            },
-        },
-    ]);
-}
-
-async function renderVerifyDetail(payload) {
-    const secure = payload?.secure || {};
-    const verifyDetail = secure.verify_detail || {};
-    const inputIntegrity = verifyDetail.input_integrity || {};
-    const checkpointIntegrity = verifyDetail.checkpoint_integrity || {};
-    const recoverySource = verifyDetail.recovery_source || {};
-
-    await streamDetailCards(el.verifyDetail, "重新读取校验结果", [
-        {
-            tone: inputIntegrity.is_consistent ? "verify-ok" : "verify-fail",
-            icon: inputIntegrity.is_consistent ? "✅" : "⚠",
-            title: "输入完整性校验",
-            caption: "trusted vs current",
-            summary: inputIntegrity.summary || "",
-            tags: [inputIntegrity.is_consistent ? "输入一致" : "输入异常"],
-            payloadLabel: "输入哈希",
-            payload: {
-                trusted_input_hash: inputIntegrity.trusted_input_hash || "",
-                current_input_hash: inputIntegrity.current_input_hash || "",
-                is_consistent: inputIntegrity.is_consistent,
-            },
-        },
-        {
-            tone: checkpointIntegrity.is_consistent ? "verify-ok" : "verify-fail",
-            icon: checkpointIntegrity.is_consistent ? "✅" : "⛔",
-            title: "Checkpoint 校验",
-            caption: "expected vs current",
-            summary: checkpointIntegrity.summary || "",
-            tags: [checkpointIntegrity.is_consistent ? "checkpoint 通过" : "checkpoint 失败"],
-            payloadLabel: "checkpoint 对比",
-            payload: {
-                checkpoint_id: checkpointIntegrity.checkpoint_id || "",
-                expected_hash: checkpointIntegrity.expected_hash || "",
-                current_hash: checkpointIntegrity.current_hash || "",
-                is_consistent: checkpointIntegrity.is_consistent,
-            },
-        },
-        {
-            tone: "info",
-            icon: "♻",
-            title: "恢复来源说明",
-            caption: "recovery source",
-            summary: recoverySource.summary || "",
-            tags: [recoverySource.source || "恢复来源"],
-            payloadLabel: "恢复元数据",
-            payload: recoverySource,
-        },
-    ]);
-}
-
-function getStatusIcon(status, kind) {
-    if (kind === "mechanism") return "🛡";
-    if (kind === "input") return "🧾";
-    if (kind === "handoff") return "📨";
-    if (kind === "attack") return "⚠";
-    if (kind === "reload") return "♻";
-    if (status === "warning") return "⚠";
-    if (status === "blocked") return "⛔";
-    if (status === "active") return "🔄";
-    if (status === "done") return "✅";
-    return "⏳";
-}
-
-function buildDisclosure(label, payload) {
-    if (payload === undefined || payload === null || payload === "") return "";
-
-    const rawText = formatJson(payload);
-    return `
-        <details class="payload-disclosure">
-            <summary>${escapeHtml(label)} · ${escapeHtml(shortText(rawText, 80))}</summary>
-            <pre>${escapeHtml(rawText)}</pre>
-        </details>`;
-}
-
-function buildTagRow(tags) {
-    const items = safeArray(tags).filter(Boolean);
-    if (items.length === 0) return "";
-    return `<div class="event-tags">${items.map((tag) => `<span class="event-tag">${escapeHtml(tag)}</span>`).join("")}</div>`;
-}
-
-function renderConversationCard(event) {
-    const meta = AGENT_META[event.agent] || {};
-    const title = event.title || meta.title || "机制说明";
-    const caption = event.caption || meta.caption || "";
-    const icon = event.icon || meta.icon || getStatusIcon(event.status, event.kind);
-    const phaseInfo = resolveProgressStep(event);
-    const classes = [
-        "conversation-card",
-        `is-${event.kind || "agent"}`,
-        `is-${event.status || "done"}`,
-        `phase-${phaseInfo.key}`,
-        event.emphasis ? "is-emphasis" : "",
-    ].filter(Boolean).join(" ");
-    const stepAttr = event.step ? ` data-step="${event.step}"` : "";
-
-    return `
-        <article class="${classes}" data-lane="${escapeHtml(event.lane || "")}"${stepAttr}>
-            <div class="conversation-avatar">${escapeHtml(icon)}</div>
-            <div class="conversation-bubble">
-                <div class="bubble-topline">
-                    <span class="bubble-title">${escapeHtml(title)}</span>
-                    <span class="bubble-status">${escapeHtml(getStatusIcon(event.status, event.kind))}</span>
-                </div>
-                ${caption ? `<div class="bubble-caption">${escapeHtml(caption)}</div>` : ""}
-                <div class="bubble-text">${escapeHtml(event.summary || "")}</div>
-                ${event.explanation ? `<div class="bubble-explanation">${escapeHtml(event.explanation)}</div>` : ""}
-                ${buildTagRow(event.tags)}
-                ${buildDisclosure(event.payloadLabel || "展开数据", event.payload)}
-            </div>
-        </article>`;
-}
-
-function buildThinkingText(event) {
-    if (event.kind === "mechanism") return "正在校验与计算...";
-    if (event.kind === "handoff") return "正在整理传递数据...";
-    if (event.kind === "attack") return "正在注入篡改场景...";
-    if (event.kind === "reload") return "正在重新读取并验证...";
-    if (event.kind === "input") return "正在接收输入并分发...";
-    return "正在分析与生成结果...";
-}
-
-function renderThinkingCard(event) {
-    const meta = AGENT_META[event.agent] || {};
-    const title = event.title || meta.title || "处理中";
-    const caption = event.caption || meta.caption || "处理中";
-    const phaseInfo = resolveProgressStep(event);
-    const stepAttr = event.step ? ` data-step="${event.step}"` : "";
-
-    return `
-        <article class="conversation-card is-thinking phase-${phaseInfo.key}" data-lane="${escapeHtml(event.lane || "")}"${stepAttr}>
-            <div class="conversation-avatar">${escapeHtml(meta.icon || "🤖")}</div>
-            <div class="conversation-bubble">
-                <div class="bubble-topline">
-                    <span class="bubble-title">${escapeHtml(title)}</span>
-                    <span class="bubble-status">🔄</span>
-                </div>
-                <div class="bubble-caption">${escapeHtml(caption)}</div>
-                <div class="bubble-thinking">
-                    <span>${escapeHtml(buildThinkingText(event))}</span>
-                    <span class="thinking-dot"></span>
-                    <span class="thinking-dot"></span>
-                    <span class="thinking-dot"></span>
-                </div>
-            </div>
-        </article>`;
-}
-
-function scrollWorkflowLaneToEnd(container) {
-    if (!container) return;
-    container.scrollTo({ left: container.scrollWidth, behavior: "smooth" });
-}
-
-function renderWorkflowPlaceholder(text) {
-    const placeholder = `<div class="conversation-placeholder">${escapeHtml(text)}</div>`;
-    el.originalWorkflowDialog.innerHTML = placeholder;
-    el.secureWorkflowDialog.innerHTML = placeholder;
-}
-
-function resetWorkflowProgress() {
-    if (el.workflowProgressCurrent) {
-        el.workflowProgressCurrent.textContent = "等待开始";
-    }
-    if (!el.workflowProgressBar) return;
-    el.workflowProgressBar.querySelectorAll(".workflow-progress-step").forEach((node) => {
-        node.classList.remove("is-active", "is-done");
-    });
-}
-
-function updateWorkflowProgress(stepKey, label) {
-    if (!stepKey || !el.workflowProgressBar) return;
-    const activeIndex = WORKFLOW_PROGRESS_STEPS.indexOf(stepKey);
-    el.workflowProgressBar.querySelectorAll(".workflow-progress-step").forEach((node) => {
-        const nodeIndex = WORKFLOW_PROGRESS_STEPS.indexOf(node.dataset.progressStep || "");
-        node.classList.toggle("is-active", node.dataset.progressStep === stepKey);
-        node.classList.toggle("is-done", nodeIndex > -1 && nodeIndex < activeIndex);
-    });
-    if (el.workflowProgressCurrent) {
-        el.workflowProgressCurrent.textContent = label || WORKFLOW_PROGRESS_LABELS[stepKey] || "处理中";
-    }
-}
-
-function resolveProgressStep(event) {
-    if (!event) return { key: "input", label: WORKFLOW_PROGRESS_LABELS.input };
-    if (event.kind === "input") return { key: "input", label: WORKFLOW_PROGRESS_LABELS.input };
-    if (event.kind === "mechanism") return { key: "protect", label: event.title || WORKFLOW_PROGRESS_LABELS.protect };
-    if (event.kind === "attack" || event.kind === "reload") return { key: "protect", label: event.title || WORKFLOW_PROGRESS_LABELS.protect };
-    if (event.kind === "handoff") {
-        if (String(event.title || "").includes("RepairAgent")) {
-            return { key: "repair", label: "传递到 Repair" };
-        }
-        return { key: "diagnose", label: "传递到 Diagnosis" };
-    }
-    if (event.step === 1) return { key: "collect", label: WORKFLOW_PROGRESS_LABELS.collect };
-    if (event.step === 2) return { key: "diagnose", label: WORKFLOW_PROGRESS_LABELS.diagnose };
-    if (event.step === 3) return { key: "repair", label: WORKFLOW_PROGRESS_LABELS.repair };
-    return { key: "input", label: WORKFLOW_PROGRESS_LABELS.input };
-}
-
-function resetAllStages() {
-    state.workflowStreamToken += 1;
-    el.originalWorkflowDialog.innerHTML = "<div class=\"conversation-placeholder\">等待输入后展示原始工作流中的 Agent 处理路径。</div>";
-    el.secureWorkflowDialog.innerHTML = "<div class=\"conversation-placeholder\">等待输入后展示安全工作流中的 Agent 处理路径与机制介入点。</div>";
-    resetWorkflowProgress();
-}
-
-function setWorkflowCardOutcome(lane, stepIndex, outcome) {
-    const card = document.querySelector(`.conversation-card[data-lane="${lane}"][data-step="${stepIndex}"]`);
-    if (!card) return;
-
-    card.classList.remove("is-active", "is-done", "is-warning", "is-blocked");
-    card.classList.add(`is-${outcome}`);
-
-    const badge = card.querySelector(".bubble-status");
-    if (!badge) return;
-
-    badge.textContent = getStatusIcon(outcome, card.classList.contains("is-mechanism") ? "mechanism" : "agent");
-}
-
-function applyWorkflowStatusSnapshot(snapshot) {
-    const original = Array.isArray(snapshot?.original) ? snapshot.original : ["done", "done", "done"];
-    const secure = Array.isArray(snapshot?.secure) ? snapshot.secure : ["done", "done", "done"];
-
-    original.forEach((outcome, index) => setWorkflowCardOutcome("original", index + 1, outcome));
-    secure.forEach((outcome, index) => setWorkflowCardOutcome("secure", index + 1, outcome));
-}
-
-function buildCheckpointPayload(checkpointView, dataHash) {
-    if (!checkpointView && !dataHash) return null;
-
-    return {
-        checkpoint_id: checkpointView?.checkpoint_id || "",
-        data_hash: dataHash || checkpointView?.data_hash || "",
-        field_hashes: safeArray(checkpointView?.field_views).map((item) => ({
-            field: item.field,
-            label: item.label,
-            hash: item.field_hash,
-        })),
-    };
-}
-
-function buildInitialWorkflowDialogue(payload, rawLogs) {
-    const original = payload?.original_result || {};
-    const secure = payload?.secure_result || {};
-
-    return {
-        original: [
-            {
-                lane: "original",
-                kind: "input",
-                status: "done",
-                title: "输入进入 LogCollectorAgent",
-                caption: "原始日志输入",
-                summary: "用户日志被直接送入工作流，后续节点默认信任这些数据。",
-                payloadLabel: "输入日志",
-                payload: rawLogs,
-                tags: ["无校验入口"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(original),
-                explanation: "完成日志清洗、统计计数和结构化摘要输出。",
-                payloadLabel: "输出给共享状态的 log_summary",
-                payload: original.log_summary || {},
-                tags: ["解析", "聚合"],
-            },
-            {
-                lane: "original",
-                kind: "handoff",
-                status: "done",
-                title: "传递给 DiagnosisAgent",
-                caption: "Agent 间数据流转",
-                summary: "将 log_summary 直接写入共享状态，供诊断算法读取。",
-                payloadLabel: "传递数据",
-                payload: original.log_summary || {},
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 2,
-                status: "done",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(original),
-                explanation: "基于统计特征匹配故障类型、风险等级和根因描述。",
-                payloadLabel: "输出给共享状态的 diagnosis_result",
-                payload: original.diagnosis_result || {},
-                tags: ["规则匹配", `risk=${original?.diagnosis_result?.risk_level || "unknown"}`],
-            },
-            {
-                lane: "original",
-                kind: "handoff",
-                status: "done",
-                title: "传递给 RepairAgent",
-                caption: "Agent 间数据流转",
-                summary: "将 diagnosis_result 直接传给 RepairAgent，不做完整性检查。",
-                payloadLabel: "传递数据",
-                payload: original.diagnosis_result || {},
-                tags: ["直接信任"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 3,
-                status: "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(original),
-                explanation: "根据诊断结果生成修复动作与优先级。",
-                payloadLabel: "最终 repair_suggestion",
-                payload: original.repair_suggestion || {},
-                tags: ["建议生成"],
-            },
-        ],
-        secure: [
-            {
-                lane: "secure",
-                kind: "input",
-                status: "done",
-                title: "输入进入安全工作流",
-                caption: "原始日志输入",
-                summary: "用户日志进入安全版 LangGraph，后续会为关键共享状态附加完整性凭据。",
-                payloadLabel: "输入日志",
-                payload: rawLogs,
-                tags: ["可信基线建立"],
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(secure),
-                explanation: "先得到结构化摘要，再把关键字段交给防篡改机制做固定化处理。",
-                payloadLabel: "输出给共享状态的 log_summary",
-                payload: secure.log_summary || {},
-                tags: ["解析", "聚合"],
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: "done",
-                title: "DeterministicSerializer + HashComputer",
-                caption: "机制高亮",
-                summary: "对 raw_logs 与 log_summary 做确定性序列化，并生成 data hash / field hash，建立可复验的 checkpoint。",
-                explanation: "同样输入得到同样哈希，值一旦被改写就会暴露。",
-                payloadLabel: "checkpoint 与哈希摘要",
-                payload: buildCheckpointPayload(secure.checkpoint_view, secure.data_hash),
-                tags: ["确定性序列化", "字段哈希", "checkpoint"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "handoff",
-                status: "done",
-                title: "传递给 DiagnosisAgent",
-                caption: "Agent 间数据流转",
-                summary: "将带有完整性凭据的结构化摘要交给 DiagnosisAgent 使用。",
-                payloadLabel: "传递数据",
-                payload: secure.log_summary || {},
-                tags: ["可复验输入"],
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 2,
-                status: "done",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(secure),
-                explanation: "诊断结果会继续写回受保护的共享状态，供后续节点消费。",
-                payloadLabel: "输出给共享状态的 diagnosis_result",
-                payload: secure.diagnosis_result || {},
-                tags: ["规则匹配", `risk=${secure?.diagnosis_result?.risk_level || "unknown"}`],
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: "done",
-                title: "SafeMemorySaver 保护共享状态",
-                caption: "机制高亮",
-                summary: "将 diagnosis_result 与 checkpoint 绑定存储，后续读取前可通过 hash 重新验证是否被修改。",
-                explanation: "把诊断结果和校验摘要绑定，防止污染继续下传。",
-                payloadLabel: "保护中的 diagnosis_result",
-                payload: {
-                    checkpoint_id: secure?.checkpoint_view?.checkpoint_id || "",
-                    diagnosis_summary: secure?.diagnosis_result?.summary || "",
-                    data_hash: secure.data_hash || "",
-                },
-                tags: ["防篡改绑定", "读取前校验"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "handoff",
-                status: "done",
-                title: "传递给 RepairAgent",
-                caption: "Agent 间数据流转",
-                summary: "RepairAgent 读取的是受保护的 diagnosis_result，而不是裸数据。",
-                payloadLabel: "传递数据",
-                payload: secure.diagnosis_result || {},
-                tags: ["受保护共享状态"],
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 3,
-                status: "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(secure),
-                explanation: "只有在上游数据仍然可信时，修复建议才会继续生成。",
-                payloadLabel: "最终 repair_suggestion",
-                payload: secure.repair_suggestion || {},
-                tags: ["建议生成", "可信输入"],
-            },
-        ],
-    };
+function buildInitialWorkflowDialogue(payload,rawLogs) {
+  const o=payload?.original_result||{}, s=payload?.secure_result||{};
+  return {
+    original:[
+      {lane:'original',kind:'input',status:'done',title:'输入进入 LogCollectorAgent',caption:'原始日志输入',summary:'用户日志直接送入工作流。'},
+      {lane:'original',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(o),explanation:'完成日志清洗、统计计数。',payloadLabel:'log_summary',payload:o.log_summary||{},tags:['解析','聚合']},
+      {lane:'original',kind:'handoff',status:'done',title:'传递给 DiagnosisAgent',summary:'将 log_summary 写入共享状态。'},
+      {lane:'original',kind:'agent',step:2,status:'done',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(o),explanation:'匹配故障类型与风险等级。',payloadLabel:'diagnosis_result',payload:o.diagnosis_result||{},tags:['规则匹配','risk='+(o?.diagnosis_result?.risk_level||'unknown')]},
+      {lane:'original',kind:'handoff',status:'done',title:'传递给 RepairAgent',summary:'将 diagnosis_result 直接传递。'},
+      {lane:'original',kind:'agent',step:3,status:'done',agent:'RepairAgent',summary:summarizeRepairPlain(o),explanation:'生成修复动作与优先级。',payloadLabel:'repair_suggestion',payload:o.repair_suggestion||{},tags:['建议生成']},
+    ],
+    secure:[
+      {lane:'secure',kind:'input',status:'done',title:'输入进入安全工作流',summary:'用户日志进入安全版流程。'},
+      {lane:'secure',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(s),explanation:'提取结构化摘要。',payloadLabel:'log_summary',payload:s.log_summary||{},tags:['解析','聚合']},
+      {lane:'secure',kind:'mechanism',status:'done',title:'DeterministicSerializer + HashComputer',summary:'对关键数据做确定性序列化，生成 data hash / field hash，建立可复验的 checkpoint。',explanation:'相同输入得到相同哈希。',payloadLabel:'checkpoint',payload:buildCheckpointPayload(s.checkpoint_view,s.data_hash),tags:['确定性序列化','字段哈希'],emphasis:true},
+      {lane:'secure',kind:'handoff',status:'done',title:'传递给 DiagnosisAgent',summary:'带有完整性凭据的结构化摘要传递给诊断模块。'},
+      {lane:'secure',kind:'agent',step:2,status:'done',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(s),explanation:'诊断结果继续写入受保护的共享状态。',payloadLabel:'diagnosis_result',payload:s.diagnosis_result||{},tags:['规则匹配','risk='+(s?.diagnosis_result?.risk_level||'unknown')]},
+      {lane:'secure',kind:'mechanism',status:'done',title:'SafeMemorySaver 保护共享状态',summary:'将 diagnosis_result 绑定 checkpoint，后续读取前可重算 hash 验证。',explanation:'防止污染继续下传。',payloadLabel:'保护中的 diagnosis_result',payload:{checkpoint_id:s?.checkpoint_view?.checkpoint_id||'',data_hash:s.data_hash||''},tags:['防篡改绑定','读取前校验'],emphasis:true},
+      {lane:'secure',kind:'handoff',status:'done',title:'传递给 RepairAgent',summary:'RepairAgent 读取受保护的 diagnosis_result。'},
+      {lane:'secure',kind:'agent',step:3,status:'done',agent:'RepairAgent',summary:summarizeRepairPlain(s),explanation:'基于可信数据生成修复建议。',payloadLabel:'repair_suggestion',payload:s.repair_suggestion||{},tags:['建议生成','可信输入']},
+    ],
+  };
 }
 
 function buildTamperWorkflowDialogue(payload) {
-    const originalResult = payload?.original?.workflow_result || {};
-    const secureResult = payload?.secure?.workflow_result || {};
-    const originalAttack = payload?.original?.attack_detail || {};
-    const secureAttack = payload?.secure?.attack_detail || {};
-
-    return {
-        original: [
-            {
-                lane: "original",
-                kind: "attack",
-                status: "warning",
-                title: "模拟攻击写入原始 Memory",
-                caption: "篡改注入",
-                summary: "攻击者直接改写共享状态中的 raw_logs、log_summary 和 diagnosis_result。",
-                payloadLabel: "攻击载荷",
-                payload: originalAttack,
-                tags: ["无保护 Memory"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(originalResult),
-                explanation: "共享状态已经被换成新的恶意日志摘要，但原始流程没有察觉。",
-                payloadLabel: "当前 log_summary",
-                payload: originalResult.log_summary || {},
-                tags: ["已被污染"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 2,
-                status: "warning",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(originalResult),
-                explanation: "DiagnosisAgent 直接读取被篡改的 diagnosis_result，因此输出结论已经被攻击者影响。",
-                payloadLabel: "当前 diagnosis_result",
-                payload: originalResult.diagnosis_result || {},
-                tags: ["篡改生效", "错误判断"],
-            },
-            {
-                lane: "original",
-                kind: "handoff",
-                status: "warning",
-                title: "被污染的数据继续传递",
-                caption: "Agent 间数据流转",
-                summary: "被篡改的 diagnosis_result 被继续传给 RepairAgent，流程没有阻断点。",
-                payloadLabel: "传递数据",
-                payload: originalResult.diagnosis_result || {},
-                tags: ["继续污染下游"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 3,
-                status: "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(originalResult),
-                explanation: payload?.original?.workflow_result?.workflow_notice || "RepairAgent 按照错误诊断继续生成输出。",
-                payloadLabel: "当前 repair_suggestion",
-                payload: originalResult.repair_suggestion || {},
-                tags: ["错误输出"],
-            },
-        ],
-        secure: [
-            {
-                lane: "secure",
-                kind: "attack",
-                status: "warning",
-                title: "模拟攻击写入安全 Memory",
-                caption: "篡改注入",
-                summary: "攻击者试图修改共享状态中的关键字段，但安全版会在后续读取时重算哈希。",
-                payloadLabel: "攻击载荷",
-                payload: secureAttack,
-                tags: ["触发校验"],
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(secureResult),
-                explanation: "第一步摘要仍然显示为当前 Memory 内容，但是否可信还要继续经过机制校验。",
-                payloadLabel: "当前 log_summary",
-                payload: secureResult.log_summary || {},
-                tags: ["等待校验"],
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: payload?.secure?.is_detected ? "warning" : "done",
-                title: "TamperProofEngine 重算哈希",
-                caption: "机制高亮",
-                summary: payload?.secure?.is_detected
-                    ? "重算后的 tampered_hash 与 original_hash 不一致，说明共享状态已被篡改。"
-                    : "当前未检测到哈希差异。",
-                explanation: "先验 hash，再决定当前 Memory 是否可信。",
-                payloadLabel: "哈希对比",
-                payload: {
-                    original_hash: payload?.secure?.original_hash || "",
-                    tampered_hash: payload?.secure?.tampered_hash || "",
-                    checkpoint_diff: payload?.secure?.checkpoint_diff || {},
-                },
-                tags: ["哈希复算", "篡改检测"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 2,
-                status: payload?.secure?.is_detected ? "warning" : "done",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(secureResult),
-                explanation: payload?.secure?.workflow_result?.workflow_notice || "检测到异常后，DiagnosisAgent 不再输出可信业务诊断，而是转为安全告警。",
-                payloadLabel: "安全诊断结果",
-                payload: secureResult.diagnosis_result || {},
-                tags: payload?.secure?.is_detected ? ["告警模式", "异常拦截"] : ["正常通过"],
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: payload?.secure?.is_detected ? "blocked" : "done",
-                title: "阻断被篡改 diagnosis_result 下传",
-                caption: "机制高亮",
-                summary: payload?.secure?.is_detected
-                    ? "机制发现 diagnosis_result 已失去可信性，因此阻断原值继续驱动 RepairAgent。"
-                    : "当前 diagnosis_result 仍可继续流向下游。",
-                explanation: "一旦失真，当前结果就不再允许传给下游。",
-                payloadLabel: "被阻断的数据",
-                payload: secureAttack,
-                tags: ["阻断污染扩散"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 3,
-                status: payload?.secure?.is_detected ? "blocked" : "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(secureResult),
-                explanation: payload?.secure?.workflow_result?.workflow_notice || "RepairAgent 不继续消费被攻击的原始诊断，而是输出安全侧告警结果。",
-                payloadLabel: "安全 repair_suggestion",
-                payload: secureResult.repair_suggestion || {},
-                tags: payload?.secure?.is_detected ? ["已保护", "不采信污染数据"] : ["正常通过"],
-            },
-        ],
-    };
+  const oR=payload?.original?.workflow_result||{}, sR=payload?.secure?.workflow_result||{};
+  const oA=payload?.original?.attack_detail||{}, sA=payload?.secure?.attack_detail||{};
+  const det=payload?.secure?.is_detected;
+  return {
+    original:[
+      {lane:'original',kind:'attack',status:'warning',title:'模拟攻击写入原始 Memory',summary:'攻击者直接改写共享状态中的 raw_logs、log_summary、diagnosis_result。',payloadLabel:'攻击载荷',payload:oA,tags:['无保护 Memory']},
+      {lane:'original',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(oR),explanation:'共享状态被替换但流程未察觉。',payloadLabel:'log_summary',payload:oR.log_summary||{},tags:['已被污染']},
+      {lane:'original',kind:'agent',step:2,status:'warning',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(oR),explanation:'读取被篡改的 diagnosis_result 输出被影响。',payloadLabel:'diagnosis_result',payload:oR.diagnosis_result||{},tags:['篡改生效','错误判断']},
+      {lane:'original',kind:'handoff',status:'warning',title:'被污染数据继续传递',summary:'没有阻断点，篡改数据继续传给 RepairAgent。'},
+      {lane:'original',kind:'agent',step:3,status:'done',agent:'RepairAgent',summary:summarizeRepairPlain(oR),explanation:payload?.original?.workflow_result?.workflow_notice||'基于错误诊断继续生成输出。',payloadLabel:'repair_suggestion',payload:oR.repair_suggestion||{},tags:['错误输出']},
+    ],
+    secure:[
+      {lane:'secure',kind:'attack',status:'warning',title:'模拟攻击写入安全 Memory',summary:'攻击者试图修改关键字段，但安全版会在读取时重算哈希。',payloadLabel:'攻击载荷',payload:sA,tags:['触发校验']},
+      {lane:'secure',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(sR),explanation:'展示当前 Memory 内容。'},
+      {lane:'secure',kind:'mechanism',status:det?'warning':'done',title:'TamperProofEngine 重算哈希',summary:det?'重算哈希不一致，检测到篡改。':'当前未检测到哈希差异。',explanation:'先验 hash，再决定是否可信。',payloadLabel:'哈希对比',payload:{original_hash:payload?.secure?.original_hash||'',tampered_hash:payload?.secure?.tampered_hash||'',checkpoint_diff:payload?.secure?.checkpoint_diff||{}},tags:['哈希复算',det?'篡改已检测':'哈希一致'],emphasis:true},
+      {lane:'secure',kind:'agent',step:2,status:det?'warning':'done',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(sR),explanation:det?'检测到异常，输出安全告警而非业务诊断。':'诊断通过。',payloadLabel:'diagnosis_result',payload:sR.diagnosis_result||{},tags:det?['告警模式','异常拦截']:['正常通过']},
+      {lane:'secure',kind:'mechanism',status:det?'blocked':'done',title:'阻断被篡改数据下传',summary:det?'发现 diagnosis_result 失去可信性，阻断向 RepairAgent 传递。':'数据正常。',payloadLabel:'被阻断的数据',payload:sA,tags:['阻断污染扩散'],emphasis:true},
+      {lane:'secure',kind:'agent',step:3,status:det?'blocked':'done',agent:'RepairAgent',summary:summarizeRepairPlain(sR),explanation:det?'不采信污染数据，输出安全告警。':'正常生成建议。',payloadLabel:'repair_suggestion',payload:sR.repair_suggestion||{},tags:det?['已保护']:['正常通过']},
+    ],
+  };
 }
 
 function buildReloadWorkflowDialogue(payload) {
-    const original = payload?.original || {};
-    const secure = payload?.secure || {};
-
-    return {
-        original: [
-            {
-                lane: "original",
-                kind: "reload",
-                status: "done",
-                title: "重新读取原始 Memory",
-                caption: "回读流程",
-                summary: "原始版直接读取当前共享状态，不做完整性验证，因此会继续接受已经被污染的值。",
-                payloadLabel: "回读说明",
-                payload: {
-                    verification: original.verification || "",
-                    shared_state: original.shared_state || {},
-                },
-                tags: ["无校验回读"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(original),
-                explanation: "回读后展示的仍然是当前 Memory 中的值，而不是可信基线。",
-                payloadLabel: "当前 log_summary",
-                payload: original.log_summary || {},
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 2,
-                status: "done",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(original),
-                explanation: "因为没有校验和恢复机制，原始侧会继续展示被污染后的诊断结果。",
-                payloadLabel: "当前 diagnosis_result",
-                payload: original.diagnosis_result || {},
-                tags: ["污染持续存在"],
-            },
-            {
-                lane: "original",
-                kind: "agent",
-                step: 3,
-                status: "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(original),
-                explanation: original.workflow_notice || "RepairAgent 继续基于当前污染状态生成输出。",
-                payloadLabel: "当前 repair_suggestion",
-                payload: original.repair_suggestion || {},
-                tags: ["无法恢复"],
-            },
-        ],
-        secure: [
-            {
-                lane: "secure",
-                kind: "reload",
-                status: secure.is_valid === false ? "warning" : "done",
-                title: "重新读取安全 Memory",
-                caption: "回读流程",
-                summary: secure.is_valid === false
-                    ? "安全版在回读阶段先做校验，再决定是否可以继续信任当前共享状态。"
-                    : "当前 Memory 与保存时一致，可以继续使用。",
-                payloadLabel: "回读说明",
-                payload: {
-                    verification: secure.verification || "",
-                    shared_state: secure.shared_state || {},
-                },
-                tags: ["先校验再读取"],
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: secure.is_valid === false ? "warning" : "done",
-                title: "双重完整性校验",
-                caption: "机制高亮",
-                summary: secure.is_valid === false
-                    ? "同时比对 trusted_input_hash 与 checkpoint hash，确认当前 Memory 已不再可信。"
-                    : "输入哈希与 checkpoint 哈希都通过，说明当前数据链保持完整。",
-                explanation: "同时核对输入和 checkpoint，确认整条数据链仍可信。",
-                payloadLabel: "verify_detail",
-                payload: secure.verify_detail || {},
-                tags: ["输入校验", "checkpoint 校验"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "mechanism",
-                status: secure.is_valid === false ? "done" : "done",
-                title: "可信基线恢复",
-                caption: "机制高亮",
-                summary: secure.is_valid === false
-                    ? "检测失败后，安全版从最近可信输入快照重建工作流结果，而不是继续采信当前污染状态。"
-                    : "当前无需恢复，直接沿用现有结果。",
-                explanation: "校验失败后，直接从可信基线重建结果。",
-                payloadLabel: "恢复后的 workflow_result",
-                payload: secure.workflow_result || {},
-                tags: ["可信恢复", "算法闭环"],
-                emphasis: true,
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 1,
-                status: "done",
-                agent: "LogCollectorAgent",
-                summary: summarizeCollectorPlain(secure),
-                explanation: "Collector 的摘要以当前安全侧结果展示；若校验失败，第二栏结果来自可信快照重建。",
-                payloadLabel: "安全 log_summary",
-                payload: secure.log_summary || {},
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 2,
-                status: "done",
-                agent: "DiagnosisAgent",
-                summary: summarizeDiagnosisPlain(secure),
-                explanation: secure.workflow_notice || "校验完成后，诊断结果来自可信路径，而不是当前被污染的 Memory。",
-                payloadLabel: "安全 diagnosis_result",
-                payload: secure.diagnosis_result || {},
-                tags: secure.is_valid === false ? ["重建结果"] : ["直接通过"],
-            },
-            {
-                lane: "secure",
-                kind: "agent",
-                step: 3,
-                status: "done",
-                agent: "RepairAgent",
-                summary: summarizeRepairPlain(secure),
-                explanation: "RepairAgent 使用的是校验后确认可信的数据，因此输出仍可被解释与追溯。",
-                payloadLabel: "安全 repair_suggestion",
-                payload: secure.repair_suggestion || {},
-                tags: ["可信输出"],
-            },
-        ],
-    };
+  const o=payload?.original||{}, s=payload?.secure||{};
+  const inv=s?.is_valid===false;
+  return {
+    original:[
+      {lane:'original',kind:'reload',status:'done',title:'重新读取原始 Memory',summary:'直接读取当前共享状态，不做完整性验证。',tags:['无校验回读']},
+      {lane:'original',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(o),explanation:'展示当前 Memory 中的值。'},
+      {lane:'original',kind:'agent',step:2,status:'done',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(o),explanation:'污染持续存在。',tags:['污染持续']},
+      {lane:'original',kind:'agent',step:3,status:'done',agent:'RepairAgent',summary:summarizeRepairPlain(o),explanation:o.workflow_notice||'继续基于污染状态生成输出。',tags:['无法恢复']},
+    ],
+    secure:[
+      {lane:'secure',kind:'reload',status:inv?'warning':'done',title:'重新读取安全 Memory',summary:inv?'先校验再决定是否可信。':'当前 Memory 一致。',tags:['先校验再读取']},
+      {lane:'secure',kind:'mechanism',status:inv?'warning':'done',title:'双重完整性校验',summary:inv?'输入与 checkpoint hash 确认数据已不被可信。':'全部通过。',payloadLabel:'verify_detail',payload:s.verify_detail||{},tags:['输入校验','checkpoint 校验'],emphasis:true},
+      {lane:'secure',kind:'mechanism',status:'done',title:'可信基线恢复',summary:inv?'从最近可信输入快照重建结果。':'无需恢复。',payloadLabel:'恢复后结果',payload:s.workflow_result||{},tags:['可信恢复','算法闭环'],emphasis:true},
+      {lane:'secure',kind:'agent',step:1,status:'done',agent:'LogCollectorAgent',summary:summarizeCollectorPlain(s),explanation:inv?'来自可信快照重建。':'直接通过。'},
+      {lane:'secure',kind:'agent',step:2,status:'done',agent:'DiagnosisAgent',summary:summarizeDiagnosisPlain(s),explanation:inv?'重建后的诊断结果。':'正常。',tags:inv?['重建结果']:['直接通过']},
+      {lane:'secure',kind:'agent',step:3,status:'done',agent:'RepairAgent',summary:summarizeRepairPlain(s),explanation:'基于可信数据输出。',tags:['可信输出']},
+    ],
+  };
 }
 
-async function streamWorkflowComparison(dialogue) {
-    const token = ++state.workflowStreamToken;
-    el.originalWorkflowDialog.innerHTML = "";
-    el.secureWorkflowDialog.innerHTML = "";
-    resetWorkflowProgress();
+/* ═══════════════════════════════════════════════════════════════
+   PIPELINE RENDERING
+   ═══════════════════════════════════════════════════════════════ */
 
-    const originalEvents = safeArray(dialogue?.original);
-    const secureEvents = safeArray(dialogue?.secure);
-    const steps = Math.max(originalEvents.length, secureEvents.length);
+function updatePipelineStatus(text,mode) {
+  el.pipelineStatus.innerHTML =
+    '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:'+
+    (mode==='busy'?'var(--blue)':mode==='done'?'var(--green)':mode==='error'?'var(--red)':'var(--text-dim)')+
+    '"></span> '+escapeHtml(text);
+}
 
-    for (let index = 0; index < steps; index += 1) {
-        if (token !== state.workflowStreamToken) return;
+function setLaneStatus(lane,status,label) {
+  const node=lane==='original'?el.laneStatusOriginal:el.laneStatusSecure;
+  node.textContent=label||status;
+}
 
-        const progressInfo = resolveProgressStep(secureEvents[index] || originalEvents[index]);
-        updateWorkflowProgress(progressInfo.key, progressInfo.label);
+function setLaneEta(lane,step) {
+  const cont=document.getElementById(lane==='original'?'laneEtaOriginal':'laneEtaSecure');
+  if(!cont)return;
+  Array.from(cont.children).forEach((dot,i)=>{
+    dot.className='lane-eta-dot';
+    if(i+1<step)dot.classList.add('is-done');
+    else if(i+1===step)dot.classList.add('is-active');
+  });
+}
 
-        let originalThinkingNode = null;
-        let secureThinkingNode = null;
+function setAgentStatus(lane,step,status) {
+  const node=agentEl(lane,step,'agent');
+  const dot=agentEl(lane,step,'dot');
+  const stateLabel=agentEl(lane,step,'state');
+  if(!node||!dot||!stateLabel)return;
+  const all=['is-active','is-done','is-warning','is-blocked'];
+  node.classList.remove(...all);
+  dot.className='agent-dot';
+  const statusMap={
+    active:{cls:'is-active',dot:'active',label:'执行中...'},
+    done:{cls:'is-done',dot:'done',label:'已完成'},
+    warning:{cls:'is-warning',dot:'warning',label:'异常'},
+    blocked:{cls:'is-blocked',dot:'blocked',label:'已阻断'},
+    pending:{cls:'',dot:'pending',label:'等待'},
+  };
+  const cfg=statusMap[status]||statusMap.pending;
+  if(cfg.cls)node.classList.add(cfg.cls);
+  dot.classList.add(cfg.dot);
+  stateLabel.textContent=cfg.label;
+}
 
-        if (originalEvents[index]) {
-            el.originalWorkflowDialog.insertAdjacentHTML("beforeend", renderThinkingCard(originalEvents[index]));
-            originalThinkingNode = el.originalWorkflowDialog.lastElementChild;
-            scrollWorkflowLaneToEnd(el.originalWorkflowDialog);
-        }
-        if (secureEvents[index]) {
-            el.secureWorkflowDialog.insertAdjacentHTML("beforeend", renderThinkingCard(secureEvents[index]));
-            secureThinkingNode = el.secureWorkflowDialog.lastElementChild;
-            scrollWorkflowLaneToEnd(el.secureWorkflowDialog);
-        }
+function setAgentBody(lane,step,html) {
+  const body=agentEl(lane,step,'body');
+  if(body)body.innerHTML=html;
+}
 
-        await sleep(index === 0 ? 320 : index < 3 ? 460 : 560);
+function setAgentCheckpoint(lane,step,cpData) {
+  const cp=agentEl(lane,step,'cp');
+  if(!cp)return;
+  if(!cpData||!cpData.data_hash) {
+    cp.innerHTML='<div class="cp-placeholder">无检查点</div>';
+    return;
+  }
+  const cpId=truncateHash(cpData.checkpoint_id||'—');
+  const dh=truncateHash(cpData.data_hash);
+  const isValid=cpData.is_valid;
+  const validCls=isValid===false?'is-invalid':isValid?'is-valid':'';
+  cp.innerHTML='<div class="cp-row">'+
+    '<span class="cp-badge">CP '+escapeHtml(cpId)+'</span>'+
+    '<span class="cp-badge is-hash">SHA256 '+escapeHtml(dh)+'</span>'+
+    (validCls?'<span class="cp-badge '+validCls+'">'+(isValid?'验证通过':'校验失败')+'</span>':'')+
+    '</div>';
+}
 
-        if (token !== state.workflowStreamToken) return;
+function setConnectorStatus(lane,step,status) {
+  const node=connEl(lane,step);
+  if(!node)return;
+  node.classList.remove('is-active','is-done');
+  if(status==='active')node.classList.add('is-active');
+  if(status==='done')node.classList.add('is-done');
+}
 
-        if (originalEvents[index] && originalThinkingNode) {
-            originalThinkingNode.outerHTML = renderConversationCard(originalEvents[index]);
-            scrollWorkflowLaneToEnd(el.originalWorkflowDialog);
-        }
-        if (secureEvents[index] && secureThinkingNode) {
-            secureThinkingNode.outerHTML = renderConversationCard(secureEvents[index]);
-            scrollWorkflowLaneToEnd(el.secureWorkflowDialog);
-        }
+function showMechanism(lane,step,event) {
+  const mech=agentEl(lane,step,'mech');
+  if(!mech)return;
+  const evtStatus=event.status||'done';
+  mech.className='agent-mechanism is-visible'+
+    (evtStatus==='warning'?' is-warning':'')+
+    (evtStatus==='blocked'?' is-blocked':'');
+  mech.innerHTML='<div><span class="m-icon">\u{1F6E1}️</span><span class="m-title">'+escapeHtml(event.title||'')+'</span></div>'+
+    (event.summary?'<div class="m-summary">'+escapeHtml(event.summary)+'</div>':'');
+}
 
-        await sleep(index === 0 ? 220 : 260);
+function addHashBlock(lane,cpData) {
+  const row= lane==='secure'?el.hashchainSecRow:el.hashchainOrigRow;
+  const sec= lane==='secure'?el.hashchainSecSection:el.hashchainOrigSection;
+  if(!row||!sec)return;
+  sec.style.display='block';
+  const dh=cpData?.data_hash;
+  if(!dh)return;
+  if(row.children.length>0) {
+    const link=document.createElement('span');
+    link.className='hash-chain-icon';
+    link.textContent=' \u{26D3} ';
+    row.appendChild(link);
+  }
+  const b=document.createElement('span');
+  b.className='hash-block animate-hash';
+  b.innerHTML='<span class="hash-value">'+escapeHtml(truncateHash(dh))+'</span>';
+  row.appendChild(b);
+}
+
+function resetPipeline() {
+  for(const lane of['original','secure']) {
+    for(let s=1;s<=3;s++) {
+      setAgentStatus(lane,s,'pending');
+      const body=agentEl(lane,s,'body');
+      if(body)body.innerHTML='<div class="agent-placeholder">等待执行...</div>';
+      const cp=agentEl(lane,s,'cp');
+      if(cp)cp.innerHTML='<div class="cp-placeholder">尚无检查点</div>';
+      for(let c=1;c<=2;c++)setConnectorStatus(lane,c,'');
+      const mech=agentEl(lane,s,'mech');
+      if(mech){mech.className='agent-mechanism';mech.innerHTML='';}
+    }
+    setLaneEta(lane,0);
+  }
+  setLaneStatus('original','等待','等待');
+  setLaneStatus('secure','等待','等待');
+  updatePipelineStatus('等待执行','');
+  el.hashchainOrigRow.innerHTML='';
+  el.hashchainSecRow.innerHTML='';
+  el.hashchainOrigSection.style.display='none';
+  el.hashchainSecSection.style.display='none';
+}
+
+/* ── PIPELINE ANIMATION ──────────────────────────────────── */
+
+async function streamPipelineAnimation(dialogue) {
+  const token=++state.pipelineToken;
+  resetPipeline();
+
+  const origEvts=safeArray(dialogue?.original);
+  const secEvts=safeArray(dialogue?.secure);
+  const maxLen=Math.max(origEvts.length,secEvts.length);
+  let origStep=0,secStep=0;
+
+  for(let i=0;i<maxLen;i++) {
+    if(token!==state.pipelineToken)return;
+
+    const o=origEvts[i];
+    const s=secEvts[i];
+
+    // ── Process original event ──
+    if(o) {
+      if(o.kind==='agent') {
+        origStep=o.step;
+        setAgentStatus('original',o.step,'active');
+        setLaneEta('original',o.step);
+        setLaneStatus('original','busy',AGENT_MAP[o.step]+'...');
+        await sleep(150);
+        if(token!==state.pipelineToken)return;
+        setAgentStatus('original',o.step,o.status||'done');
+        setAgentBody('original',o.step,summaryForEvent(o));
+        setLaneStatus('original','done',AGENT_MAP[o.step]+' ✓');
+      } else if(o.kind==='handoff'&&origStep>0&&origStep<=2) {
+        setConnectorStatus('original',origStep,'active');
+        await sleep(100);
+        if(token!==state.pipelineToken)return;
+        setConnectorStatus('original',origStep,'done');
+      } else if(o.kind==='input'||o.kind==='attack'||o.kind==='reload') {
+        updatePipelineStatus(o.title||'处理中...','busy');
+      }
     }
 
-    updateWorkflowProgress("repair", "流程已完成");
+    // ── Process secure event ──
+    if(s) {
+      if(s.kind==='agent') {
+        secStep=s.step;
+        setAgentStatus('secure',s.step,'active');
+        setLaneEta('secure',s.step);
+        setLaneStatus('secure','busy',AGENT_MAP[s.step]+'...');
+        await sleep(150);
+        if(token!==state.pipelineToken)return;
+        setAgentStatus('secure',s.step,s.status||'done');
+        setAgentBody('secure',s.step,summaryForEvent(s));
+        setLaneStatus('secure','done',AGENT_MAP[s.step]+' ✓');
+      } else if(s.kind==='handoff'&&secStep>0&&secStep<=2) {
+        setConnectorStatus('secure',secStep,'active');
+        await sleep(100);
+        if(token!==state.pipelineToken)return;
+        setConnectorStatus('secure',secStep,'done');
+      } else if(s.kind==='mechanism') {
+        showMechanism('secure',secStep,s);
+        // Add hash block if checkpoint data present
+        const cp=s.payload;
+        if(cp&&cp.data_hash)addHashBlock('secure',cp);
+      } else if(s.kind==='input'||s.kind==='attack'||s.kind==='reload') {
+        if(!o)updatePipelineStatus(s.title||'处理中...','busy');
+      }
+    }
+
+    await sleep(280);
+  }
+
+  if(token===state.pipelineToken) {
+    updatePipelineStatus('流程完成','done');
+    setLaneStatus('original','done','流程完成');
+    setLaneStatus('secure','done','流程完成');
+  }
 }
 
-function buildTamperComparisonPayload(payload) {
-    return {
-        original_result: payload?.original?.workflow_result || state.latestRun?.original_result || {},
-        secure_result: payload?.secure?.workflow_result || state.latestRun?.secure_result || {},
-        secure: payload?.secure || {},
-    };
+function summaryForEvent(evt) {
+  const agent=evt.agent;
+  if(agent==='LogCollectorAgent') return summarizeCollector(evt.payload||evt.summary);
+  if(agent==='DiagnosisAgent') return summarizeDiagnosis(evt.payload||evt.summary);
+  if(agent==='RepairAgent') return summarizeRepair(evt.payload||evt.summary);
+  if(evt.kind==='attack'||evt.kind==='reload') return '<span style="color:var(--text-secondary);font-size:.76rem">'+escapeHtml(shortText(evt.summary,120))+'</span>';
+  return escapeHtml(shortText(evt.summary,80));
 }
 
-function buildReloadComparisonPayload(payload) {
-    const originalWorkflow = state.latestTamper?.original?.workflow_result || payload?.original || {};
-    return {
-        original_result: originalWorkflow,
-        secure_result: payload?.secure?.workflow_result || payload?.secure || {},
-        secure: payload?.secure || {},
-    };
+/* ═══════════════════════════════════════════════════════════════
+   CONCLUSION RENDERING
+   ═══════════════════════════════════════════════════════════════ */
+
+function getVerdictInfo(data) {
+  const d=data?.diagnosis_result||{};
+  const f=safeArray(d.faults);
+  const risk=d.risk_level||'low';
+  if(risk==='critical'||risk==='high')return{cls:'verdict-error',label:'⚠ 高风险'};
+  if(risk==='medium')return{cls:'verdict-warning',label:'⚡ 中风险'};
+  if(f.length>0)return{cls:'verdict-warning',label:'⚡ '+f.length+'个故障'};
+  return{cls:'verdict-ok',label:'✓ 已完成'};
 }
+
+function renderConclusion(payload,mode) {
+  if(!payload)return;
+  el.conclusionSection.style.display='block';
+  el.tamperAlert.style.display='none';
+  el.tamperAlert.className='tamper-alert';
+  el.conclusionTimestamp.textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+
+  // Normalize data
+  let origData,secData;
+  if(mode==='tamper') {
+    origData=payload?.original?.workflow_result||payload?.original||{};
+    secData=payload?.secure?.workflow_result||payload?.secure||{};
+  } else if(mode==='reload') {
+    origData=payload?.original||{};
+    secData=payload?.secure?.workflow_result||payload?.secure||{};
+  } else {
+    origData=payload?.original_result||{};
+    secData=payload?.secure_result||{};
+  }
+
+  // Original
+  renderSingleConclusion(el.conclusionBodyOriginal,el.verdictOriginal,origData,'original');
+  // Secure
+  renderSingleConclusion(el.conclusionBodySecure,el.verdictSecure,secData,'secure');
+
+  // Tamper alert
+  const det=payload?.secure?.is_detected;
+  if(det===true) {
+    el.tamperAlert.style.display='flex';
+    el.tamperAlert.className='tamper-alert is-danger animate-shake';
+    el.tamperAlert.innerHTML=
+      '<span class="tamper-alert-icon">\u{1F6A8}</span>'+
+      '<div class="tamper-alert-body">'+
+      '<div class="tamper-alert-title">篡改已检测</div>'+
+      '<div class="tamper-alert-desc">安全 LangGraph 已检测到共享状态被篡改，已阻断污染数据继续下传。原始 LangGraph 无检测能力，继续使用被篡改数据。</div>'+
+      (payload?.secure?.original_hash?'<div class="tamper-alert-detail">原始哈希: '+escapeHtml(truncateHash(payload.secure.original_hash))+' | 篡改哈希: '+escapeHtml(truncateHash(payload.secure.tampered_hash))+'</div>':'')+
+      '</div>';
+  } else if(payload?.secure?.is_valid===false) {
+    el.tamperAlert.style.display='flex';
+    el.tamperAlert.className='tamper-alert is-danger';
+    el.tamperAlert.innerHTML=
+      '<span class="tamper-alert-icon">\u{1F504}</span>'+
+      '<div class="tamper-alert-body">'+
+      '<div class="tamper-alert-title">完整性校验失败</div>'+
+      '<div class="tamper-alert-desc">重新读取后发现安全 Memory 已不可信，已从最近可信输入快照重建结果。</div>'+
+      '</div>';
+  } else if(mode==='reload'&&payload?.secure?.is_valid===true) {
+    el.tamperAlert.style.display='flex';
+    el.tamperAlert.className='tamper-alert is-success';
+    el.tamperAlert.innerHTML=
+      '<span class="tamper-alert-icon">✔️</span>'+
+      '<div class="tamper-alert-body">'+
+      '<div class="tamper-alert-title">完整性校验通过</div>'+
+      '<div class="tamper-alert-desc">安全 Memory 与保存时一致，哈希链完整无诪改。</div>'+
+      '</div>';
+  }
+}
+
+function renderSingleConclusion(bodyEl,verdictEl,data,lane) {
+  if(!bodyEl)return;
+  if(!data||Object.keys(data).length===0) {
+    bodyEl.innerHTML='<div style="color:var(--text-dim);font-size:.76rem;font-style:italic">等待分析执行...</div>';
+    return;
+  }
+  const v=getVerdictInfo(data);
+  if(verdictEl){verdictEl.className='conclusion-verdict '+v.cls;verdictEl.textContent=v.label;}
+
+  const diag=data?.diagnosis_result||{};
+  const faults=safeArray(diag.faults);
+  const repair=data?.repair_suggestion||{};
+  const actions=safeArray(repair.actions);
+
+  bodyEl.innerHTML=
+    // LogCollector
+    '<div class="conclusion-agent-block">'+
+    '<div class="conclusion-agent-title">\u{1F4CB} LogCollectorAgent</div>'+
+    '<div class="conclusion-agent-summary">'+escapeHtml(summarizeCollectorPlain(data))+'</div>'+
+    '</div>'+
+    // Diagnosis
+    '<div class="conclusion-agent-block">'+
+    '<div class="conclusion-agent-title">\u{1F50D} DiagnosisAgent</div>'+
+    '<div class="conclusion-agent-summary">'+escapeHtml(shortText(summarizeDiagnosisPlain(data),100))+'</div>'+
+    '<div class="conclusion-agent-meta">'+
+    (diag.risk_level?'<span class="conclusion-tag conclusion-tag-risk-'+({critical:'high',high:'high',medium:'medium'}[diag.risk_level]||'low')+'">'+
+    escapeHtml(diag.risk_level)+' 风险</span>':'')+
+    '<span class="conclusion-tag conclusion-tag-info">'+faults.length+' 个故障</span>'+
+    '</div>'+
+    '</div>'+
+    // Repair
+    '<div class="conclusion-agent-block">'+
+    '<div class="conclusion-agent-title">\u{1F527} RepairAgent</div>'+
+    '<div class="conclusion-agent-summary">'+escapeHtml(shortText(summarizeRepairPlain(data),100))+'</div>'+
+    '<div class="conclusion-agent-meta">'+
+    '<span class="conclusion-tag conclusion-tag-info">'+actions.length+' 条建议</span>'+
+    '</div>'+
+    '</div>'+
+    // Integrity status
+    (lane==='secure'?'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);display:flex;align-items:center;gap:6px">'+
+    '<span style="font-size:.72rem;color:var(--green)">✔️ SHA-256 哈希绑定</span>'+
+    (data?.data_hash?'<span style="font-size:.66rem;font-family:var(--font-mono);color:var(--text-muted)">'+escapeHtml(truncateHash(data.data_hash))+'</span>':'')+
+    '</div>':'');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DETAIL RENDERING (Memory / Attack / Verify)
+   ═══════════════════════════════════════════════════════════════ */
+
+function renderHashBadge(label,value,tone) {
+  return '<span class="checkpoint-hash '+(tone||'')+'"><strong>'+escapeHtml(label)+'</strong>'+escapeHtml(truncateHash(value))+'</span>';
+}
+
+function renderCheckpointFieldList(fields,changed) {
+  return safeArray(fields).map(i=>'<div class="checkpoint-field '+(changed.has(i.field)?'is-changed':'')+'">'+
+    '<div class="checkpoint-field-top"><span class="checkpoint-field-label">'+escapeHtml(i.label||i.field||'field')+'</span>'+
+    renderHashBadge('hash',i.field_hash||'',changed.has(i.field)?'is-danger':'')+'</div>'+
+    '<pre class="checkpoint-field-value">'+escapeHtml(i.value||'')+'</pre></div>').join('');
+}
+
+function renderCheckpointPane(container,view,changed) {
+  if(!container)return;
+  if(!view){container.textContent='等待分析执行...';return;}
+  container.innerHTML='<div class="checkpoint-card">'+
+    '<div class="checkpoint-meta">'+
+    renderHashBadge('checkpoint',view.checkpoint_id||'')+
+    renderHashBadge('data hash',view.data_hash||'')+
+    '</div>'+
+    '<div class="checkpoint-fields">'+
+    renderCheckpointFieldList(view.field_views,changed)+
+    '</div></div>';
+}
+
+function renderCheckpointComparison(diff) {
+  if(!diff){
+    el.memoryAfter.textContent='等待模拟攻击...';
+    return;
+  }
+  const changed=new Set(safeArray(diff.changes).filter(i=>i.changed).map(i=>i.field));
+  renderCheckpointPane(el.memoryBefore,diff.before_checkpoint,changed);
+  renderCheckpointPane(el.memoryAfter,diff.after_checkpoint,changed);
+  if(changed.size>0){
+    el.tamperImpact.style.display='block';
+    el.tamperImpact.innerHTML='⚠️ 被篡改的 <code>diagnosis_result</code> 直接影响了 <strong>DiagnosisAgent</strong> 的分析输出';
+  }
+}
+
+function renderBaselineMemory(payload) {
+  const sv=payload?.secure_result?.shared_state||{};
+  state.baselineMemory=cloneValue(sv);
+  state.baselineCheckpoint=payload?.secure_result?.checkpoint_view||null;
+  renderCheckpointPane(el.memoryBefore,state.baselineCheckpoint);
+  el.memoryAfter.textContent='等待模拟攻击...';
+  el.tamperImpact.style.display='none';
+}
+
+function buildDisclosure(label,payload) {
+  if(payload===undefined||payload===null||payload==='')return '';
+  const raw=formatJson(payload);
+  return '<details class="payload-disclosure"><summary>'+escapeHtml(label)+' · '+escapeHtml(shortText(raw,80))+'</summary><pre>'+escapeHtml(raw)+'</pre></details>';
+}
+
+function buildTagRow(tags) {
+  const items=safeArray(tags).filter(Boolean);
+  if(!items.length)return '';
+  return '<div class="event-tags">'+items.map(t=>'<span class="event-tag">'+escapeHtml(t)+'</span>').join('')+'</div>';
+}
+
+function buildDetailNarrativeCard(c) {
+  const tone=c.tone||'info';
+  return '<article class="detail-flow-card is-'+escapeHtml(tone)+'">'+
+    '<div class="detail-flow-head">'+
+    '<span class="detail-flow-icon">'+escapeHtml(c.icon||'•')+'</span>'+
+    '<div><div class="detail-flow-title">'+escapeHtml(c.title||'')+'</div>'+
+    (c.caption?'<div class="detail-flow-caption">'+escapeHtml(c.caption)+'</div>':'')+'</div></div>'+
+    '<div class="detail-flow-summary">'+escapeHtml(c.summary||'')+'</div>'+
+    buildTagRow(c.tags)+
+    buildDisclosure(c.payloadLabel||'展开数据',c.payload)+
+    '</article>';
+}
+
+function buildDetailThinkingCard(label) {
+  return '<article class="detail-flow-card is-thinking">'+
+    '<div class="detail-flow-head"><span class="detail-flow-icon">\u{1F504}</span>'+
+    '<div><div class="detail-flow-title">'+escapeHtml(label)+'</div>'+
+    '<div class="detail-flow-caption">处理中</div></div></div>'+
+    '<div class="bubble-thinking"><span>正在整理展示结果...</span>'+
+    '<span class="thinking-dot"></span><span class="thinking-dot"></span><span class="thinking-dot"></span></div>'+
+    '</article>';
+}
+
+async function streamDetailCards(container,title,cards) {
+  const token=++state.detailStreamToken;
+  container.style.display='block';
+  container.innerHTML='<div class="detail-box-title">'+escapeHtml(title)+'</div><div class="detail-flow"></div>';
+  const flow=container.querySelector('.detail-flow');
+  for(let i=0;i<cards.length;i++){
+    if(token!==state.detailStreamToken)return;
+    const c=cards[i];
+    flow.insertAdjacentHTML('beforeend',buildDetailThinkingCard(c.title||''));
+    const ph=flow.lastElementChild;
+    await sleep(i===0?280:360);
+    if(token!==state.detailStreamToken)return;
+    ph.outerHTML=buildDetailNarrativeCard(c);
+    await sleep(180);
+  }
+}
+
+async function renderTamperState(payload) {
+  const sec=payload?.secure||{};
+  const ad=sec.attack_detail||payload?.original?.attack_detail||{};
+  renderCheckpointComparison(sec.checkpoint_diff);
+  await streamDetailCards(el.attackDetail,'攻击详情',[
+    {tone:'attack',icon:'⚠',title:'攻击注入位置',caption:'篡改入口',summary:'攻击写入位置: '+(ad.position||'未知位置'),tags:[ad.attack_type||'数据篡改'],payloadLabel:'攻击元数据',payload:ad},
+    {tone:'attack',icon:'✎',title:'关键字段被改写',caption:'值变化',summary:'diagnosis_result 内容被篡改。',tags:['原值','篡改值'],payloadLabel:'前后对比',payload:{original_value:ad.original_value||'',tampered_value:ad.tampered_value||'',original_risk:ad.original_risk||'',tampered_risk:ad.tampered_risk||''}},
+    {tone:sec.is_detected?'verify-fail':'info',icon:sec.is_detected?'\u{1F6E1}':'ℹ',title:'安全侧处理结果',caption:'系统反应',summary:sec.is_detected?'安全 LangGraph 已检测到篡改并阻断污染传播。':'未产生明确检测结果。',tags:sec.is_detected?['已检测','已阻断']:['待确认'],payloadLabel:'检测结果',payload:{is_detected:sec.is_detected,original_hash:sec.original_hash||'',tampered_hash:sec.tampered_hash||''}},
+  ]);
+}
+
+async function renderVerifyDetail(payload) {
+  const s=payload?.secure||{};
+  const vd=s.verify_detail||{};
+  const ii=vd.input_integrity||{};
+  const ci=vd.checkpoint_integrity||{};
+  const rs=vd.recovery_source||{};
+  await streamDetailCards(el.verifyDetail,'重新读取校验结果',[
+    {tone:ii.is_consistent?'verify-ok':'verify-fail',icon:ii.is_consistent?'✅':'⚠',title:'输入完整性校验',caption:'trusted vs current',summary:ii.summary||'',tags:[ii.is_consistent?'输入一致':'输入异常'],payloadLabel:'输入哈希',payload:{trusted_input_hash:ii.trusted_input_hash||'',current_input_hash:ii.current_input_hash||'',is_consistent:ii.is_consistent}},
+    {tone:ci.is_consistent?'verify-ok':'verify-fail',icon:ci.is_consistent?'✅':'⛔',title:'Checkpoint 校验',caption:'expected vs current',summary:ci.summary||'',tags:[ci.is_consistent?'checkpoint 通过':'checkpoint 失败'],payloadLabel:'checkpoint 对比',payload:{checkpoint_id:ci.checkpoint_id||'',expected_hash:ci.expected_hash||'',current_hash:ci.current_hash||'',is_consistent:ci.is_consistent}},
+    {tone:'info',icon:'♻',title:'恢复来源说明',caption:'recovery source',summary:rs.summary||'',tags:[rs.source||'恢复来源'],payloadLabel:'恢复元数据',payload:rs},
+  ]);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   API FUNCTIONS
+   ═══════════════════════════════════════════════════════════════ */
 
 async function runBothSystems() {
-    const rawLogs = el.rawLogsInput.value.trim();
-    if (!rawLogs) {
-        setStatus("请输入日志内容", "error");
-        return;
-    }
+  const raw=el.rawLogsInput.value.trim();
+  if(!raw){setStatus('请输入日志内容','error');return;}
 
-    setButtonsDisabled(true);
-    resetSubpageFlow();
-    resetAllStages();
-    resetMemoryPanels();
-    el.resultContent.className = "result-placeholder";
-    el.resultContent.textContent = "正在执行双系统分析...";
-    setSecurityBadge(null, "待验证");
-    state.latestRawLogs = rawLogs;
+  setButtonsDisabled(true);
+  resetPipeline();
+  el.conclusionSection.style.display='none';
+  el.memoryBefore.textContent='等待分析执行...';
+  el.memoryAfter.textContent='等待模拟攻击...';
+  el.tamperImpact.style.display='none';
+  el.attackDetail.innerHTML='';
+  el.verifyDetail.innerHTML='';
+  setSecurityBadge(null,'待验证');
+  state.latestRawLogs=raw;
+  state.latestTamper=null;
+  state.latestReload=null;
 
-    try {
-        setStatus("正在同时运行两个系统...", "busy");
-        renderWorkflowPlaceholder("算法流程正在加载，请稍候展示 Agent 对话流...");
+  try {
+    setStatus('正在同时运行两个系统...','busy');
+    const payload=await requestJson('/api/run_both_systems',{
+      method:'POST',
+      body:JSON.stringify({raw_logs:raw}),
+    });
 
-        const payload = await requestJson("/api/run_both_systems", {
-            method: "POST",
-            body: JSON.stringify({ raw_logs: rawLogs }),
-        });
+    state.sessionId=payload.session_id;
+    state.originalSessionId=payload.original_session_id;
+    state.secureSessionId=payload.secure_session_id;
+    state.latestRun=payload;
 
-        state.sessionId = payload.session_id;
-        state.originalSessionId = payload.original_session_id;
-        state.secureSessionId = payload.secure_session_id;
-        state.latestRun = payload;
-        state.latestTamper = null;
-        state.latestReload = null;
-        markPagesCompleted(["input", "workflow", "memory", "result"]);
-        setActiveSubpage("workflow");
+    // Enable nav buttons
+    el.navTamper.classList.remove('is-disabled');
+    el.navVerify.classList.remove('is-disabled');
 
-        await streamWorkflowComparison(buildInitialWorkflowDialogue(payload, rawLogs));
-        renderResultComparison(payload);
-        renderBaselineMemory(payload);
-        applyWorkflowStatusSnapshot(payload.workflow_status);
-        setStatus(`分析完成: ${payload.session_id}`, "done");
-        setSecurityBadge("success", "流程已固化");
-    } catch (error) {
-        setStatus(error.message || "分析失败", "error");
-        el.resultContent.className = "result-placeholder";
-        el.resultContent.textContent = error.message || "分析失败";
-        resetAllStages();
-    } finally {
-        setButtonsDisabled(false);
-    }
+    await streamPipelineAnimation(buildInitialWorkflowDialogue(payload,raw));
+    renderConclusion(payload,'run');
+    renderBaselineMemory(payload);
+
+    // Build secure hash chain from payload
+    const secCp=payload?.secure_result?.checkpoint_view;
+    if(secCp?.data_hash) addHashBlock('secure',{data_hash:secCp.data_hash,checkpoint_id:secCp.checkpoint_id});
+
+    setStatus('分析完成: '+payload.session_id,'done');
+    setSecurityBadge('success','流程已固化');
+  } catch(err) {
+    setStatus(err.message||'分析失败','error');
+    updatePipelineStatus('执行失败','error');
+    setSecurityBadge(null,'待验证');
+  } finally {
+    setButtonsDisabled(false);
+  }
 }
 
-async function simulateTamper(options = {}) {
-    const { reviewPages = true } = options;
-    if (!state.originalSessionId || !state.secureSessionId) {
-        setStatus("请先运行分析", "error");
-        return;
+async function simulateTamper() {
+  if(!state.originalSessionId||!state.secureSessionId){
+    setStatus('请先运行分析','error');
+    return;
+  }
+  setButtonsDisabled(true);
+  try {
+    setStatus('正在模拟攻击...','busy');
+    const payload=await requestJson('/api/tamper_both_systems',{
+      method:'POST',
+      body:JSON.stringify({
+        original_session_id:state.originalSessionId,
+        secure_session_id:state.secureSessionId,
+      }),
+    });
+
+    state.latestTamper=payload;
+    await streamPipelineAnimation(buildTamperWorkflowDialogue(payload));
+    renderConclusion(payload,'tamper');
+
+    // Mark secure hash chain with tampered state
+    const secHash=payload?.secure?.tampered_hash;
+    if(secHash) {
+      el.hashchainSecSection.style.display='block';
+      const blocks=el.hashchainSecRow.querySelectorAll('.hash-block');
+      if(blocks.length>0){
+        const lastBlock=blocks[blocks.length-1];
+        lastBlock.classList.add('is-invalid');
+        lastBlock.innerHTML='<span style="color:var(--red)">⛔ </span><span class="hash-value">'+escapeHtml(truncateHash(secHash))+'</span>';
+        // Also add tamper marker
+        const marker=document.createElement('span');
+        marker.className='hash-chain-icon';
+        marker.textContent=' ⚡ ';
+        el.hashchainSecRow.appendChild(marker);
+        const tb=document.createElement('span');
+        tb.className='hash-block is-invalid';
+        tb.innerHTML='<span style="font-weight:600;color:var(--red)">篡改!</span>';
+        el.hashchainSecRow.appendChild(tb);
+      }
     }
 
-    setButtonsDisabled(true);
-    setRunningNavAction("tamper");
-    try {
-        setStatus("正在模拟攻击并刷新工作流...", "busy");
-        setActiveSubpage("workflow");
-        renderWorkflowPlaceholder("正在将攻击写入 Memory，并重放两条工作流的处理路径...");
-
-        const payload = await requestJson("/api/tamper_both_systems", {
-            method: "POST",
-            body: JSON.stringify({
-                original_session_id: state.originalSessionId,
-                secure_session_id: state.secureSessionId,
-            }),
-        });
-
-        state.latestTamper = payload;
-        await streamWorkflowComparison(buildTamperWorkflowDialogue(payload));
-        markPagesCompleted(["tamper", "workflow", "memory", "result"]);
-        await renderTamperState(payload);
-        renderResultComparison(buildTamperComparisonPayload(payload));
-        applyWorkflowStatusSnapshot(payload.workflow_status);
-        if (reviewPages) {
-            await playReviewPages(["workflow", "memory", "result"]);
-        }
-
-        setSecurityBadge(
-            payload.secure?.is_detected ? "danger" : null,
-            payload.secure?.is_detected ? "已检测到篡改" : "未检测到篡改",
-        );
-        setStatus("模拟攻击完成", "done");
-    } catch (error) {
-        setStatus(error.message || "模拟攻击失败", "error");
-    } finally {
-        setRunningNavAction(null);
-        setButtonsDisabled(false);
-    }
+    await renderTamperState(payload);
+    setSecurityBadge('danger','已检测到篡改');
+    setStatus('模拟攻击完成','done');
+  } catch(err) {
+    setStatus(err.message||'模拟攻击失败','error');
+  } finally {
+    setButtonsDisabled(false);
+  }
 }
 
-async function reloadBoth(options = {}) {
-    const { reviewPages = true } = options;
-    if (!state.originalSessionId || !state.secureSessionId) {
-        setStatus("请先运行分析", "error");
-        return;
-    }
+async function reloadBoth() {
+  if(!state.originalSessionId||!state.secureSessionId){
+    setStatus('请先运行分析','error');
+    return;
+  }
+  setButtonsDisabled(true);
+  try {
+    setStatus('正在重新读取 Memory...','busy');
+    const url='/api/reload_both?original_session_id='+encodeURIComponent(state.originalSessionId)+
+      '&secure_session_id='+encodeURIComponent(state.secureSessionId);
+    const payload=await requestJson(url);
 
-    setButtonsDisabled(true);
-    setRunningNavAction("reload");
-    try {
-        setStatus("正在重新读取 Memory 并刷新工作流...", "busy");
-        setActiveSubpage("workflow");
-        renderWorkflowPlaceholder("正在执行完整性验证与可信结果恢复...");
+    state.latestReload=payload;
+    await streamPipelineAnimation(buildReloadWorkflowDialogue(payload));
+    renderConclusion(payload,'reload');
 
-        const url = `/api/reload_both?original_session_id=${encodeURIComponent(state.originalSessionId)}&secure_session_id=${encodeURIComponent(state.secureSessionId)}`;
-        const payload = await requestJson(url);
+    // Build secure recovery hash
+    const secCp=payload?.secure?.workflow_result?.checkpoint_view;
+    if(secCp?.data_hash) addHashBlock('secure',{data_hash:secCp.data_hash,checkpoint_id:secCp.checkpoint_id});
 
-        state.latestReload = payload;
-        await streamWorkflowComparison(buildReloadWorkflowDialogue(payload));
-    markPagesCompleted(["reload", "workflow", "memory", "result", "tamper"]);
-        await renderVerifyDetail(payload);
-        renderCheckpointComparison(payload.secure?.checkpoint_diff);
-        el.tamperImpact.style.display = payload.secure?.checkpoint_diff?.hash_changed ? "block" : "none";
-        renderResultComparison(buildReloadComparisonPayload(payload));
-        applyWorkflowStatusSnapshot(payload.workflow_status);
-        if (reviewPages) {
-            await playReviewPages(["workflow", "memory", "result"]);
-        }
+    await renderVerifyDetail(payload);
+    renderCheckpointComparison(payload.secure?.checkpoint_diff);
 
-        if (payload.secure?.is_valid === false) {
-            setSecurityBadge("danger", "检测到篡改");
-        } else if (payload.secure?.is_valid === true) {
-            setSecurityBadge("success", "完整性通过");
-        } else {
-            setSecurityBadge(null, "待验证");
-        }
-        setStatus("重新读取完成", "done");
-    } catch (error) {
-        setStatus(error.message || "重新读取失败", "error");
-    } finally {
-        setRunningNavAction(null);
-        setButtonsDisabled(false);
-    }
+    if(payload.secure?.is_valid===false) setSecurityBadge('danger','检测到篡改');
+    else if(payload.secure?.is_valid===true) setSecurityBadge('success','完整性通过');
+    else setSecurityBadge(null,'待验证');
+
+    setStatus('重新读取完成','done');
+  } catch(err) {
+    setStatus(err.message||'重新读取失败','error');
+  } finally {
+    setButtonsDisabled(false);
+  }
 }
 
 async function loadSampleLogs() {
-    try {
-        const payload = await requestJson("/api/sample-logs");
-        el.rawLogsInput.value = payload.logs || "";
-        setStatus("示例日志已载入");
-    } catch (_) {
-        setStatus("载入示例失败", "error");
-    }
+  try {
+    const p=await requestJson('/api/sample-logs');
+    el.rawLogsInput.value=p.logs||'';
+    setStatus('示例日志已载入');
+  } catch(e){setStatus('载入示例失败','error')}
 }
 
-el.runBothButton.addEventListener("click", runBothSystems);
-el.loadSampleButton.addEventListener("click", loadSampleLogs);
-el.clearButton.addEventListener("click", () => window.location.reload());
-if (el.tamperNavAction) {
-    el.tamperNavAction.addEventListener("click", (event) => {
-        event.stopPropagation();
-        void simulateTamper({ reviewPages: true });
-    });
-}
-if (el.reloadNavAction) {
-    el.reloadNavAction.addEventListener("click", (event) => {
-        event.stopPropagation();
-        void reloadBoth({ reviewPages: true });
-    });
-}
-if (el.pageProgressLinks.length > 0) {
-    el.pageProgressLinks.forEach((button) => {
-        button.addEventListener("click", () => setActiveSubpage(button.dataset.pageStep || "input"));
-    });
-}
-el.pageNavButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        const direction = button.dataset.navDirection === "prev" ? -1 : 1;
-        const targetPage = getAdjacentPage(state.activePage, direction);
-        if (targetPage) {
-            setActiveSubpage(targetPage);
-        }
-    });
+/* ── EVENT HANDLERS ──────────────────────────────────────── */
+
+el.runBothButton.addEventListener('click',runBothSystems);
+el.loadSampleButton.addEventListener('click',loadSampleLogs);
+el.clearButton.addEventListener('click',()=>window.location.reload());
+el.navTamper.addEventListener('click',()=>{
+  if(el.navTamper.classList.contains('is-disabled'))return;
+  void simulateTamper();
 });
-if (el.pageProgressToggle) {
-    el.pageProgressToggle.addEventListener("click", () => {
-        setPageRailCollapsed(!state.pageRailCollapsed);
-    });
-}
+el.navVerify.addEventListener('click',()=>{
+  if(el.navVerify.classList.contains('is-disabled'))return;
+  void reloadBoth();
+});
+el.navInput.addEventListener('click',()=>{
+  el.rawLogsInput.focus();
+  el.rawLogsInput.scrollIntoView({behavior:'smooth',block:'center'});
+});
 
-setStatus("控制台已就绪");
-resetSubpageFlow();
-setPageRailCollapsed(false);
-updateNavActionButtons();
-resetAllStages();
-resetMemoryPanels();
+/* ── INIT ─────────────────────────────────────────────────── */
+
+initElements();
+resetPipeline();
+setStatus('控制台已就绪');
+setSecurityBadge(null,'待验证');
