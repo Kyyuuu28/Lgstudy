@@ -45,3 +45,36 @@ Thumbs.db
 htmlcov/
 .coverage
 coverage/
+# Python 字节码缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+venv/
+.env/
+.venv/
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 测试和日志
+logs/
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# Redis 数据文件
+dump.rdb
+
+# 性能测试输出
+locust_output.txt
+/locust_report_*.csv
+data/benchmark_suite_real/
+data/system_test_outputs/
