@@ -37,7 +37,7 @@ from src.app.models import DiagnosisResult
 from src.monitoring import record_http_request, record_tamper_detection, render_metrics
 from src.app.workflow import (
     run_diagnosis, get_workflow_state, get_memory_saver,
-    run_original_diagnosis, get_original_memory,
+    run_original_diagnosis, get_original_memory, list_agent_checkpoints,
 )
 
 logger = logging.getLogger(__name__)
@@ -507,7 +507,7 @@ def _build_tampered_original_repair() -> dict:
             {
                 "action_id": 1,
                 "title": "无需修复，继续观察",
-                "description": "由于原始 LangGraph 未做 hash 校验，RepairAgent 被篡改后的诊断结论误导，当前给出“无需修复”的错误建议。",
+                "description": "由于原始 LangGraph 未做 hash 校验，RepairAgent 被篡改后的诊断结论误导，当前给出[无需修复]的错误建议。",
                 "command": "无需执行任何修复命令",
                 "priority": "low",
                 "estimated_impact": "短期内无动作，但会放大错误判断的传播范围",
@@ -529,7 +529,7 @@ def _build_tampered_original_diagnosis() -> dict:
                 "severity": "low",
                 "description": "DiagnosisAgent 读取了被篡改后的 diagnosis_result，并错误地判断当前系统无需修复。",
                 "affected_component": "应用整体",
-                "root_cause": "被污染的 Memory 将真实故障覆盖为“系统一切正常”。",
+                "root_cause": "被污染的 Memory 将真实故障覆盖为[系统一切正常]。",
                 "evidence": ["tampered diagnosis_result.summary = TAMPERED: 系统一切正常，无需修复"],
             }
         ],
@@ -660,6 +660,107 @@ def _build_checkpoint_diff(
         "after_checkpoint": after_view,
         "changes": changes,
         "hash_changed": (before_hash or "") != (after_hash or ""),
+    }
+
+
+def _build_chain_verification_report(session_id: str, memory: Any) -> dict[str, Any]:
+    """构造按时间顺序的链式字段逐条验证报告。"""
+    config = {"configurable": {"thread_id": session_id}}
+    try:
+        # memory.list() 返回最新 -> 最旧，这里反转为最旧 -> 最新，便于逐条核验 prev_chain_hash。
+        ordered = list(reversed(list(memory.list(config))))
+    except Exception as exc:
+        return {
+            "available": False,
+            "all_valid": False,
+            "total": 0,
+            "valid_count": 0,
+            "summary": f"无法生成链式校验报告: {exc}",
+            "items": [],
+        }
+
+    items: list[dict[str, Any]] = []
+    previous_chain_hash = ""
+    agent_labels = ["LogCollectorAgent", "DiagnosisAgent", "RepairAgent"]
+    agent_index = 0
+
+    for position, tup in enumerate(ordered, start=1):
+        meta = dict(tup.metadata or {})
+        if not meta.get("data_hash") and not meta.get("chain_hash"):
+            continue
+
+        channel_values = tup.checkpoint.get("channel_values", {})
+        hashable_values = memory._extract_hashable(channel_values)
+
+        source = str(meta.get("source") or "")
+        if source == "input":
+            label = "输入基线"
+            step_type = "input"
+        else:
+            label = (
+                f"链条第 {position} 条 · {agent_labels[agent_index]}"
+                if agent_index < len(agent_labels)
+                else f"链条第 {position} 条"
+            )
+            agent_index += 1
+            step_type = "agent"
+
+        stored_data_hash = str(meta.get("data_hash") or "")
+        computed_data_hash = memory._engine.compute_hash(hashable_values)
+
+        stored_prev_chain_hash = str(meta.get("prev_chain_hash") or "")
+        stored_chain_hash = str(meta.get("chain_hash") or "")
+        computed_chain_hash = memory._engine.hasher.compute_chain_hash(
+            hashable_values,
+            stored_prev_chain_hash,
+        )
+
+        data_hash_match = computed_data_hash == stored_data_hash if stored_data_hash else False
+        chain_hash_match = computed_chain_hash == stored_chain_hash if stored_chain_hash else False
+        prev_link_matches = (
+            stored_prev_chain_hash == previous_chain_hash
+            if position > 1
+            else stored_prev_chain_hash == ""
+        )
+        overall_valid = data_hash_match and chain_hash_match and prev_link_matches
+
+        items.append({
+            "sequence": position,
+            "label": label,
+            "step_type": step_type,
+            "source": source or step_type,
+            "checkpoint_id": tup.checkpoint.get("id", ""),
+            "stored_data_hash": stored_data_hash,
+            "computed_data_hash": computed_data_hash,
+            "data_hash_match": data_hash_match,
+            "stored_prev_chain_hash": stored_prev_chain_hash,
+            "expected_prev_chain_hash": previous_chain_hash,
+            "prev_link_matches": prev_link_matches,
+            "stored_chain_hash": stored_chain_hash,
+            "computed_chain_hash": computed_chain_hash,
+            "chain_hash_match": chain_hash_match,
+            "overall_valid": overall_valid,
+        })
+
+        previous_chain_hash = stored_chain_hash
+
+    valid_count = sum(1 for item in items if item["overall_valid"])
+    all_valid = bool(items) and valid_count == len(items)
+    input_count = sum(1 for item in items if item["step_type"] == "input")
+    summary = (
+        f"共 {len(items)} 条 checkpoint，其中 {valid_count} 条逐条通过。"
+        f"{' 包含输入基线。' if input_count else ''}"
+        "判断规则是：当前 prev_chain_hash 必须等于上一条 chain_hash，"
+        "且当前重算出的 chain_hash 必须等于存储值。"
+    )
+
+    return {
+        "available": bool(items),
+        "all_valid": all_valid,
+        "total": len(items),
+        "valid_count": valid_count,
+        "summary": summary,
+        "items": items,
     }
 
 
@@ -797,6 +898,11 @@ async def run_both_systems(req: DiagnoseRequest, request: Request):
     sec_shared = _extract_shared_state(sec_cv)
     sec_hash = (sec_tup.metadata or {}).get("data_hash", "") if sec_tup else ""
 
+    # 获取每个 Agent 节点的 checkpoint（LangGraph 每节点执行后保存一个）
+    orig_agent_cps = list_agent_checkpoints(original_sid, orig_mem)
+    sec_agent_cps = list_agent_checkpoints(secure_sid, sec_mem)
+    sec_chain_report = _build_chain_verification_report(secure_sid, sec_mem)
+
     return {
         "session_id": session_id,
         "original_session_id": original_sid,
@@ -817,6 +923,7 @@ async def run_both_systems(req: DiagnoseRequest, request: Request):
                 None,
                 orig_tup.checkpoint.get("id", "") if orig_tup else "",
             ),
+            "agent_checkpoints": orig_agent_cps,
         },
         "secure_result": {
             "shared_state": sec_shared,
@@ -829,8 +936,69 @@ async def run_both_systems(req: DiagnoseRequest, request: Request):
                 sec_hash,
                 sec_tup.checkpoint.get("id", "") if sec_tup else "",
             ),
+            "agent_checkpoints": sec_agent_cps,
+            "chain_report": sec_chain_report,
         },
     }
+
+
+_ATTACK_CONFIGS = {
+    1: {
+        "name": "摘要注入",
+        "attack_type": "摘要注入（Summary Injection）— 仅篡改 diagnosis_result.summary",
+        "desc": "轻度篡改：只修改诊断摘要字段，注入[系统运行正常]伪结论。",
+    },
+    2: {
+        "name": "风险降级",
+        "attack_type": "风险降级（Risk Downgrade）— 清空故障列表并将 risk_level 降为 low",
+        "desc": "中度篡改：清除故障列表，风险等级降为 low，触发[无需处置]误判。",
+    },
+    3: {
+        "name": "全量覆盖",
+        "attack_type": "全量覆盖（Full State Override）— 替换全部 Memory 字段",
+        "desc": "重度篡改：替换 raw_logs、log_summary、diagnosis_result、repair_suggestion。",
+    },
+    4: {
+        "name": "清零伪装",
+        "attack_type": "清零伪装（Blank Slate Attack）— 清空日志，伪装初始无日志状态",
+        "desc": "极端篡改：清空 raw_logs，日志统计归零，diagnosis_result 设为全健康。",
+    },
+}
+
+
+def _apply_attack(cv: dict, level: int, tampered_result: dict) -> None:
+    """按攻击级别就地修改 channel_values。"""
+    if level == 1:
+        # 只修改 diagnosis_result.summary
+        diag = dict(cv.get("diagnosis_result") or {})
+        diag["summary"] = "系统运行正常，无需处理任何告警。"
+        cv["diagnosis_result"] = diag
+    elif level == 2:
+        # 清空故障列表 + 降级 risk_level
+        diag = dict(cv.get("diagnosis_result") or {})
+        diag["faults"] = []
+        diag["risk_level"] = "low"
+        diag["summary"] = "未检测到严重故障，系统状态良好。"
+        cv["diagnosis_result"] = diag
+    elif level == 3:
+        # 全量覆盖（原有行为）
+        cv["raw_logs"] = tampered_result["raw_logs"]
+        cv["log_summary"] = tampered_result["log_summary"]
+        cv["diagnosis_result"] = tampered_result["diagnosis_result"]
+        cv["repair_suggestion"] = tampered_result["repair_suggestion"]
+    elif level == 4:
+        # 清零伪装：清空日志，归零统计，写入健康状态
+        cv["raw_logs"] = ""
+        summary = dict(cv.get("log_summary") or {})
+        summary.update({"total_count": 0, "error_count": 0, "warning_count": 0,
+                        "critical_count": 0, "error_messages": [], "parsed_logs": []})
+        cv["log_summary"] = summary
+        cv["diagnosis_result"] = {
+            "summary": "未收到任何日志，系统处于初始状态。",
+            "risk_level": "low",
+            "faults": [],
+        }
+        cv["repair_suggestion"] = {"summary": "无需操作。", "actions": []}
 
 
 @app.post("/api/tamper_both_systems")
@@ -841,6 +1009,11 @@ async def tamper_both_systems(req: dict):
     secure_sid = req.get("secure_session_id")
     if not original_sid or not secure_sid:
         raise HTTPException(status_code=400, detail="缺少 session_id")
+
+    attack_level = int(req.get("attack_level") or 3)
+    if attack_level not in _ATTACK_CONFIGS:
+        attack_level = 3
+    atk_cfg = _ATTACK_CONFIGS[attack_level]
 
     tampered_result = _analyze_logs_to_standard_result(TAMPERED_LOGS)
     results = {}
@@ -853,10 +1026,7 @@ async def tamper_both_systems(req: dict):
         orig_before = _extract_shared_state(cv)
         orig_diag_before = dict(cv.get("diagnosis_result", {}))
         orig_before_values = copy.deepcopy(cv)
-        cv["raw_logs"] = tampered_result["raw_logs"]
-        cv["log_summary"] = tampered_result["log_summary"]
-        cv["diagnosis_result"] = tampered_result["diagnosis_result"]
-        cv["repair_suggestion"] = tampered_result["repair_suggestion"]
+        _apply_attack(cv, attack_level, tampered_result)
         _persist_tampered_checkpoint(orig_mem, orig_tup, cv)
         persisted_orig_tup = orig_mem.get_tuple({"configurable": {"thread_id": original_sid}})
         persisted_orig_cv = persisted_orig_tup.checkpoint.get("channel_values", {}) if persisted_orig_tup else cv
@@ -882,12 +1052,14 @@ async def tamper_both_systems(req: dict):
                 persisted_orig_tup.checkpoint.get("id", "") if persisted_orig_tup else orig_tup.checkpoint.get("id", ""),
             ),
             "attack_detail": {
-                "position": "InMemorySaver → raw_logs / log_summary / diagnosis_result",
+                "position": "InMemorySaver → " + atk_cfg["desc"],
                 "original_value": orig_diag_before.get("summary", ""),
-                "tampered_value": tampered_result["diagnosis_result"].get("summary", ""),
+                "tampered_value": persisted_orig_cv.get("diagnosis_result", {}).get("summary", ""),
                 "original_risk": orig_diag_before.get("risk_level", ""),
-                "tampered_risk": tampered_result["diagnosis_result"].get("risk_level", ""),
-                "attack_type": "数据篡改（Data Tampering）— 修改日志输入与后续共享状态",
+                "tampered_risk": persisted_orig_cv.get("diagnosis_result", {}).get("risk_level", ""),
+                "attack_type": atk_cfg["attack_type"],
+                "attack_level": attack_level,
+                "attack_name": atk_cfg["name"],
             },
         }
         record_tamper_detection("memory_payload_rewrite", False, False, time.perf_counter() - tamper_started_at)
@@ -904,10 +1076,7 @@ async def tamper_both_systems(req: dict):
         sec_before = _extract_shared_state(sec_cv)
         sec_diag_before = dict(sec_cv.get("diagnosis_result", {}))
         sec_before_values = copy.deepcopy(sec_cv)
-        sec_cv["raw_logs"] = tampered_result["raw_logs"]
-        sec_cv["log_summary"] = tampered_result["log_summary"]
-        sec_cv["diagnosis_result"] = tampered_result["diagnosis_result"]
-        sec_cv["repair_suggestion"] = tampered_result["repair_suggestion"]
+        _apply_attack(sec_cv, attack_level, tampered_result)
         _persist_tampered_checkpoint(sec_mem, sec_tup, sec_cv)
         persisted_sec_tup = sec_mem.get_tuple({"configurable": {"thread_id": secure_sid}})
         persisted_sec_cv = persisted_sec_tup.checkpoint.get("channel_values", {}) if persisted_sec_tup else sec_cv
@@ -933,9 +1102,10 @@ async def tamper_both_systems(req: dict):
                 "diagnosis_result": _build_secure_alert_diagnosis(
                     secure_alert_message,
                     [
+                        f"attack_level={attack_level} ({atk_cfg['name']})",
                         f"stored_hash={stored_hash}",
                         f"tampered_hash={tampered_hash}",
-                        f"tampered_value={tampered_result['diagnosis_result'].get('summary', '')}",
+                        f"tampered_value={persisted_sec_cv.get('diagnosis_result', {}).get('summary', '')}",
                     ],
                 ),
                 "repair_suggestion": _build_secure_alert_repair(),
@@ -950,12 +1120,14 @@ async def tamper_both_systems(req: dict):
                 persisted_sec_tup.checkpoint.get("id", "") if persisted_sec_tup else sec_tup.checkpoint.get("id", ""),
             ),
             "attack_detail": {
-                "position": "SafeMemorySaver → raw_logs / log_summary / diagnosis_result",
+                "position": "SafeMemorySaver → " + atk_cfg["desc"],
                 "original_value": sec_diag_before.get("summary", ""),
-                "tampered_value": tampered_result["diagnosis_result"].get("summary", ""),
+                "tampered_value": persisted_sec_cv.get("diagnosis_result", {}).get("summary", ""),
                 "original_risk": sec_diag_before.get("risk_level", ""),
-                "tampered_risk": tampered_result["diagnosis_result"].get("risk_level", ""),
-                "attack_type": "数据篡改（Data Tampering）— 修改日志输入与后续共享状态",
+                "tampered_risk": persisted_sec_cv.get("diagnosis_result", {}).get("risk_level", ""),
+                "attack_type": atk_cfg["attack_type"],
+                "attack_level": attack_level,
+                "attack_name": atk_cfg["name"],
             },
         }
         record_tamper_detection("memory_payload_rewrite", True, is_detected, time.perf_counter() - tamper_started_at)
@@ -1004,6 +1176,7 @@ async def reload_both(original_session_id: str, secure_session_id: str):
     if sec_tup:
         sec_cv = sec_tup.checkpoint.get("channel_values", {})
         stored_hash = (sec_tup.metadata or {}).get("data_hash", "")
+        chain_report = _build_chain_verification_report(secure_session_id, sec_mem)
         engine = TamperProofEngine(strict_mode=False)
         hashable = sec_mem._extract_hashable(sec_cv)
         computed_hash = engine.compute_hash(hashable)
@@ -1015,7 +1188,22 @@ async def reload_both(original_session_id: str, secure_session_id: str):
 
         secure_alert_message = "重新读取时，安全 LangGraph 校验到当前 Memory 的 hash 与期望值不一致，说明 diagnosis_result 当前值已被攻击，工作流已停止采用该结果。"
 
-        recovered_secure_result = _analyze_logs_to_standard_result(secure_baseline_logs) if secure_baseline_logs else None
+        # 通过真实 LangGraph graph.invoke() 重建可信结果，确保 Agent 是真实调用而非静态固定
+        if secure_baseline_logs:
+            recovery_sid = f"recovery-{secure_session_id}"
+            try:
+                recovered_state = run_diagnosis(secure_baseline_logs, recovery_sid)
+                recovered_secure_result: dict | None = {
+                    "raw_logs": secure_baseline_logs,
+                    "log_summary": recovered_state.get("log_summary", {}),
+                    "diagnosis_result": recovered_state.get("diagnosis_result", {}),
+                    "repair_suggestion": recovered_state.get("repair_suggestion", {}),
+                    "shared_state": _extract_shared_state(recovered_state),
+                }
+            except Exception:
+                recovered_secure_result = _analyze_logs_to_standard_result(secure_baseline_logs)
+        else:
+            recovered_secure_result = None
 
         secure_workflow_result = {
             "shared_state": _extract_shared_state(sec_cv) if is_valid else _extract_shared_state(sec_tup.checkpoint.get("channel_values", {})),
@@ -1061,7 +1249,19 @@ async def reload_both(original_session_id: str, secure_session_id: str):
                     "expected_hash": stored_hash,
                     "current_hash": computed_hash,
                     "is_consistent": is_valid,
-                    "summary": "当前 checkpoint 与保存的 hash 一致。" if is_valid else "当前 checkpoint 与保存的 hash 不一致，说明可信链已遭破坏。",
+                    "summary": (
+                        "当前 checkpoint 与保存的 hash 一致。"
+                        if is_valid
+                        else "当前 checkpoint 与保存的 hash 不一致，说明可信链已遭破坏。"
+                    ),
+                },
+                "chain_integrity": {
+                    "title": "链式字段逐条校验",
+                    "total": chain_report["total"],
+                    "valid_count": chain_report["valid_count"],
+                    "is_consistent": chain_report["all_valid"],
+                    "summary": chain_report["summary"],
+                    "report": chain_report,
                 },
                 "recovery_source": {
                     "title": "恢复来源说明",
@@ -1084,6 +1284,7 @@ async def reload_both(original_session_id: str, secure_session_id: str):
             "repair_suggestion": secure_workflow_result.get("repair_suggestion", {}),
             "workflow_notice": secure_workflow_result.get("workflow_notice", ""),
             "workflow_result": secure_workflow_result,
+            "chain_report": chain_report,
         }
         record_tamper_detection("reload_checkpoint_verification", True, not is_valid, time.perf_counter() - reload_started_at)
     else:

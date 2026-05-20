@@ -180,6 +180,51 @@ def get_workflow_state(session_id: str) -> Optional[Dict[str, Any]]:
     }
 
 
+def list_agent_checkpoints(session_id: str, memory=None) -> list[dict]:
+    """返回每个 Agent 节点执行后的 LangGraph checkpoint（UI 步骤 1/2/3）。
+
+    LangGraph 每执行一个节点就保存一个 checkpoint，list() 返回顺序为最新→最旧。
+    跳过 source="input" 的初始状态后，顺序为：
+      index 0 = repair 节点之后（UI step 3）
+      index 1 = diagnosis 节点之后（UI step 2）
+      index 2 = log_collector 节点之后（UI step 1）
+
+    Args:
+        session_id: LangGraph thread_id（会话 ID）
+        memory: checkpoint 存储实例，None 则使用全局 SafeMemorySaver
+
+    Returns:
+        列表，每项包含 ui_step / checkpoint_id / data_hash
+    """
+    if memory is None:
+        memory = get_memory_saver()
+    config: dict = {"configurable": {"thread_id": session_id}}
+    try:
+        all_cps = list(memory.list(config))
+    except Exception:
+        return []
+
+    # 过滤掉初始状态（LangGraph 写入的 source="input" checkpoint）
+    node_cps = [
+        tup for tup in all_cps
+        if (tup.metadata or {}).get("source") != "input"
+    ]
+    # node_cps 最新在前：[repair(0), diagnosis(1), log_collector(2)]
+    result: list[dict] = []
+    for ui_step, idx in enumerate([2, 1, 0], start=1):
+        if idx < len(node_cps):
+            tup = node_cps[idx]
+            meta = tup.metadata or {}
+            result.append({
+                "ui_step": ui_step,
+                "checkpoint_id": tup.checkpoint.get("id", ""),
+                "data_hash": meta.get("data_hash", ""),
+            })
+        else:
+            result.append({"ui_step": ui_step, "checkpoint_id": "", "data_hash": ""})
+    return result
+
+
 def run_original_diagnosis(raw_logs: str, session_id: str) -> Dict[str, Any]:
     """使用原始 InMemorySaver（无安全校验）执行工作流"""
     graph = get_original_graph()

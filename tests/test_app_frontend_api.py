@@ -112,3 +112,39 @@ def test_session_bundle_and_overview_include_history_data() -> None:
         assert any(item["session_id"] == session_id for item in overview["recent_sessions"])
     finally:
         _delete_session(session_id)
+
+
+def test_reload_verify_detail_includes_chain_report() -> None:
+    sample_logs = client.get("/api/sample-logs").json()["logs"]
+    compare_session_id = f"compare-{uuid.uuid4().hex[:8]}"
+
+    response = client.post(
+        "/api/run_both_systems",
+        json={
+            "session_id": compare_session_id,
+            "raw_logs": sample_logs,
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+
+    reload_response = client.get(
+        "/api/reload_both",
+        params={
+            "original_session_id": payload["original_session_id"],
+            "secure_session_id": payload["secure_session_id"],
+        },
+    )
+    assert reload_response.status_code == 200
+
+    data = reload_response.json()
+    chain = data["secure"]["verify_detail"]["chain_integrity"]
+
+    assert chain["is_consistent"] is True
+    assert chain["report"]["all_valid"] is True
+    assert chain["report"]["total"] >= 4
+    assert any(item["step_type"] == "input" for item in chain["report"]["items"])
+    assert all(
+        {"stored_prev_chain_hash", "stored_chain_hash", "computed_chain_hash", "prev_link_matches", "chain_hash_match"}.issubset(item.keys())
+        for item in chain["report"]["items"]
+    )
